@@ -22,6 +22,17 @@
   .seccion h2{font-size:34px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:14px}
   .seccion h2 i{font-style:normal;background:var(--pink);border-radius:50%;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:26px}
   .cards{display:grid;gap:14px}
+  .grande{border-radius:30px;padding:30px 30px 28px;margin-bottom:18px}
+  .grande h3{font-size:40px;margin-bottom:8px}
+  .grande .que{font-size:25px;line-height:1.28;color:var(--lila);margin-bottom:14px}
+  .grande .que b{color:#fff;font-weight:600}
+  .grande ul{list-style:none;display:grid;gap:9px}
+  .grande li{font-size:23px;line-height:1.25;color:var(--lila);padding-left:34px;position:relative}
+  .grande li:before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--pink)}
+  .grande li b{color:#fff;font-weight:600}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--pink);font-size:32px;font-weight:700;margin-right:16px;vertical-align:middle}
+  .destacada{background:linear-gradient(135deg,rgba(255,26,140,.28),rgba(255,95,174,.10));border-color:var(--pink)}
+  .sello{display:inline-block;background:var(--oro);color:#2a0d52;font-weight:700;font-size:19px;border-radius:999px;padding:6px 16px;margin-bottom:12px}
   .c3{grid-template-columns:repeat(3,1fr)} .c2{grid-template-columns:repeat(2,1fr)}
   .card{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.2);border-radius:26px;padding:22px 20px 20px;position:relative;min-height:0}
   .card.compite{border-color:var(--oro);background:rgba(246,196,83,.09)}
@@ -41,8 +52,8 @@
 <header>
   <img src="logo-tumbao.png" alt="Tumbao">
   <div>
-    <h1>Diciembre: más ventas<br>y <em>más clientes</em></h1>
-    <div class="sub">Todas conviven con la ancla del mes: 45 días de vigencia.</div>
+    <h1>Diciembre: 3 ideas<br>para <em>vender más</em></h1>
+    <div class="sub">Con los 45 días de vigencia como ancla del mes.</div>
   </div>
 </header>
 
@@ -52,27 +63,40 @@
   <div class="dato"><b>52</b><span>personas sin plan con 3 o más clases sueltas en 45 días</span></div>
 </section>
 
-<section class="seccion">
-  <h2><i>1</i>Vender a quien ya nos conoce</h2>
-  <div class="cards c2">
-    <div class="card"><h3>Renovación anticipada</h3><p>Aviso personal antes de vencer: <b>"renueva y conserva tu horario"</b>. Es el dinero más seguro del mes.</p></div>
-    <div class="card"><h3>De sueltas a plan</h3><p>Timba y recepción hacen la <b>cuenta por clase</b> a quien viene seguido: la mensualidad sale a ~$5.000 por clase.</p></div>
-  </div>
+<section class="card grande destacada">
+  <span class="sello">LA IDEA ESTRELLA</span>
+  <h3><span class="num">1</span>Clase de Año Nuevo</h3>
+  <p class="que"><b>"Tu plan es tu entrada."</b> La última clase del año, solo para quien tiene mensualidad o tiquetera activa.</p>
+  <ul>
+    <li><b>Cupos limitados:</b> se reserva en la página y Timba dice cuántos quedan.</li>
+    <li><b>Quien quiere entrar compra antes:</b> con los 45 días puede comprar hoy y bailar hasta enero.</li>
+    <li><b>Sin rebajas:</b> es una clase que ya das, con un tema y una fecha. Propuesta: miércoles 30 de dic, 7 pm.</li>
+  </ul>
 </section>
 
-<section class="seccion">
-  <h2><i>2</i>Ganar clientes nuevos</h2>
-  <div class="cards c2">
-    <div class="card"><h3>Trae a una amiga</h3><p>Invitada que nunca ha bailado en Tumbao: <b>pagan sus clases y reciben una clase de premio</b>. Una vez por mes.</p></div>
-    <div class="card"><h3>Regala baile</h3><p>Tiquetera de 4 clases como regalo de Navidad, para la semana de la prima. <b>Plantilla ya aprobada.</b></p></div>
-    <div class="card"><h3>Historias reales</h3><p>Una frase por semana de clientas que dan permiso: <b>"Tumbao ha sido una terapia…"</b>. Sin fotos ni datos de salud.</p></div>
-    <div class="card"><h3>Anuncio pequeño en Meta</h3><p>~$150.000 en 10 días a mujeres de la ciudad, con la clase suelta como entrada y <b>Timba cerrando la venta</b>.</p></div>
-  </div>
+<section class="card grande">
+  <h3><span class="num">2</span>Renueva y conserva tu horario</h3>
+  <p class="que">Las <b>23 mensualidades que vencen en 14 días</b> son el dinero más cercano del mes.</p>
+  <ul>
+    <li><b>Aviso personal antes de vencer,</b> por Timba y en recepción, con su horario.</li>
+    <li><b>Renovar asegura su lugar</b> en la Clase de Año Nuevo.</li>
+    <li><b>Meta:</b> pasar de renovar 5 de cada 10 a 7 de cada 10.</li>
+  </ul>
+</section>
+
+<section class="card grande">
+  <h3><span class="num">3</span>Trae a una amiga</h3>
+  <p class="que">Para ganar clientes nuevos: <b>la invitada nunca ha bailado en Tumbao.</b></p>
+  <ul>
+    <li><b>Pagan sus clases y reciben una clase de premio.</b> Una vez por mes.</li>
+    <li><b>La amiga nueva entra con alguien conocida,</b> y esa es la mejor puerta para volverse mensualidad.</li>
+    <li><b>Para la semana de la prima</b> (14 al 20 de dic).</li>
+  </ul>
 </section>
 
 <section class="reco">
-  <h2>Qué recomiendo</h2>
-  <p>Dejar los <b>45 días como única promesa de tiempo</b> y sumar estas 6 jugadas: ninguna cambia la vigencia ni el precio. Arrancar por las renovaciones, que son el dinero más cercano.</p>
+  <h2>Cómo arrancar</h2>
+  <p>Esta semana, <b>renovaciones</b>. Desde el 12 de dic, <b>anunciar la Clase de Año Nuevo</b>. En la semana de la prima, <b>"trae a una amiga"</b>.</p>
 </section>
 
-<footer>Cifras de la base de Tumbao a 30 de noviembre de 2026. La clase de premio de "trae a una amiga" y el anuncio en Meta necesitan tu aprobación antes de salir.</footer>
+<footer>Cifras de la base de Tumbao a 30 de noviembre de 2026. La fecha de la Clase de Año Nuevo y la clase de premio de "trae a una amiga" necesitan tu aprobación.</footer>
