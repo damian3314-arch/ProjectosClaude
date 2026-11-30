@@ -1358,6 +1358,31 @@ const PLANTILLAS_WA = [
     ],
   },
   {
+    // 30 nov: agradecimiento a quien viene seguido sin plan, y una pregunta abierta («qué te gustaría para 2027»). Cálido, sin contar visitas ni
+    // presionar. Si responde, el asistente la atiende (punto 9). Sin precios ni descuentos nuevos: solo recuerda los 45 días de vigencia.
+    name: 'gracias_2027',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 💛 Qué alegría verte seguido en Tumbao. ¡Gracias por preferirnos!\n\n' +
+          'Queremos que 2027 se baile todavía mejor, y nadie nos lo puede decir mejor que tú: ¿qué te gustaría encontrar en tus clases o en el estudio? Respóndenos lo que se te ocurra, te leemos una por una.\n\n' +
+          'Y si quieres bailar más, hasta el 31 de diciembre tu mensualidad o tu tiquetera te dura 45 días.',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Ver planes', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
     // 28 nov: reemplaza las campañas de diciembre (Damián: «con la de Navidad quedó cubierto; que lo que siga sirva para convertir»).
     // 16 dic (prima): a quien no tiene plan vigente, los 45 días de vigencia (compras hasta el 31 de diciembre). Sin precios ni descuentos nuevos.
     name: 'prima_45_dias',
