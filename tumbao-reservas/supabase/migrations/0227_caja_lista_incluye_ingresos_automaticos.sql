@@ -8,3 +8,8 @@
 --  · No se repite lo que recepción ya apuntó: si el depósito ya está enlazado a un movimiento, no sale; y si apuntó a mano el mismo
 --    concepto y valor sin enlazar el depósito, se descuentan los automáticos más antiguos del mismo valor.
 -- admin.html: las filas automáticas no llevan botón «Anular».
+-- Ajuste del mismo día (1 dic, Damián: «deben salir si son para ese día»): un depósito sale en la lista solo si es dinero que se disfruta o
+-- cuenta ese día: mensualidad y tiquetera (el día en que entró la plata) y clases sueltas SOLO si la clase es el mismo día del pago.
+-- Una reserva pagada para otro día no se muestra. Contra la duplicidad: (1) si el depósito ya está enlazado a un movimiento, no sale;
+-- (2) si recepción apuntó a mano el mismo concepto y valor sin enlazar, se descuentan los automáticos más antiguos; (3) al apuntar a mano
+-- una transferencia, el modal avisa si hoy ya entró un ingreso automático con ese concepto y valor.

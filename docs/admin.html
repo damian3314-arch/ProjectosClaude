@@ -7010,17 +7010,29 @@ const CONFIG = {
     const box = $('#modal-pendientes');
     if (!box) return;
     const libres = (cajaDatos && cajaDatos.pagos_libres) || [];
-    if (!cajaElegido || cajaElegido.s !== 'ingreso' || cajaPago || !libres.length) { box.hidden = true; return; }
-    const monto = p => Number(p.saldo_cop != null ? p.saldo_cop : p.valor_cop) || 0;
     const v = Number(String($('#modal-valor').value || '').replace(/\D/g, '')) || 0;
-    const iguales = v > 0 ? libres.filter(p => monto(p) === v) : [];
-    const total = libres.reduce((t, p) => t + monto(p), 0);
-    let html = `<b>⚠ Hay ${libres.length} ${libres.length === 1 ? 'depósito' : 'depósitos'} del banco sin asociar (${esc(pesos(total))}).</b> ` +
+    // 1 dic: lo que el banco ya cruzó solo hoy aparece en la lista como «Automático». Si se va a apuntar a mano el mismo concepto y valor
+    // por transferencia, se avisa antes de guardar para no registrar dos veces el mismo ingreso.
+    const autos = (cajaElegido && cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago && v > 0)
+      ? ((cajaDatos && cajaDatos.movimientos) || []).filter(m => m.automatico && m.concepto === cajaElegido.c && Number(m.valor_cop) === v) : [];
+    if (!cajaElegido || cajaElegido.s !== 'ingreso' || (!autos.length && (cajaPago || !libres.length))) { box.hidden = true; return; }
+    let html = '';
+    if (autos.length) {
+      html += `<b>⚠ Hoy ya entró este ingreso automático por ${esc(pesos(v))}:</b> ` +
+        autos.slice(0, 3).map(m => `${esc(m.nota || nombreConcepto(m.concepto))} (${esc(m.hora)})`).join(' · ') +
+        `. Si es el mismo pago, no lo registres otra vez.`;
+    }
+    if (libres.length && !cajaPago) {
+      const monto = p => Number(p.saldo_cop != null ? p.saldo_cop : p.valor_cop) || 0;
+      const iguales = v > 0 ? libres.filter(p => monto(p) === v) : [];
+      const total = libres.reduce((t, p) => t + monto(p), 0);
+      html += (html ? '<br>' : '') + `<b>⚠ Hay ${libres.length} ${libres.length === 1 ? 'depósito' : 'depósitos'} del banco sin asociar (${esc(pesos(total))}).</b> ` +
                `Antes de guardar, revisa si el dinero que estás registrando es uno de ellos: si lo es, escógelo abajo para enlazarlo.`;
-    if (iguales.length) {
-      html += `<br><b>Existe un depósito pendiente por ${esc(pesos(v))}:</b> ` +
-        iguales.slice(0, 3).map(p => `${esc(p.remitente || 'sin remitente')} (${esc(p.cuando || '')})`).join(' · ') +
-        `. ¿Es este mismo pago?`;
+      if (iguales.length) {
+        html += `<br><b>Existe un depósito pendiente por ${esc(pesos(v))}:</b> ` +
+          iguales.slice(0, 3).map(p => `${esc(p.remitente || 'sin remitente')} (${esc(p.cuando || '')})`).join(' · ') +
+          `. ¿Es este mismo pago?`;
+      }
     }
     box.innerHTML = html;
     box.hidden = false;
