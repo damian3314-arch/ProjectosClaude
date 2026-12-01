@@ -5684,7 +5684,8 @@ const CONFIG = {
       (m.con_banco ? '<span class="ok-banco" title="Respaldado por el banco">✓</span>' : '') +
       `<small>${esc(m.medio)}${m.nota ? ' · ' + esc(m.nota) : ''}${m.quien ? ' · ' + esc(m.quien) : ''}</small></span>` +
       `<span class="v">${m.sentido === 'egreso' ? '−' : ''}${pesos(m.valor_cop)}</span>` +
-      (d.cerrado ? '' : `<button class="btn chico" data-anular="${esc(m.id)}">Anular</button>`) +
+      // Los ingresos «Automático» los cruzó el banco solos: no hay nada que anular aquí (se deshacen en «Por validar»).
+      (d.cerrado || m.automatico ? '' : `<button class="btn chico" data-anular="${esc(m.id)}">Anular</button>`) +
       `</div>`
     ).join('') : '<div class="vacio">Todavía no hay movimientos hoy.</div>';
 

@@ -75,6 +75,7 @@ const SUITES = [
   'experimento-6pm',
   'por-validar-sin-liberar',
   'gracias-2027',
+  'caja-lista-automaticos',
   'reprogramar-autogestion',
   'valor-especial',
   'promo-fin-de-ano',

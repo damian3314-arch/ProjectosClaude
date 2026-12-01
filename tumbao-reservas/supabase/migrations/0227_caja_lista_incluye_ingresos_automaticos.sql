@@ -1,0 +1,10 @@
+-- 0227 · La lista «Movimientos de hoy» de Caja incluye lo que entró por la página y el banco cruzó solo (1 dic, Damián:
+-- «el dinero que ingresó y se cruzó automático, que salga en el listado de ingresos del día, como los que se agregan a mano»).
+-- Aplicada en vivo en dos pasos sobre caja_del_dia():
+--  · A la lista (v_movs) se le suman, SOLO PARA MOSTRAR, los depósitos del día que pagaron una mensualidad, una tiquetera o clases
+--    sueltas por la página (mensualidad_solicitudes / tiqueteras / reservas con pago_id), marcados «Automático» y con el visto del banco.
+--  · No entran en ningún total ni en el arqueo (esa plata ya se cuenta en reservas_cop, tiqueteras y mensualidades): total_ingresos
+--    e ingreso_transferencia quedan exactamente igual.
+--  · No se repite lo que recepción ya apuntó: si el depósito ya está enlazado a un movimiento, no sale; y si apuntó a mano el mismo
+--    concepto y valor sin enlazar el depósito, se descuentan los automáticos más antiguos del mismo valor.
+-- admin.html: las filas automáticas no llevan botón «Anular».
