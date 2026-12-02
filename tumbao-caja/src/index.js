@@ -39,6 +39,7 @@ import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUC
 import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
 import { ENLACE_RECEPCION, conRecepcion, enlaceRecepcion } from './recepcion.js';
 import { hoyBogota, conFechas, textoHorarios, traeListaDeHoras } from './horarios.js';
+import { INSTRUCCIONES_INGRESOS, leerRapido, interpretarIngresos, textoPreguntaIngresos, textoIngresosVerificados } from './ingresos.js';
 import { INSTRUCCIONES_SALIDAS, CATEGORIAS_SALIDA, esLuego, esOtraConsulta, pideVerLaSalida, interpretarSalida, textoPreguntaSalida, textoSalidaRegistrada, textoSalidaDescartada, aclaracionesSeguidas } from './salidas.js';
 import { esRedes, INSTRUCCIONES_REDES, PLAN_CONTENIDO, guardarRespuestaRedes, RESPUESTA_REDES_SEGURA } from './redes.js';
 import { repiteMensaje, INSTRUCCIONES_ASISTENTE, MAX_TURNOS_ASISTENTE, RESPUESTA_SEGURA_ASISTENTE, guardarRespuestaAsistente, esAfirmativo, esNegativo, limpiarNombre, textoPropuesta, textoReservaHecha, textoPideComprobanteNueva, textoSinResumen, textoNoReserve, textoNoAutoriza, textoPreguntaFaltante, textoErrorReserva, textoImagenSinReserva, botonesPropuesta, leerBoton, textoToqueElBoton, textoBotonViejo, textoSinBotones, BOTON_SI, BOTON_NO } from './asistente.js';
@@ -4190,6 +4191,50 @@ async function atenderSalida(env, m, q) {
     '. Si no sabes, escribe «luego»; si necesitas otra cosa, pregúntame directo.)';
 }
 
+/* 0228 · La respuesta de Tania a la pregunta de los ingresos por verificar. Lo evidente («todas entraron», «1 y 3 sí, 2 no») se lee sin
+ * modelo; lo demás lo interpreta el modelo. El valor y el día salen de la caja, nunca de lo que escriba. Devuelve null si el
+ * mensaje no responde por esto (una consulta, otra pregunta abierta): sigue a las demás ramas. */
+async function atenderIngresos(env, m, q) {
+  const items = Array.isArray(q.items) ? q.items : [];
+  if (!items.length) return null;
+  const maxN = Math.max(...items.map((i) => Number(i.n) || 0));
+  if (pideVerLaSalida(m.texto)) return '¡Hola! 👋 ' + textoPreguntaIngresos(items);
+  if (esLuego(m.texto)) {
+    await rpc(env, 'ingresos_saltar_timba', {}).catch(() => {});
+    return 'Sin problema, lo dejo pendiente 👌 Te lo vuelvo a preguntar mañana.';
+  }
+  if (esOtraConsulta(m.texto)) return null;
+
+  let it = null;
+  const rapido = leerRapido(m.texto, maxN);
+  if (rapido) it = interpretarIngresos(rapido, maxN);
+  if (!it && env.OPENAI_API_KEY) {
+    const entrada = JSON.stringify({
+      lista: items.map((i) => ({ n: i.n, concepto: String(i.concepto || '').replace(/_/g, ' '), dia: i.dia, comprobante: i.comprobante || null })),
+      mensajes_recientes: (Array.isArray(m.historial) ? m.historial : []).slice(-4)
+        .map((h) => `${h.direccion === 'saliente' ? 'Timba' : 'Tania'}: ${String(h.texto || '').slice(0, 300)}`),
+      respuesta_de_tania: String(m.texto || '').slice(0, 500),
+    });
+    const j = leerJSON(await redactar(env, INSTRUCCIONES_INGRESOS, entrada, 'low').catch((e) => { console.log('ingresos', e && e.message); return ''; }));
+    it = interpretarIngresos(j, maxN);
+  }
+  if (!it) return null;
+  if (it.accion === 'otra_cosa') return null;
+  if (it.accion === 'luego') {
+    await rpc(env, 'ingresos_saltar_timba', {}).catch(() => {});
+    return 'Sin problema, lo dejo pendiente 👌 Te lo vuelvo a preguntar mañana.';
+  }
+  if (it.accion === 'verificar') {
+    const r = await rpc(env, 'ingresos_verificar_timba', { p_resultados: it.resultados });
+    if (!r || r.ok !== true) {
+      console.log('ingresos verificar', JSON.stringify(r));
+      return 'No pude registrarlo 😕 Queda pendiente: recepción o Damián lo verifican desde el panel.';
+    }
+    return textoIngresosVerificados(r);
+  }
+  return it.mensaje + '\n\n' + textoPreguntaIngresos(items);
+}
+
 async function agenteWA(request, env, origen) {
   let b = {};
   try { b = await request.json(); } catch (_) {}
@@ -4201,6 +4246,7 @@ async function agenteWA(request, env, origen) {
     await marcarLeido(env, m.wa_msg_id).catch(() => {});
     let respuesta;
     let salidaAbierta = null;
+    let ingresosAbierta = null;
     if (m.texto && /^\s*ver\s+resumen\s*$/i.test(m.texto)) {
       const inf = await rpc(env, 'wa_informe_pendiente', { p_tel: m.telefono });
       // 0161: un toque entrega también las notas que esperan (hasta 8), una por mensaje: antes era una cosa por toque.
@@ -4212,6 +4258,10 @@ async function agenteWA(request, env, origen) {
         : 'No tengo resúmenes pendientes 👌 Pregúntame lo que necesites de Tumbao.';
     } else if (m.tipo !== 'text' || !m.texto) {
       respuesta = 'Por ahora solo entiendo mensajes de texto 🙏 Escríbeme tu pregunta.';
+    } else if ((ingresosAbierta = await rpc(env, 'ingresos_pregunta_actual', { p_tel: m.telefono }).catch(() => null)) && ingresosAbierta.items
+               && (respuesta = await atenderIngresos(env, m, ingresosAbierta))) {
+      // 0228 · Tania contesta si entraron las transferencias anotadas a mano: lo registra Timba. Si escribió otra cosa,
+      // atenderIngresos devuelve null y el mensaje sigue a las ramas de abajo.
     } else if ((salidaAbierta = await rpc(env, 'salida_pregunta_actual', { p_tel: m.telefono }).catch(() => null)) && salidaAbierta.id
                && (respuesta = await atenderSalida(env, m, salidaAbierta))) {
       // 0190 · Tania contesta a qué corresponde una salida del banco: lo registra Timba. Si escribió otra cosa, atenderSalida

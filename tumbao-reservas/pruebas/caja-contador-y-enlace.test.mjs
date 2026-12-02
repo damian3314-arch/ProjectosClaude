@@ -330,11 +330,17 @@ ok('el botón queda encendido al tocarlo',
 ok('y ya no está en rojo',
    !await p.locator('#modal-sin-deposito').evaluate(x => x.classList.contains('malo-campo')));
 
+// 0228: sin el número del comprobante tampoco se guarda: mañana Timba le pide a Tania verificarlo en el banco.
+enviado.length = 0;
+await p.evaluate(() => window.__e2e.guardar());
+await p.waitForTimeout(400);
+ok('«no está» sin comprobante NO se guarda (0228)', !enviado.find(x => /\/api\/registrar$/.test(x.url)), enviado.map(x => x.url).join(' | '));
+await p.locator('#modal-nota').fill('M04096718');
 enviado.length = 0;
 await p.evaluate(() => window.__e2e.guardar());
 await p.waitForTimeout(400);
 let reg2 = enviado.find(x => /\/api\/registrar$/.test(x.url));
-ok('dicho a propósito, sí se guarda', !!reg2, enviado.map(x => x.url).join(' | '));
+ok('dicho a propósito y con comprobante, sí se guarda', !!reg2, enviado.map(x => x.url).join(' | '));
 ok('y va sin depósito, que es lo que se dijo',
    !!reg2 && reg2.cuerpo.pago_id === null, reg2 && JSON.stringify(reg2.cuerpo.pago_id));
 

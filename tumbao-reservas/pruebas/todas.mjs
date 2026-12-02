@@ -86,6 +86,7 @@ const SUITES = [
   'opina-panel',
   'campana-rescate-mes',
   'salidas-timba',
+  'ingresos-timba',
   'panel-meta-y-limpieza',
   'ventas-whatsapp',
   'novedades',

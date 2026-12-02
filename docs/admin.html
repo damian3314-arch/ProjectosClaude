@@ -5789,17 +5789,22 @@ const CONFIG = {
     const nHoy = Number(b.libre_hoy_n || 0);
     const sinResp = Number(b.sin_respaldo_cop || 0);
     const nSinResp = Number(b.sin_respaldo_n || 0);
+    // 0228: lo de días anteriores que sigue sin verificar en el banco (pendiente, o Tania dijo que no llegó).
+    const sinVerif = Number(b.sin_verificar_cop || 0);
+    const nSinVerif = Number(b.sin_verificar_n || 0);
+    const nNoLlego = Number(b.no_llego_n || 0);
 
     // Una línea, no una tarjeta más: esto no es del cierre de hoy, es la
     // cola de depósitos que el banco reportó y todavía nadie reclamó. Se
     // dice para que no se pierda de vista, pero sin competir en la
     // pantalla con las tres preguntas que sí importan para cerrar hoy.
-    if (!hoy && !sinResp) {
+    if (!hoy && !sinResp && !sinVerif) {
       return `<p class="suave banco-nota">✓ Todo lo que entró hoy tiene dueño.</p>`;
     }
     const partes = [];
     if (hoy) partes.push(`${pesos(hoy)} sin reclamar (${nHoy} ${nHoy === 1 ? 'depósito' : 'depósitos'})`);
     if (sinResp) partes.push(`${pesos(sinResp)} apuntado sin respaldo del banco (${nSinResp} ${nSinResp === 1 ? 'transferencia' : 'transferencias'})`);
+    if (sinVerif) partes.push(`${pesos(sinVerif)} de días anteriores sin verificar en el banco (${nSinVerif} ${nSinVerif === 1 ? 'transferencia' : 'transferencias'}${nNoLlego ? ', ' + nNoLlego + ' que Tania dice que NO llegó' : ''})`);
     // ESTO NO IMPIDE CERRAR, Y SE DICE. Puede pasar perfectamente que
     // alguien pagara y no avisara; el cierre se hace igual y la cifra
     // queda guardada en el cierre del día. Si esa persona aparece a los
@@ -7340,8 +7345,9 @@ const CONFIG = {
     $('#modal-depositos').querySelectorAll('[data-pago]').forEach(o => o.classList.remove('on'));
     $('#modal-sin-deposito').classList.add('on');
     aviso($('#modal-dep-aviso'),
-      'Va a quedar apuntado sin respaldo del banco. Sale marcado en el cierre ' +
-      'para buscarlo en el extracto. Apunta abajo la referencia si la tienes.', '');
+      'Va a quedar apuntado sin respaldo del banco. Escribe abajo el NÚMERO DEL COMPROBANTE y el nombre o ' +
+      'celular de quien pagó: son obligatorios. Mañana Timba le pide a Tania confirmar en el banco que esa plata ' +
+      'entró; si no entró, hay que llamar a esa persona. Mientras no se verifique sale marcado en el cierre.', '');
     $('#modal-dep-aviso').className = 'dep-aviso';
     $('#modal-dep-aviso').hidden = false;
     // La nota es donde vive la referencia del comprobante, y es lo único
@@ -7389,6 +7395,18 @@ const CONFIG = {
             'buscarlo en el extracto.');
       marcar('#modal-sin-deposito');
       $('#modal-banco').scrollIntoView({ block: 'nearest' });
+      return;
+    }
+
+    /* 1 dic (0228): una transferencia apuntada sin depósito del banco NECESITA el número del comprobante. En noviembre 9 de
+       19 mensualidades apuntadas a mano no tenían transferencia en el banco. Con el comprobante, Timba le pide a Tania
+       confirmarla en la app del banco al día siguiente, y eso es lo que verifica el cierre. */
+    if (cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago
+        && ($('#modal-nota').value || '').trim().length < 4) {
+      nota('Falta el comprobante', 'mal',
+        'Escribe en la nota el número del comprobante y el nombre o celular de quien pagó. Mañana se verifica en el banco que entró; si no entró, hay que llamarla.');
+      marcar('#modal-nota');
+      $('#modal-nota').focus();
       return;
     }
 
