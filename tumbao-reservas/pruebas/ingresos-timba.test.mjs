@@ -53,7 +53,7 @@ titulo('3. Qué se le dice a Tania');
   const r1 = textoIngresosVerificados({ verificadas: 2, no_llegaron: 0, quedan: [] });
   ok('si todo quedó verificado, lo dice y felicita', /2 quedaron verificadas/.test(r1) && /Ya no queda nada/.test(r1), r1);
   const r2 = textoIngresosVerificados({ verificadas: 1, no_llegaron: 1, quedan: [items[1]] });
-  ok('lo que no llegó se dice claro, se avisa a Damián y se muestra lo que falta', /1 quedó verificada/.test(r2) && /no llegó/.test(r2) && /Damián/.test(r2) && /Todavía me falta/.test(r2), r2);
+  ok('lo que no llegó se dice claro, se avisa a Damián y se muestra lo que falta', /1 quedó verificada/.test(r2) && /no llegó/.test(r2) && /recepción/.test(r2) && /Damián/.test(r2) && /Todavía me falta/.test(r2), r2);
 }
 
 titulo('4. La migración: comprobante obligatorio, verificación y nada se anula solo');
@@ -72,6 +72,8 @@ titulo('4. La migración: comprobante obligatorio, verificación y nada se anula
   ok('lo que Tania dice que sí queda «verificado» por tania; lo que dice que no, «no_llego»', /verificacion = 'verificado', verificado_at = now\(\), verificado_por = 'tania'/.test(m)
      && /verificacion = 'no_llego', verificado_at = now\(\), verificado_por = 'tania'/.test(m));
   ok('lo que no llegó NO se anula solo: se avisa a Damián', !/anulado = true/.test(m) && /nota_asistente\('⚠️ Ingreso anotado en caja que NO llegó al banco'/.test(m));
+  ok('lo que Tania dice que no llegó se le manda a recepción para que valide con quien pagó', /perform nota_recepcion\(''⚠️ Plata anotada en caja que NO llegó al banco''/.test(m) && /escríbele o llama a quien pagó/.test(m));
+  ok('y a recepción se le recuerda una vez al día mientras no se aclare', /ingresos-no-llego-recordar:/.test(m) && /verificacion = ''no_llego'' and not anulado and verificado_at < now\(\) - interval ''20 hours''/.test(m));
   ok('el valor sale de la caja: la función solo recibe números y «si/no»', /p_resultados jsonb/.test(m) && !/p_valor/.test(m));
   ok('el cierre suma lo sin verificar de días anteriores', /'sin_verificar_cop'/.test(m) && /'sin_verificar_n'/.test(m) && /'no_llego_n'/.test(m) && /m\.dia < v_dia/.test(m));
   ok('las funciones de Timba no las puede llamar el público', ['ingresos_verificar_auto()', 'ingresos_por_verificar_lista(int)', 'ingresos_preguntar_a_tania()', 'ingresos_pregunta_actual(text)', 'ingresos_verificar_timba(jsonb)', 'ingresos_saltar_timba()']
@@ -130,7 +132,7 @@ const verificacion = (t) => { const v = t.rpcs.find(r => r.fn === 'ingresos_veri
   const t = await conversacion({ texto: '1 y 3 sí, 2 no', verifica: { ok: true, verificadas: 2, no_llegaron: 1, quedan: [] } });
   ok('«1 y 3 sí, 2 no» manda exactamente eso a la base', igual(verificacion(t).sort((a, b) => a.n - b.n), [{ n: 1, resultado: 'si' }, { n: 2, resultado: 'no' }, { n: 3, resultado: 'si' }]));
   ok('NO manda ningún valor ni día: salen de la caja', !JSON.stringify(t.rpcs.find(r => r.fn === 'ingresos_verificar_timba').b).match(/valor|dia|125000/));
-  ok('avisa lo que no llegó', /no llegó/.test(textoEnviado(t)) && /Damián/.test(textoEnviado(t)));
+  ok('avisa lo que no llegó y que recepción va a validar', /no llegó/.test(textoEnviado(t)) && /recepción/.test(textoEnviado(t)));
   ok('nunca anula nada por su cuenta', !t.rpcs.some(r => /anular|caja_anular/.test(r.fn)));
 }
 {

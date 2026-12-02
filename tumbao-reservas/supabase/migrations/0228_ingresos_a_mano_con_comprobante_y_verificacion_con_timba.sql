@@ -295,3 +295,41 @@ begin
   if v_nuevo = v_def then raise exception 'caja_del_dia: el cambio no se aplicó'; end if;
   execute v_nuevo;
 end $$;
+
+-- ═══ Parte 4 · lo que no llegó se le manda a recepción para que valide con quien pagó (Damián, 2 dic) ═══
+-- Tania dice «no entró» → Timba le escribe a recepción (wa_recepcion_para) con el detalle: que escriba o llame a quien pagó,
+-- pida el comprobante correcto y lo enlace, o cobre / anule el ingreso. Mientras siga sin aclararse, se le recuerda cada mañana.
+do $$
+declare v_def text; v_n text; m1 text; m2 text;
+begin
+  select pg_get_functiondef(p.oid) into v_def from pg_proc p where p.pronamespace='public'::regnamespace and p.proname='ingresos_verificar_timba';
+  m1 := '  v_quedan := ingresos_pregunta_actual(';
+  if position(m1 in v_def) = 0 then raise exception 'm1'; end if;
+  v_n := replace(v_def, m1,
+    E'  if v_no > 0 then\n' ||
+    E'    perform nota_recepcion(''⚠️ Plata anotada en caja que NO llegó al banco'',\n' ||
+    E'      ''Tania revisó el banco y estas transferencias NO entraron:'' || E''\\n'' || v_noes ||\n' ||
+    E'      E''\\nPor favor valida qué pasó: escríbele o llama a quien pagó. Si pagó a otra cuenta, pide el comprobante correcto y enlázalo en caja; si no pagó, cóbrale o anula el ingreso. Mientras no se aclare, sale marcado en el cierre.'',\n' ||
+    E'      ''ingreso-no-llego-recepcion:'' || to_char(now() at time zone ''America/Bogota'', ''YYYY-MM-DD-HH24MI''));\n' ||
+    E'  end if;\n\n' || m1);
+  if v_n = v_def then raise exception 'sin cambio verificar'; end if;
+  execute v_n;
+
+  select pg_get_functiondef(p.oid) into v_def from pg_proc p where p.pronamespace='public'::regnamespace and p.proname='ingresos_preguntar_a_tania';
+  m2 := E'  if exists (select 1 from ajustes where clave = ''ingresos_pregunta_abierta'' and valor <> ''''';
+  if position(m2 in v_def) = 0 then raise exception 'm2'; end if;
+  v_n := replace(v_def, m2,
+    E'  -- Lo que Tania dijo que no llegó y sigue sin aclararse: se le recuerda a recepción una vez al día.\n' ||
+    E'  select count(*), coalesce(string_agg(''• $'' || replace(to_char(valor_cop, ''FM999G999G999''), '','', ''.'') || '' · '' || replace(concepto, ''_'', '' '') || '' · '' || to_char(dia, ''DD/MM'')\n' ||
+    E'                                   || coalesce('' · comprobante '' || nullif(comprobante, ''''), ''''), E''\\n'' order by dia), '''')\n' ||
+    E'    into v_cuantas, v_texto from caja_movimientos\n' ||
+    E'   where verificacion = ''no_llego'' and not anulado and verificado_at < now() - interval ''20 hours'';\n' ||
+    E'  if v_cuantas > 0 then\n' ||
+    E'    perform nota_recepcion(''Plata que no llegó al banco: falta aclarar'',\n' ||
+    E'      ''Siguen sin aclararse estas transferencias que Tania no encontró en el banco:'' || E''\\n'' || v_texto ||\n' ||
+    E'      E''\\nEscríbele o llama a quien pagó y resuélvelo en caja (enlazar el depósito o anular el ingreso).'',\n' ||
+    E'      ''ingresos-no-llego-recordar:'' || v_hoy::text);\n' ||
+    E'  end if;\n\n' || m2);
+  if v_n = v_def then raise exception 'sin cambio preguntar'; end if;
+  execute v_n;
+end $$;

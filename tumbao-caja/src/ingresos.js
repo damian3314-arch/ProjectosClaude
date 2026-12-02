@@ -108,7 +108,7 @@ export function textoIngresosVerificados(r) {
   const no = Number(r.no_llegaron || 0);
   const quedan = Array.isArray(r.quedan) ? r.quedan : [];
   let t = v ? `✅ Listo: ${v} ${v === 1 ? 'quedó verificada' : 'quedaron verificadas'} en el banco.` : '';
-  if (no) t += `${t ? '\n' : ''}⚠️ Marqué ${no} como que *no llegó*. Le aviso a Damián para que lo aclare con ${no === 1 ? 'quien pagó' : 'quienes pagaron'}: hay que contactar a ${no === 1 ? 'esa persona' : 'esas personas'}.`;
+  if (no) t += `${t ? '\n' : ''}⚠️ Marqué ${no} como que *no llegó*. Le escribo a recepción para que valide con ${no === 1 ? 'quien pagó' : 'quienes pagaron'} qué pasó (y también le aviso a Damián).`;
   if (!t) t = 'No marqué nada: esos números ya estaban resueltos o no estaban en la lista.';
   if (quedan.length) t += '\n\nTodavía me falta:\n' + quedan.map(lineaIngreso).join('\n') + '\n¿Esas entraron?';
   else t += '\n\n🎉 Ya no queda nada por verificar.';
