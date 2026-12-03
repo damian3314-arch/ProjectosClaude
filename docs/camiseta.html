@@ -188,7 +188,7 @@
   @keyframes entra{from{opacity:0;transform:translateY(26px) scale(.98)}}
   .decl{margin:1.2rem auto 0;max-width:28rem;font-size:1.22rem;line-height:1.35;font-weight:500;color:var(--tx-2)}
   .decl span{display:block;opacity:0;transform:translateY(10px);animation:linea .7s cubic-bezier(.23,1,.32,1) forwards}
-  .decl span:nth-child(1){animation-delay:.5s}.decl span:nth-child(2){animation-delay:1s}.decl span:nth-child(3){animation-delay:1.5s}.decl span:nth-child(4){animation-delay:2.1s}
+  .decl span:nth-child(1){animation-delay:.5s}.decl span:nth-child(2){animation-delay:1s}.decl span:nth-child(3){animation-delay:1.5s}.decl span:nth-child(4){animation-delay:2.1s}.decl span:nth-child(5){animation-delay:2.6s}
   .decl .rem{margin-top:.4rem;color:#fff;font-weight:800;font-size:1.3rem}
   @keyframes linea{to{opacity:1;transform:none}}
   .camis{perspective:900px;animation:none}
@@ -231,6 +231,13 @@
   .prog i{width:1.6rem;height:4px;border-radius:2px;background:var(--line-2);transition:background .3s,width .3s}
   .prog i.on{background:var(--hot);width:2.8rem}
 
+  .giro{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.23,1,.32,1);transform:rotateY(var(--giro,0deg))}
+  .cara{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .cara.espalda{position:absolute;inset:0;transform:rotateY(180deg)}
+  .ver-esp{display:block;margin:.7rem auto 0;font:inherit;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;padding:.55rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .decl .pers{margin-top:.6rem;color:var(--gold);font-weight:700;animation-delay:2.6s}
+  .prev-esp{margin:.9rem auto 0;max-width:13rem}
+  .prev-esp svg{display:block;width:100%;height:auto}
   .frase-sola{display:none}
   @media (prefers-reduced-motion:reduce){
     .escena{height:auto;margin-top:2rem}.stage{position:static;height:auto;padding:2rem 0}.frases{min-height:0}
@@ -268,7 +275,7 @@
     <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
     <div class="top">
       <a href="index.html" aria-label="Volver a Tumbao"><img class="logo" src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" fetchpriority="high"></a>
-      <span class="preventa" id="chip-preventa"><i></i><span id="chip-t">Preventa abierta</span></span>
+      <span class="preventa" id="chip-preventa"><i></i><span id="chip-t">Preventa · con tu nombre</span></span>
     </div>
     <div class="hero-g">
       <div class="hero-tx">
@@ -279,12 +286,13 @@
           <span>Me muevo sin pedir permiso.</span>
           <span>Me río más fuerte y suelto lo que pesa.</span>
           <span class="rem">Y 2027 me encuentra bailando.</span>
+          <span class="pers">Y la camiseta lleva mi nombre en la espalda.</span>
         </p>
         <a class="btn" href="#kit" id="cta-hero">Quiero ponerme esta declaración</a>
-        <p class="cierra" id="cierra">Se hace por pedido · llega a finales de enero</p>
+        <p class="cierra" id="cierra">Hecha con tu nombre · llega a finales de enero</p>
       </div>
       <figure class="camis" id="camis" style="margin:0">
-        <div class="tilt" id="tilt">
+        <div class="tilt" id="tilt"><div class="giro" id="giro"><div class="cara frente">
         <!-- Maqueta ilustrativa. Cuando esté la foto/mockup real, se cambia este <svg> por <img src="img/camiseta-2027.jpg"> -->
         <svg viewBox="0 0 400 440" role="img" aria-label="Camiseta Tumbao 2027: Baila pa' sanar">
           <defs>
@@ -301,6 +309,22 @@
         </svg>
         <span class="brillo" aria-hidden="true"></span>
         </div>
+        <div class="cara espalda">
+          <svg viewBox="0 0 400 440" role="img" aria-label="Espalda de la camiseta con tu nombre" class="sv-esp">
+            <defs>
+              <linearGradient id="gt2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc14d"/><stop offset=".45" stop-color="#ff6b35"/><stop offset="1" stop-color="#ff2e8f"/></linearGradient>
+              <linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b2c"/><stop offset="1" stop-color="#120d17"/></linearGradient>
+            </defs>
+            <path d="M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 56 130 40 Z" fill="url(#gc2)" stroke="#463c4f" stroke-width="2"/>
+            <path d="M130 40 Q200 56 270 40" fill="none" stroke="#463c4f" stroke-width="5" stroke-linecap="round"/>
+            <text x="200" y="128" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="12" letter-spacing="5" fill="#8a7e94">BAILA PA' SANAR · 2027</text>
+            <text class="nom-esp" x="200" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="64" letter-spacing="-1" fill="url(#gt2)">TU NOMBRE</text>
+            <rect x="120" y="250" width="160" height="5" rx="2.5" fill="#f7de4a" transform="rotate(-1.5 200 252)"/>
+            <text x="200" y="372" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="46" fill="none" stroke="url(#gt2)" stroke-width="1.8">2027</text>
+          </svg>
+        </div>
+        </div></div>
+        <button type="button" class="ver-esp" id="ver-esp" aria-pressed="false">Ver la espalda con tu nombre ↻</button>
         <figcaption>Diseño ilustrativo. La estampa final puede variar un poco.</figcaption>
       </figure>
     </div>
@@ -338,7 +362,7 @@
     <div class="razones">
       <div class="razon rv"><span class="ic" aria-hidden="true">💜</span><b>Tu declaración de 2027</b><span>La estrenas el día que quieras y cada vez que llegues a clase, tu año se ve.</span></div>
       <div class="razon rv"><span class="ic" aria-hidden="true">🫶</span><b>Se reconoce en la pista</b><span>Cuando ves otra igual, sabes que ahí hay alguien de los tuyos. Esa es la comunidad.</span></div>
-      <div class="razon rv"><span class="ic" aria-hidden="true">🕒</span><b>Preventa, por pedido</b><span>Se hace solo lo que se pide. Por eso hay fecha de cierre y por eso es de edición única.</span></div>
+      <div class="razon rv"><span class="ic" aria-hidden="true">✍️</span><b>Lleva tu nombre</b><span>Cada una se hace con el nombre de quien la pide en la espalda. Por eso es tuya y de nadie más, y por eso se demora.</span></div>
     </div>
   </section>
 
@@ -347,7 +371,7 @@
     <div class="kit-t">
       <span class="eyebrow">Arma tu kit</span>
       <h2 id="t-kit">Elige cómo <span class="g">llegas a bailar.</span></h2>
-      <p>Solo la camiseta o el kit completo para la clase. Si ya bailas con Tumbao, tu kit sale más barato.</p>
+      <p>Todas llevan tu nombre en la espalda. Solo la camiseta o el kit completo para la clase. Si ya bailas con Tumbao, tu kit sale más barato.</p>
     </div>
 
     <div class="kits" id="kits" role="radiogroup" aria-label="Tu kit"></div>
@@ -365,12 +389,17 @@
         <label class="l" for="nombre">Tu nombre</label>
         <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Como te dicen en clase" maxlength="60">
 
+        <label class="l" for="nom-esp">Nombre en la espalda <span style="color:var(--tx-3);font-weight:500">(hasta <span id="max-n">12</span> letras)</span></label>
+        <input type="text" id="nom-esp" name="nom-esp" autocomplete="off" autocapitalize="characters" placeholder="Como quieres que se lea" maxlength="12" spellcheck="false">
+        <div class="prev-esp" id="prev-esp" aria-hidden="true"></div>
+
         <label class="l" id="l-talla">Tu talla</label>
         <div class="tallas" id="tallas" role="group" aria-labelledby="l-talla"></div>
         <p class="nota-t">¿Dudas con la talla? Escríbenos y te ayudamos antes de pagar.</p>
 
         <div class="resumen" aria-live="polite">
           <div class="fila"><span>Kit</span><b id="rs-kit">—</b></div>
+          <div class="fila"><span>Nombre atrás</span><b id="rs-nom">—</b></div>
           <div class="fila" id="rs-pal" hidden><span>Mi 2027 es para</span><b id="rs-pal-v">—</b></div>
           <div class="fila"><span>Precio</span><b id="rs-base">—</b></div>
           <div class="fila desc" id="rs-desc-f" hidden><span id="rs-desc-l">Tu descuento</span><b id="rs-desc">—</b></div>
@@ -396,7 +425,7 @@
     <h2 id="t-p">Tres pasos y <span class="g">ya es tuya.</span></h2>
     <div class="pasos">
       <div class="paso rv"><b>Pides y pagas</b><span>Eliges kit y talla, y nos mandas el comprobante por WhatsApp.</span></div>
-      <div class="paso rv"><b>La hacemos</b><span>Cuando cierra la preventa mandamos a hacer todas juntas. Te avisamos cómo va.</span></div>
+      <div class="paso rv"><b>La hacemos</b><span>Cuando cierra la preventa mandamos a hacer todas juntas, cada una con su nombre. Por eso toma su tiempo.</span></div>
       <div class="paso rv"><b>La estrenas</b><span>Te avisamos por WhatsApp apenas llegue, a finales de enero. Ponte lista, ponte listo.</span></div>
     </div>
   </section>
@@ -433,6 +462,7 @@ var CONFIG = {
   CIERRE: '2026-12-31',               // último día de la preventa (hora Bogotá). Cambiar si se mueve.
   ENTREGA: 'finales de enero',
   DESCUENTO_PLAN: 0.15,               // descuento del kit para quien tiene mensualidad o tiquetera
+  MAX_NOMBRE: 12,                     // letras del nombre en la espalda
   TALLAS: ['XS','S','M','L','XL'],
   KITS: [
     { id: 'camiseta', nombre: 'La camiseta',        incluye: 'Baila pa\' sanar · Edición 2027',                          precio: 65000,  iconos: ['camisa'] },
@@ -559,12 +589,14 @@ $('#pedido').addEventListener('submit', function(e){
   if (!abierta) return;
   var nombre = $('#nombre').value.trim(), err = $('#err');
   if (nombre.length < 2) { err.textContent = 'Dinos tu nombre para apartarla.'; err.hidden = false; $('#nombre').focus(); return; }
+  var nomEsp = limpioNombre($('#nom-esp').value).trim();
+  if (nomEsp.length < 2) { err.textContent = 'Escribe el nombre que va en la espalda.'; err.hidden = false; $('#nom-esp').focus(); return; }
   if (!estado.talla) { err.textContent = 'Elige tu talla.'; err.hidden = false; return; }
   err.hidden = true;
   var k = kitActual(), dto = estado.plan !== 'ninguno', total = dto ? conDescuento(k.precio) : k.precio;
   var planTxt = estado.plan === 'activo' ? 'Tengo plan activo (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : estado.plan === 'comprando' ? 'Voy a sacar mi plan (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : 'Sin plan';
   var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027 (preventa).\n' +
-    '• Kit: ' + k.nombre + (estado.palabra ? '\n• Mi 2027 es para: ' + estado.palabra : '') + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
+    '• Kit: ' + k.nombre + (estado.palabra ? '\n• Mi 2027 es para: ' + estado.palabra : '') + '\n• Nombre en la espalda: ' + nomEsp + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
     '\nVoy a transferir y les mando el comprobante.';
   mostrarPago();
   window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
@@ -588,7 +620,8 @@ function mostrarPago(){
 
 /* ── dudas ── */
 var DUDAS = [
-  ['¿Cuándo llega?', 'Se hace por pedido: cierra la preventa, la mandamos a hacer y te avisamos por WhatsApp. Llega a ' + CONFIG.ENTREGA + '.'],
+  ['¿Por qué demora?', 'Porque es personalizada: cada camiseta se hace con tu nombre. Cierra la preventa, se manda a hacer todo junto y llega a ' + CONFIG.ENTREGA + '.'],
+  ['¿Qué nombre le pongo?', 'El que quieras: el tuyo, un apodo o tu palabra. Hasta ' + CONFIG.MAX_NOMBRE + ' letras. Ojo: una vez se manda a hacer, no se puede cambiar.'],
   ['¿Cómo pago?', 'Por transferencia. Te mostramos los datos al apartar y nos mandas el comprobante por WhatsApp.'],
   ['¿Y si no me queda?', 'Escríbenos antes de pagar y te ayudamos a elegir la talla.'],
   ['¿Cómo funciona el descuento?', 'Si tienes mensualidad o tiquetera vigente, el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '% menos. Lo confirmamos al recibir tu pedido.'],
@@ -661,6 +694,23 @@ PALABRAS.forEach(function(p){
   var t0 = performance.now();
   (function paso(t){ var k = Math.min(1, (t - t0) / 1400); if (el) el.textContent = Math.round(d * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); })(t0);
 })();
+
+/* nombre en la espalda: se ve en vivo en la maqueta del hero y en la vista previa del pedido */
+$('#max-n').textContent = CONFIG.MAX_NOMBRE;
+$('#nom-esp').maxLength = CONFIG.MAX_NOMBRE;
+var prev = document.querySelector('.sv-esp').cloneNode(true); prev.removeAttribute('class'); $('#prev-esp').appendChild(prev);
+function limpioNombre(v){ return v.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ ]/g, '').replace(/\s+/g, ' ').slice(0, CONFIG.MAX_NOMBRE); }
+function pintaNombre(){
+  var n = limpioNombre($('#nom-esp').value), t = n.trim() || 'TU NOMBRE';
+  document.querySelectorAll('.nom-esp, #prev-esp text:nth-of-type(2)').forEach(function(el){
+    el.textContent = t; el.setAttribute('font-size', String(Math.max(30, Math.min(64, Math.floor(210 / Math.max(t.length * .62, 1))))));
+  });
+  $('#rs-nom').textContent = n.trim() || '—';
+}
+$('#nom-esp').addEventListener('input', function(){ this.value = limpioNombre(this.value); pintaNombre(); $('#err').hidden = true; });
+function giraA(esp){ $('#giro').style.setProperty('--giro', esp ? '180deg' : '0deg'); $('#ver-esp').setAttribute('aria-pressed', esp ? 'true' : 'false'); $('#ver-esp').textContent = esp ? 'Ver el frente ↻' : 'Ver la espalda con tu nombre ↻'; }
+$('#ver-esp').addEventListener('click', function(){ giraA(this.getAttribute('aria-pressed') !== 'true'); });
+pintaNombre();
 
 /* camiseta que sigue al dedo / al mouse */
 (function(){
