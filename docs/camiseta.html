@@ -10,7 +10,7 @@
 <meta property="og:title" content="Baila pa' sanar · Camiseta Tumbao 2027">
 <meta property="og:description" content="Este 2027 me elijo. Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. Camiseta con tu nombre. Preventa abierta.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tumbaobaila.com/img/og-tumbao.jpg">
+<meta property="og:image" content="https://tumbaobaila.com/img/og-camiseta.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/panel-192.png">
 <style>
@@ -41,9 +41,9 @@
   .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/pase-mensualidad.jpg") center 30%/cover;filter:saturate(1.25) contrast(1.05);opacity:.38}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 70% at 85% 0%,rgba(255,46,143,.42),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(143,61,255,.38),transparent 62%),
     linear-gradient(180deg,rgba(8,5,12,.45) 0%,rgba(8,5,12,.8) 70%,var(--bg) 100%)}
-  .top{display:flex;align-items:center;justify-content:space-between;max-width:62rem;margin:0 auto}
-  .logo{width:4.8rem;height:auto;filter:drop-shadow(0 0 16px rgba(255,46,143,.35))}
-  .preventa{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#2b1204;background:linear-gradient(135deg,#d6ff7a,#9ee23a)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:62rem;margin:0 auto}
+  .logo{width:4.4rem;flex:none;height:auto;filter:drop-shadow(0 0 16px rgba(255,46,143,.35))}
+  .preventa{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .7rem;white-space:nowrap;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#2b1204;background:linear-gradient(135deg,#d6ff7a,#9ee23a)}
   .preventa i{width:.5rem;height:.5rem;border-radius:50%;background:#2b1204;animation:late 1.4s ease-in-out infinite}
   @keyframes late{50%{transform:scale(.4);opacity:.4}}
   .hero-g{max-width:62rem;margin:1.4rem auto 0;display:grid;gap:1.4rem;text-align:center}
@@ -52,10 +52,12 @@
   .lema{margin:1.1rem auto 0;max-width:27rem;font-size:1.15rem;color:var(--tx-2)}
   .lema b{color:#fff}
   .hero .btn{margin:1.4rem auto 0;max-width:22rem}
-  .cierra{margin:.8rem 0 0;font-size:.9rem;color:var(--tx-2)}
+  .desde{margin:.9rem 0 0;font-size:1rem;color:var(--tx-2)}
+  .desde b{color:#fff;font-size:1.15rem}
+  .cierra{margin:.3rem 0 0;font-size:.9rem;color:var(--tx-2)}
   .cierra b{color:var(--gold)}
   .camis{position:relative;max-width:23rem;margin:0 auto;width:100%}
-  .camis::before{content:"";position:absolute;inset:8% 6%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,46,143,.5),rgba(255,107,53,.18) 55%,transparent 70%);filter:blur(30px)}
+  .camis::before{content:"";position:absolute;inset:6% 2% 14%;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#f3e8ff 0%,#eadcfa 38%,rgba(234,220,250,.55) 58%,rgba(255,46,143,.0) 72%);box-shadow:0 0 90px 10px rgba(255,46,143,.35);opacity:.95}
   .camis svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:flota 5s ease-in-out infinite}
   @keyframes flota{50%{transform:translateY(-10px) rotate(-1deg)}}
   .camis figcaption{margin-top:.4rem;font-size:.72rem;color:var(--tx-3)}
@@ -70,6 +72,13 @@
   .manif p em{font-style:normal}
   .manif .firma{margin-top:1.6rem;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--tx-2)}
 
+  .que{margin-top:3.5rem;max-width:44rem;margin-left:auto;margin-right:auto}
+  .que h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+  .que-p{margin:1rem 0 1.4rem;font-size:1.12rem;color:var(--tx-2)}
+  .datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .datos li{padding:1rem;border-radius:20px;background:var(--bg-2);border:1px solid var(--line)}
+  .datos b{display:block;font-size:1.05rem;letter-spacing:-.02em}
+  .datos span{font-size:.86rem;color:var(--tx-2)}
   /* ───── cifras / razones ───── */
   .razones{display:grid;gap:.8rem;margin-top:1.4rem}
   .razon{padding:1.2rem;border-radius:24px;background:var(--bg-2);border:1px solid var(--line)}
@@ -137,6 +146,17 @@
   .resumen .desc b{color:var(--lime)}
   .err{margin:.8rem 0 0;color:#ff8fa8;font-size:.92rem;font-weight:600}
   .pedido .btn{margin-top:1.1rem}
+  .listo{margin-top:1.4rem;padding:1.1rem;border-radius:20px;border:1.5px solid var(--lime);background:rgba(198,255,61,.06)}
+  .listo h4{margin:0 0 .8rem;font-size:1.15rem}
+  .listo ol{margin:0;padding-left:1.2rem;display:grid;gap:1rem;font-size:.96rem;color:var(--tx-2)}
+  .listo ol b{color:#fff}
+  .listo dl{margin:.6rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;font-size:.92rem}
+  .listo dt{color:var(--tx-3)}.listo dd{margin:0;font-weight:700;color:#fff;word-break:break-all}
+  .listo .copia{margin-top:.7rem;display:flex;gap:.5rem;flex-wrap:wrap}
+  .listo .copia button{font:inherit;font-weight:700;font-size:.85rem;padding:.5rem .8rem;border-radius:99px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--tx);cursor:pointer}
+  .listo .btn{margin-top:.7rem;font-size:.98rem;padding:.8rem 1rem}
+  .listo>p{margin:1rem 0 0;font-size:.9rem;color:var(--tx-2)}
+  .nota-t a{color:var(--hot-2)}
   .pago{margin-top:1.2rem;padding:1rem;border-radius:18px;border:1px solid var(--line-2);background:var(--bg-3)}
   .pago h4{margin:0 0 .6rem;font-size:1rem}
   .pago dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;font-size:.94rem}
@@ -198,7 +218,7 @@
   .camis{perspective:900px;animation:none}
   .camis .tilt{position:relative;transform-style:preserve-3d;transition:transform .18s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--pulso,1))}
   .camis svg{animation:flota 5s ease-in-out infinite}
-  .brillo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 45%);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 92 130 40 Z'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 92 130 40 Z'/></svg>") center/100% 100% no-repeat}
+  .brillo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 45%);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 92 140 38 Z'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 92 140 38 Z'/></svg>") center/100% 100% no-repeat}
   .camis::before{transform:scale(var(--pulso,1))}
 
   /* ritmo */
@@ -221,16 +241,19 @@
   @keyframes cambia{from{opacity:0;transform:translateY(.25em) scale(.9);filter:blur(10px)}}
   .chips.pal button{font-size:1.05rem;padding:.7rem 1.2rem}
   .chips.pal button[aria-pressed="true"]{background:linear-gradient(100deg,#ff7a3d,#ff2e8f);border-color:transparent;color:#fff}
+  .para-cta{max-width:22rem;margin:1.2rem auto 0}
   .para-n{margin:1rem 0 0;font-size:.88rem;color:var(--tx-3)}
 
   /* escena de la declaración: se queda fija y las frases cambian con el scroll */
-  .escena{position:relative;height:420svh;margin-top:2rem}
+  .escena{position:relative;height:330svh;margin-top:2rem}
   .stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:46rem;margin:0 auto;padding:0 .2rem;overflow:visible}
   .stage .glow{position:absolute;z-index:-1;left:50%;top:50%;width:min(90vw,40rem);height:min(90vw,40rem);border-radius:50%;transform:translate(-50%,-50%);filter:blur(80px);opacity:.38;background:var(--c1,#ff2e8f);transition:background .8s}
-  .frases{position:relative;width:100%;min-height:14rem}
+  .frases{position:relative;width:100%;min-height:15rem;margin-bottom:5rem}
   .frase{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%);margin:0;font-size:clamp(2.6rem,13.5vw,5.6rem);line-height:.98;font-weight:800;letter-spacing:-.05em;opacity:0;filter:blur(12px);transition:opacity .6s ease,filter .6s ease,transform .8s cubic-bezier(.23,1,.32,1)}
   .frase.on{opacity:1;filter:none;transform:translateY(-50%)}
   .frase.va{opacity:0;filter:blur(12px);transform:translateY(-70%)}
+  .esc-cta{position:absolute;left:0;bottom:calc(12svh + 2rem);max-width:20rem;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .5s,transform .5s}
+  .esc-cta.on{opacity:1;pointer-events:auto;transform:none}
   .prog{position:absolute;left:0;bottom:12svh;display:flex;gap:.4rem}
   .prog i{width:1.6rem;height:4px;border-radius:2px;background:var(--line-2);transition:background .3s,width .3s}
   .prog i.on{background:var(--hot);width:2.8rem}
@@ -245,10 +268,13 @@
   .frase-sola{display:none}
   @media (prefers-reduced-motion:reduce){
     .escena{height:auto;margin-top:2rem}.stage{position:static;height:auto;padding:2rem 0}.frases{min-height:0}
-    .frase{position:static;opacity:1;filter:none;transform:none;margin-bottom:1rem}.prog{display:none}
+    .frase{position:static;opacity:1;filter:none;transform:none;margin-bottom:1rem}.prog{display:none}.esc-cta{position:static;opacity:1;pointer-events:auto;transform:none;margin-top:1rem}
     .decl span,.decl .ln b,.decl .rem em,.hero-tx h1{animation:none;opacity:1;transform:none}.blob{animation:none}
   }
 
+  .pie{max-width:62rem;margin:0 auto;padding:2.4rem 1.1rem 8rem;text-align:center;color:var(--tx-3);font-size:.9rem}
+  .pie img{width:5rem;height:auto;opacity:.85}
+  .pie p{margin:.6rem 0 0}.pie a{color:var(--tx-2)}
   .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
   .rv.on{opacity:1;transform:none}
 
@@ -259,7 +285,7 @@
     .lema{margin-left:0}
     .hero .btn{margin-left:0}
     .eq{margin-left:0}
-    .razones{grid-template-columns:repeat(3,1fr)}
+    .datos{grid-template-columns:repeat(4,1fr)}
     .kits{grid-template-columns:repeat(3,1fr)}
     .pasos{grid-template-columns:repeat(3,1fr)}
     .paso{padding:4.2rem 1.2rem 1.2rem}
@@ -279,7 +305,7 @@
     <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
     <div class="top">
       <a href="index.html" aria-label="Volver a Tumbao"><img class="logo" src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" fetchpriority="high"></a>
-      <span class="preventa" id="chip-preventa"><i></i><span id="chip-t">Preventa · con tu nombre</span></span>
+      <span class="preventa" id="chip-preventa"><i></i><span id="chip-t">Preventa abierta</span></span>
     </div>
     <div class="hero-g">
       <div class="hero-tx">
@@ -290,8 +316,9 @@
           <span class="rem">pero sobre todo, <em class="g">sanar.</em></span>
           <span class="pers">Y mi camiseta lleva mi nombre en la espalda.</span>
         </p>
-        <a class="btn" href="#kit" id="cta-hero">Quiero ponerme esta declaración</a>
-        <p class="cierra" id="cierra">Hecha con tu nombre · llega a finales de enero</p>
+        <a class="btn" href="#kit" id="cta-hero">Quiero mi camiseta</a>
+        <p class="desde" id="desde">Desde <b id="desde-p">$65.000</b> · con tu nombre en la espalda</p>
+        <p class="cierra" id="cierra">Llega a finales de enero</p>
       </div>
       <figure class="camis" id="camis" style="margin:0">
         <div class="tilt" id="tilt"><div class="giro" id="giro"><div class="cara frente">
@@ -301,8 +328,8 @@
             <linearGradient id="gt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc14d"/><stop offset=".45" stop-color="#ff6b35"/><stop offset="1" stop-color="#ff2e8f"/></linearGradient>
             <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b2c"/><stop offset="1" stop-color="#120d17"/></linearGradient>
           </defs>
-          <path d="M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 92 130 40 Z" fill="url(#gc)" stroke="#463c4f" stroke-width="2"/>
-          <path d="M130 40 Q200 92 270 40" fill="none" stroke="#463c4f" stroke-width="5" stroke-linecap="round"/>
+          <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 92 140 38 Z" fill="url(#gc)" stroke="#463c4f" stroke-width="2"/>
+          <path d="M140 38 Q200 92 260 38" fill="none" stroke="#463c4f" stroke-width="5" stroke-linecap="round"/>
           <text x="200" y="196" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="62" letter-spacing="-3" fill="url(#gt)">BAILA</text>
           <text x="200" y="246" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#f4eff6">PA' SANAR</text>
           <rect x="146" y="262" width="108" height="5" rx="2.5" fill="#f7de4a" transform="rotate(-1.5 200 264)"/>
@@ -317,8 +344,8 @@
               <linearGradient id="gt2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc14d"/><stop offset=".45" stop-color="#ff6b35"/><stop offset="1" stop-color="#ff2e8f"/></linearGradient>
               <linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b2c"/><stop offset="1" stop-color="#120d17"/></linearGradient>
             </defs>
-            <path d="M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 56 130 40 Z" fill="url(#gc2)" stroke="#463c4f" stroke-width="2"/>
-            <path d="M130 40 Q200 56 270 40" fill="none" stroke="#463c4f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 56 140 38 Z" fill="url(#gc2)" stroke="#463c4f" stroke-width="2"/>
+            <path d="M140 38 Q200 56 260 38" fill="none" stroke="#463c4f" stroke-width="5" stroke-linecap="round"/>
             <text x="200" y="128" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="12" letter-spacing="5" fill="#8a7e94">BAILA PA' SANAR · 2027</text>
             <text class="nom-esp" x="200" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="64" letter-spacing="-1" fill="url(#gt2)">TU NOMBRE</text>
             <rect x="120" y="250" width="160" height="5" rx="2.5" fill="#f7de4a" transform="rotate(-1.5 200 252)"/>
@@ -340,11 +367,12 @@
 
   <!-- ═════════ MI 2027 ES PARA… ═════════ -->
   <section class="para" id="para" aria-labelledby="t-para">
-    <span class="eyebrow">Hazla tuya</span>
+    <span class="eyebrow">Tu intención del año</span>
     <h2 id="t-para">En 2027 yo elijo…</h2>
     <div class="palabra g" id="palabra" aria-live="polite">sanar</div>
     <div class="chips pal" id="pal" role="group" aria-label="Elige tu palabra"></div>
-    <p class="para-n" id="para-n">Toca lo que eliges. Va con tu pedido.</p>
+    <p class="para-n" id="para-n">Toca lo que eliges. La anotamos junto a tu pedido.</p>
+    <a class="btn rosa para-cta" id="para-cta" href="#kit" hidden>Ya lo elegí: quiero mi camiseta</a>
   </section>
 
   <!-- ═════════ DECLARACIÓN (escena que avanza con el scroll) ═════════ -->
@@ -354,42 +382,46 @@
       <span class="eyebrow">La declaración</span>
       <div class="frases" id="frases"></div>
       <div class="prog" id="prog" aria-hidden="true"></div>
+      <a class="btn esc-cta" id="esc-cta" href="#kit" tabindex="-1">Quiero mi camiseta</a>
     </div>
   </section>
 
-  <!-- ═════════ RAZONES ═════════ -->
-  <section aria-labelledby="t-r">
-    <span class="eyebrow">¿Por qué esta camiseta?</span>
-    <h2 id="t-r">No es un merch. <span class="g">Es una promesa.</span></h2>
-    <div class="razones">
-      <div class="razon rv"><span class="ic" aria-hidden="true">💜</span><b>Tu declaración de 2027</b><span>La estrenas el día que quieras y cada vez que llegues a clase, tu año se ve.</span></div>
-      <div class="razon rv"><span class="ic" aria-hidden="true">🫶</span><b>Se reconoce en la pista</b><span>Cuando ves otra igual, sabes que ahí hay alguien de los tuyos. Esa es la comunidad.</span></div>
-      <div class="razon rv"><span class="ic" aria-hidden="true">✍️</span><b>Lleva tu nombre</b><span>Cada una se hace con el nombre de quien la pide en la espalda. Por eso es tuya y de nadie más, y por eso se demora.</span></div>
-    </div>
+  <!-- ═════════ QUÉ ES TUMBAO + LO ESENCIAL ═════════ -->
+  <section class="que" aria-labelledby="t-que">
+    <span class="eyebrow">Para que sepas</span>
+    <h2 id="t-que">Tumbao es tu clase de baile en <span class="g">Barrancabermeja.</span></h2>
+    <p class="que-p">Un lugar seguro donde llegas como estás, sin saber bailar y sin pena, y sales con más ganas, más alegre y con más confianza. Esta camiseta es la declaración de ese lugar.</p>
+    <ul class="datos">
+      <li><b>Con tu nombre</b><span>En la espalda, hecha para ti.</span></li>
+      <li><b id="d-precio">Desde $65.000</b><span>Camiseta sola o en kit.</span></li>
+      <li><b>Pagas por transferencia</b><span>Bancolombia o Bre-B.</span></li>
+      <li><b>Finales de enero</b><span>Te avisamos cuando llegue.</span></li>
+    </ul>
   </section>
 
   <!-- ═════════ KIT + COMPRA ═════════ -->
   <section id="kit" aria-labelledby="t-kit">
     <div class="kit-t">
-      <span class="eyebrow">Arma tu kit</span>
-      <h2 id="t-kit">Elige cómo <span class="g">llegas a bailar.</span></h2>
-      <p>Todas llevan tu nombre en la espalda. Solo la camiseta o el kit completo para la clase. Si ya bailas con Tumbao, tu kit sale más barato.</p>
+      <span class="eyebrow">Paso 1 de 3 · Elige tu kit</span>
+      <h2 id="t-kit">¿Con qué llegas <span class="g">a clase?</span></h2>
+      <p>Todas las camisetas llevan tu nombre en la espalda. Llévala sola o completa tu kit con toalla y termo.</p>
     </div>
 
     <div class="kits" id="kits" role="radiogroup" aria-label="Tu kit"></div>
 
     <div class="compra">
       <div class="plan-box" id="plan-box">
-        <h3>¿Tienes plan en Tumbao?</h3>
-        <p>Quien baila, estrena con descuento. Es nuestra forma de decirte gracias por venir.</p>
+        <h3>¿Ya bailas en Tumbao?</h3>
+        <p>Con mensualidad o tiquetera, tu kit sale <b id="dto-n">15</b>% más barato. Es nuestra forma de decirte gracias.</p>
         <div class="opts" id="opts" role="radiogroup" aria-label="Tu plan"></div>
         <div class="empuja" id="empuja" hidden></div>
       </div>
 
       <form class="pedido" id="pedido" novalidate>
-        <h3>Tu pedido</h3>
-        <label class="l" for="nombre">Tu nombre</label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Como te dicen en clase" maxlength="60">
+        <span class="eyebrow" style="margin-bottom:.4rem">Paso 2 de 3</span>
+        <h3>Personalízala</h3>
+        <label class="l" for="nombre">¿Quién hace el pedido?</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="60">
 
         <label class="l" for="nom-esp">Nombre en la espalda <span style="color:var(--tx-3);font-weight:500">(hasta <span id="max-n">12</span> letras)</span></label>
         <input type="text" id="nom-esp" name="nom-esp" autocomplete="off" autocapitalize="characters" placeholder="Como quieres que se lea" maxlength="12" spellcheck="false">
@@ -397,7 +429,7 @@
 
         <label class="l" id="l-talla">Tu talla</label>
         <div class="tallas" id="tallas" role="group" aria-labelledby="l-talla"></div>
-        <p class="nota-t">¿Dudas con la talla? Escríbenos y te ayudamos antes de pagar.</p>
+        <p class="nota-t">¿No sabes cuál es la tuya? <a id="wa-talla" target="_blank" rel="noopener" href="#">Te ayudamos por WhatsApp</a> antes de pagar.</p>
 
         <div class="resumen" aria-live="polite">
           <div class="fila"><span>Kit</span><b id="rs-kit">—</b></div>
@@ -409,13 +441,22 @@
         </div>
         <p class="err" id="err" role="alert" hidden></p>
 
-        <button class="btn" type="submit" id="enviar">Apartar mi camiseta por WhatsApp</button>
-        <p class="seguro">Te abre WhatsApp con tu pedido listo. Tu pedido queda apartado cuando mandas el comprobante.</p>
+        <span class="eyebrow" style="margin:1.4rem 0 .4rem">Paso 3 de 3</span>
+        <button class="btn" type="submit" id="enviar">Apartar mi camiseta</button>
+        <p class="seguro">Se abre WhatsApp con tu pedido ya escrito. Queda apartada cuando nos mandas el comprobante.</p>
 
-        <div class="pago" id="pago" hidden>
-          <h4>Para pagar por transferencia</h4>
-          <dl id="pago-dl"></dl>
-          <div class="copia" id="pago-copia"></div>
+        <div class="listo" id="listo" hidden tabindex="-1">
+          <h4>¡Casi lista! Te faltan dos cosas</h4>
+          <ol>
+            <li><b>Transfiere <span id="listo-monto">—</span></b> a:
+              <dl id="pago-dl"></dl>
+              <div class="copia" id="pago-copia"></div>
+            </li>
+            <li><b>Mándanos el comprobante por WhatsApp.</b> Ya abrimos el chat con tu pedido; solo adjunta la foto de la transferencia.
+              <a class="btn rosa" id="listo-wa" target="_blank" rel="noopener" href="#">Abrir WhatsApp otra vez</a>
+            </li>
+          </ol>
+          <p>Cuando lo veamos, te confirmamos y tu camiseta con tu nombre queda apartada.</p>
         </div>
       </form>
     </div>
@@ -448,6 +489,12 @@
   </section>
 
 </div>
+
+<footer class="pie">
+  <a href="index.html" aria-label="Tumbao"><img src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" loading="lazy"></a>
+  <p>Clases de baile en Barrancabermeja.<br>Baila pa' sanar.</p>
+  <p class="pie-l"><a id="wa-pie" target="_blank" rel="noopener" href="#">Escríbenos por WhatsApp</a> · <a href="mensualidad.html">Ver planes</a> · <a href="privacidad.html">Privacidad</a></p>
+</footer>
 
 <div class="barra" id="barra" aria-hidden="true">
   <div class="t" id="barra-t">Camiseta Tumbao 2027<small>Preventa abierta</small></div>
@@ -499,6 +546,7 @@ if (quedan < 0) {
 } else {
   var cuando = quedan === 0 ? '<b>Hoy</b> cierra la preventa' : quedan === 1 ? 'Cierra <b>mañana</b>' : 'Cierra el <b>' + cierreTxt + '</b> · quedan <b>' + quedan + ' días</b>';
   $('#cierra').innerHTML = cuando + ' · llega a ' + CONFIG.ENTREGA;
+  $('#cierra').style.color = 'var(--tx-2)';
   $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>' + (quedan <= 1 ? (quedan === 0 ? 'Último día de preventa' : 'Cierra mañana') : 'Preventa hasta el ' + cierreTxt) + '</small>';
 }
 
@@ -525,8 +573,8 @@ CONFIG.KITS.forEach(function(k){
 
 /* ── opciones de plan ── */
 var PLANES = [
-  { id: 'ninguno',    t: 'Todavía no tengo plan',       d: 'Pago el precio normal' },
-  { id: 'activo',     t: 'Ya tengo plan activo',        d: 'Mensualidad o tiquetera vigente', tag: true },
+  { id: 'ninguno',    t: 'Todavía no',                  d: 'Pago el precio normal' },
+  { id: 'activo',     t: 'Sí, tengo plan activo',       d: 'Mensualidad o tiquetera vigente', tag: true },
   { id: 'comprando',  t: 'Voy a sacar mi plan',         d: 'Mensualidad o tiquetera de 8, ahora', tag: true }
 ];
 var optsEl = $('#opts');
@@ -580,7 +628,7 @@ function pintar(){
 
   var b = $('#enviar');
   b.disabled = !abierta;
-  b.textContent = abierta ? 'Apartar mi camiseta por WhatsApp' : 'Preventa cerrada';
+  b.textContent = abierta ? 'Apartar mi camiseta' : 'Preventa cerrada';
   $('#barra-ir').textContent = abierta ? 'Apartar' : 'Avísame';
   if (!abierta) $('#barra-ir').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, quiero que me avisen cuando abran otra tanda de la camiseta 2027.');
 }
@@ -600,15 +648,20 @@ $('#pedido').addEventListener('submit', function(e){
   var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027 (preventa).\n' +
     '• Kit: ' + k.nombre + (estado.palabra ? '\n• Este 2027 elijo: ' + estado.palabra : '') + '\n• Nombre en la espalda: ' + nomEsp + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
     '\nVoy a transferir y les mando el comprobante.';
+  var waUrl = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt);
+  $('#listo-monto').textContent = pesos(total); $('#listo-wa').href = waUrl;
   mostrarPago();
-  window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  window.open(waUrl, '_blank', 'noopener');
 });
 
 /* ── datos de pago: los mismos que ya publica la página de mensualidad ── */
 function mostrarPago(){
-  var box = $('#pago'); if (!box.hidden) return;
+  var box = $('#listo');
+  var abre = function(){ box.hidden = false; box.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' }); box.focus({ preventScroll: true }); };
+  if (box.dataset.ok) { abre(); return; }
   fetch('datos-pago.json').then(function(r){ return r.json(); }).then(function(d){
-    var fila = function(k, v){ return '<dt>' + k + '</dt><dd>' + String(v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }) + '</dd>'; };
+    var e = function(v){ return String(v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+    var fila = function(k, v){ return '<dt>' + k + '</dt><dd>' + e(v) + '</dd>'; };
     $('#pago-dl').innerHTML = fila('Banco', d.banco) + fila('Cuenta', d.tipo_cuenta + ' ' + d.numero_cuenta) + fila('A nombre de', d.titular) + fila('Llave Bre-B', d.llave_breb + ' (' + d.tipo_llave + ')');
     var c = $('#pago-copia'); c.innerHTML = '';
     [['Copiar cuenta', d.numero_cuenta], ['Copiar llave', d.llave_breb]].forEach(function(x){
@@ -616,8 +669,8 @@ function mostrarPago(){
       bt.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(x[1]) : Promise.reject()).then(function(){ bt.textContent = '¡Copiado!'; setTimeout(function(){ bt.textContent = x[0]; }, 1500); }).catch(function(){}); });
       c.appendChild(bt);
     });
-    box.hidden = false;
-  }).catch(function(){});
+    box.dataset.ok = '1'; abre();
+  }).catch(function(){ $('#pago-dl').innerHTML = '<dt></dt><dd>Te los enviamos por WhatsApp.</dd>'; box.dataset.ok = '1'; abre(); });
 }
 
 /* ── dudas ── */
@@ -640,6 +693,8 @@ DUDAS.forEach(function(d){
   });
   chips.appendChild(bt);
 });
+$('#wa-pie').href = 'https://wa.me/' + CONFIG.WHATSAPP;
+$('#wa-talla').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, necesito ayuda para elegir mi talla de la camiseta 2027.');
 $('#wa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, tengo una duda sobre la camiseta 2027.');
 
 /* ── el manifiesto se enciende línea por línea; lo demás aparece al llegar ── */
@@ -680,7 +735,7 @@ PALABRAS.forEach(function(p){
     palEl.textContent = p.w; palEl.style.backgroundImage = 'linear-gradient(100deg,#fff,' + p.c + ')';
     palEl.classList.remove('sw'); void palEl.offsetWidth; palEl.classList.add('sw');
     document.documentElement.style.setProperty('--c1', p.c);
-    $('#para-n').textContent = p.w === 'sanar' ? 'Sobre todo, sanar. Va escrito en tu pedido.' : 'Eliges ' + p.w + '. Va escrito en tu pedido.';
+    $('#para-n').textContent = p.w === 'sanar' ? 'Sobre todo, sanar. La anotamos junto a tu pedido.' : 'Eliges ' + p.w + '. La anotamos junto a tu pedido.'; $('#para-cta').hidden = false;
     var rp = $('#rs-pal'); if (rp) { rp.hidden = false; $('#rs-pal-v').textContent = p.w; }
   });
   palBox.appendChild(bt);
@@ -752,6 +807,7 @@ function escena(){
   frAct = i;
   for (var n = 0; n < fr.length; n++) { fr[n].className = 'frase' + (n === i ? ' on' : n < i ? ' va' : ''); pg[n].className = n === i ? 'on' : ''; }
   if (i >= 0) $('#stage').style.setProperty('--c1', FRASES[i].c);
+  var ec = $('#esc-cta'); ec.classList.toggle('on', i === FRASES.length - 1); ec.tabIndex = i === FRASES.length - 1 ? 0 : -1;
 }
 var raf = 0;
 function alScroll(){
@@ -805,6 +861,8 @@ if (reducir) { for (var n = 0; n < fr.length; n++) fr[n].className = 'frase'; } 
   });
 })();
 
+var minimo = Math.min.apply(null, CONFIG.KITS.map(function(k){ return k.precio; }));
+$('#desde-p').textContent = pesos(minimo); $('#d-precio').textContent = 'Desde ' + pesos(minimo); $('#dto-n').textContent = Math.round(CONFIG.DESCUENTO_PLAN * 100);
 pintar();
 
 /* ── precios reales de los planes, desde el Worker. Si falla, se quedan los escritos. ── */
