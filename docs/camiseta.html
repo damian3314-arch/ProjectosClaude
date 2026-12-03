@@ -29,7 +29,7 @@
     --papel:#F2ECE0; --arcilla:#E6DDCB; --tinta:#14110F; --tinta-2:#4A443C;
     --ultra:#2A36F5; --lima:#D8FF3E; --nube:#FBF8F1;
     --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
-    --voz:Fraunces,Georgia,serif; --ui:Bricolage,ui-sans-serif,system-ui,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--voz:Fraunces,Georgia,serif; --ui:Bricolage,ui-sans-serif,system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -44,6 +44,7 @@
   h1,h2,h3{font-family:var(--voz);font-weight:700;margin:0;letter-spacing:-.035em;line-height:.98;font-variation-settings:"opsz" 144}
   h2{font-size:clamp(2.4rem,8vw,4.4rem)}
   h2 em,h1 em{font-style:italic;font-weight:500}
+  .tag,.kick,.ticket h4+.fila span,.ticker{font-family:var(--mono)}
   .tag{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1rem;font-family:var(--ui);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
   .tag::before{content:"";width:1.6rem;height:2px;background:currentColor}
 
@@ -124,6 +125,19 @@
   .banda span{display:flex;align-items:center;gap:1.4rem;padding-right:1.4rem;font-family:var(--voz);font-style:italic;font-weight:600;font-size:clamp(1.5rem,5.5vw,2.3rem);letter-spacing:-.02em;white-space:nowrap}
   .banda svg{width:1.2rem;height:1.2rem;fill:var(--ultra);flex:none}
   @keyframes desfila{to{transform:translateX(-50%)}}
+
+  /* cinta tipo ticker (ref. Splitwork): datos duros, en mono */
+  .ticker{position:relative;z-index:3;background:var(--tinta);color:var(--lima);overflow:hidden;padding:.85rem 0;margin-top:2rem;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .ticker .carril{display:flex;width:max-content;animation:desfila 40s linear infinite}
+  .ticker span{display:flex;align-items:center;gap:1.2rem;padding-right:1.2rem}
+  .ticker svg{width:.9rem;height:.9rem;fill:var(--lima)}
+  /* tarjeta lima con pestaña (ref. Splitwork) para el aviso de preventa */
+  .paso-h .n{font-family:var(--mono)}
+  .kitc .dtag{position:absolute;top:-.7rem;left:.9rem;padding:.2rem .7rem;border-radius:.5rem;background:var(--lima);color:var(--tinta);font:800 .74rem var(--mono);transform:rotate(-4deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);display:none}
+  body:not(.dto) .kitc .dtag{display:block}
+  /* píldoras de confianza (ref. Jevi) */
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0}
+  .pills span{padding:.5rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700;box-shadow:inset 0 0 0 2px var(--tinta)}
 
   /* ═════════ declaración · ultramar ═════════ */
   .escena{position:relative;height:340svh;margin-top:-1.5rem;background:var(--ultra);color:var(--nube);border-radius:2.4rem 2.4rem 0 0}
@@ -262,6 +276,9 @@
   .pago .monto small{display:block;font-family:var(--ui);font-size:.85rem;font-weight:600;letter-spacing:0;color:#fff;opacity:.8;margin-top:.4rem}
   .pago dl{margin:0;padding:1rem 1.1rem;border-radius:1.1rem;background:rgba(0,0,0,.22);display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;font-size:.97rem}
   .pago dt{opacity:.75}.pago dd{margin:0;font-weight:700;word-break:break-all}
+  .qr-caja{margin:0 0 1rem;padding:1rem;border-radius:1.3rem;background:#fff;color:var(--tinta);text-align:center}
+  .qr-caja img{width:100%;max-width:15rem;height:auto;margin:0 auto}
+  .qr-caja p{margin:.6rem 0 0;font-size:.88rem;line-height:1.35}
   .pago .copia{margin:.9rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap}
   .pago .copia button{font:inherit;font-weight:700;font-size:.88rem;color:var(--tinta);cursor:pointer;padding:.6rem 1rem;border-radius:999px;border:0;background:var(--lima);transition:transform .16s var(--ease-out)}
   .pago .copia button:active{transform:scale(.95)}
@@ -440,6 +457,8 @@
   </div>
 </div>
 
+<div class="ticker" aria-hidden="true"><div class="carril" id="ticker"></div></div>
+
 <!-- ══════════════ DECLARACIÓN ══════════════ -->
 <section class="escena" id="escena" aria-label="Declaración de Tumbao">
   <div class="stage" id="stage">
@@ -505,6 +524,7 @@
         <div class="paso">
           <div class="paso-h"><span class="n">1</span><h3>Elige tu kit</h3></div>
           <div class="kits" id="kits" role="radiogroup" aria-label="Tu kit"></div>
+          <div class="pills"><span>Nombre incluido</span><span>Pagas aquí</span><span>Llega a finales de enero</span></div>
           <div class="plan">
             <h4>¿Ya bailas en Tumbao?</h4>
             <p>Con mensualidad o tiquetera vigente, tu kit sale <b><span id="dto-n">15</span> % más barato</b>.</p>
@@ -681,7 +701,7 @@ function pintaKits(){
   CONFIG.KITS.forEach(function(k){
     var l = document.createElement('label'); l.className = 'kitc';
     l.innerHTML = (k.sello ? '<span class="sello-k">' + k.sello + '</span>' : '') +
-      '<input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
+      '<em class="dtag">−' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % con plan</em><input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
       '<span class="ico">' + k.iconos.map(function(i){ return ICO[i]; }).join('') + '</span>' +
       '<span><h4>' + k.nombre + '</h4><p class="inc">' + k.incluye + '</p></span>' +
       '<span class="pr"><b data-p="' + k.id + '"></b><s data-s="' + k.id + '" hidden></s></span>';
@@ -691,6 +711,12 @@ function pintaKits(){
 }
 pintaKits();
 
+/* cinta de datos duros */
+(function(){
+  var it = ['Preventa hasta el ' + CONFIG.CIERRE.split('-').reverse().slice(0,2).join('/'), 'Nombre en la espalda', 'Pagas aquí, sin salir', 'Llega a ' + CONFIG.ENTREGA, 'Baila pa\' sanar'];
+  var un = it.map(function(t){ return '<span>' + t + ' <svg><use href="#sEstrella"/></svg></span>'; }).join('');
+  $('#ticker').innerHTML = un + un + un + un;
+})();
 /* ── plan ── */
 var PLANES = [
   { id: 'ninguno',   t: 'Todavía no',             d: 'Pago el precio normal' },
@@ -734,6 +760,7 @@ function pintar(){
   else if (estado.plan === 'comprando') { em.hidden = false; em.innerHTML = 'Saca tu plan primero y luego vuelve aquí: el descuento se aplica cuando tu plan ya está vigente.' + btns; }
   else em.hidden = true;
 
+  document.body.classList.toggle('dto', estado.plan !== 'ninguno'); // pestaña -15 % se ve cuando aún no eligió plan
   var b = $('#enviar');
   b.disabled = !abierta || enCurso;
   b.firstChild.textContent = enCurso ? 'Preparando tu pago… ' : abierta ? 'Ir a pagar ' : 'Preventa cerrada ';
@@ -816,6 +843,7 @@ function pintaPago(){
                   : '<dt>Datos</dt><dd>Te los enviamos por WhatsApp</dd>';
     p.innerHTML = '<span class="tag">paso final</span><h4>Transfiere y listo</h4>' +
       '<div class="monto">' + pesos(pedido.total) + '<small>Transfiere exactamente este valor. Si puedes, hazlo desde una cuenta a nombre de ' + esc(pedido.quien.split(' ')[0]) + ': así reconocemos tu pago más rápido.</small></div>' +
+      (d && d.qr ? '<div class="qr-caja"><img src="' + esc(d.qr) + '" alt="Código QR Bre-B de Tumbao" width="560" height="560"><p>Escanea con la app de tu banco (Bre-B). El QR no trae el valor: escribe <b>' + pesos(pedido.total) + '</b> al pagar.</p></div>' : '') +
       '<dl>' + datos + '</dl>' +
       (d ? '<div class="copia"><button type="button" data-c="' + esc(d.numero_cuenta) + '">Copiar cuenta</button><button type="button" data-c="' + esc(d.llave_breb) + '">Copiar llave</button><button type="button" data-c="' + pedido.total + '">Copiar valor</button></div>' : '') +
       '<button class="btn lima" type="button" id="ya-pague">Ya pagué <svg aria-hidden="true"><use href="#sFlecha"/></svg></button>' +
