@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0710">
 <link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Baila pa' sanar · Camiseta Tumbao 2027">
-<meta property="og:description" content="Preventa abierta. Se hace por pedido y llega a finales de enero. Arma tu kit.">
+<meta property="og:description" content="Este 2027 me elijo. Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. Camiseta con tu nombre. Preventa abierta.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tumbaobaila.com/img/og-tumbao.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -188,8 +188,12 @@
   @keyframes entra{from{opacity:0;transform:translateY(26px) scale(.98)}}
   .decl{margin:1.2rem auto 0;max-width:28rem;font-size:1.22rem;line-height:1.35;font-weight:500;color:var(--tx-2)}
   .decl span{display:block;opacity:0;transform:translateY(10px);animation:linea .7s cubic-bezier(.23,1,.32,1) forwards}
-  .decl span:nth-child(1){animation-delay:.5s}.decl span:nth-child(2){animation-delay:1s}.decl span:nth-child(3){animation-delay:1.5s}.decl span:nth-child(4){animation-delay:2.1s}.decl span:nth-child(5){animation-delay:2.6s}
-  .decl .rem{margin-top:.4rem;color:#fff;font-weight:800;font-size:1.3rem}
+  .decl .ln{animation-delay:.3s}.decl .rem{animation-delay:2.3s}.decl .pers{animation-delay:3.1s}
+  .decl .ln b{display:inline-block;color:#fff;font-weight:800;opacity:0;transform:translateY(.5em) scale(.9);animation:linea .6s cubic-bezier(.23,1,.32,1) var(--d) forwards}
+  .decl .ln{font-size:1.3rem}
+  .decl .rem{margin-top:.3rem;color:var(--tx-2);font-weight:600;font-size:1.25rem}
+  .decl .rem em{display:inline-block;margin-left:.22em;font-style:normal;font-weight:800;font-size:1.7em;letter-spacing:-.04em;vertical-align:-.08em;animation:late2 2.4s ease-in-out 3s infinite}
+  @keyframes late2{50%{transform:scale(1.08)}}
   @keyframes linea{to{opacity:1;transform:none}}
   .camis{perspective:900px;animation:none}
   .camis .tilt{position:relative;transform-style:preserve-3d;transition:transform .18s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--pulso,1))}
@@ -235,14 +239,14 @@
   .cara{backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .cara.espalda{position:absolute;inset:0;transform:rotateY(180deg)}
   .ver-esp{display:block;margin:.7rem auto 0;font:inherit;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;padding:.55rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .decl .pers{margin-top:.6rem;color:var(--gold);font-weight:700;animation-delay:2.6s}
+  .decl .pers{margin-top:.8rem;color:var(--gold);font-weight:700;font-size:1rem}
   .prev-esp{margin:.9rem auto 0;max-width:13rem}
   .prev-esp svg{display:block;width:100%;height:auto}
   .frase-sola{display:none}
   @media (prefers-reduced-motion:reduce){
     .escena{height:auto;margin-top:2rem}.stage{position:static;height:auto;padding:2rem 0}.frases{min-height:0}
     .frase{position:static;opacity:1;filter:none;transform:none;margin-bottom:1rem}.prog{display:none}
-    .decl span,.hero-tx h1{animation:none;opacity:1;transform:none}.blob{animation:none}
+    .decl span,.decl .ln b,.decl .rem em,.hero-tx h1{animation:none;opacity:1;transform:none}.blob{animation:none}
   }
 
   .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
@@ -280,13 +284,11 @@
     <div class="hero-g">
       <div class="hero-tx">
         <p class="kicker" id="kicker">Faltan <b id="dias-n">—</b> días para 2027</p>
-        <h1><span class="l1">Este año</span><br><span class="g l2">me elijo.</span></h1>
+        <h1><span class="l1">Este 2027</span><br><span class="g l2">me elijo.</span></h1>
         <p class="decl" id="decl">
-          <span>Llego como estoy.</span>
-          <span>Me muevo sin pedir permiso.</span>
-          <span>Me río más fuerte y suelto lo que pesa.</span>
-          <span class="rem">Y 2027 me encuentra bailando.</span>
-          <span class="pers">Y la camiseta lleva mi nombre en la espalda.</span>
+          <span class="ln">Elijo <b style="--d:.7s">bailar</b>, <b style="--d:1.05s">disfrutar</b>, <b style="--d:1.4s">reír</b>, <b style="--d:1.75s">soñar</b>,</span>
+          <span class="rem">pero sobre todo, <em class="g">sanar.</em></span>
+          <span class="pers">Y mi camiseta lleva mi nombre en la espalda.</span>
         </p>
         <a class="btn" href="#kit" id="cta-hero">Quiero ponerme esta declaración</a>
         <p class="cierra" id="cierra">Hecha con tu nombre · llega a finales de enero</p>
@@ -339,10 +341,10 @@
   <!-- ═════════ MI 2027 ES PARA… ═════════ -->
   <section class="para" id="para" aria-labelledby="t-para">
     <span class="eyebrow">Hazla tuya</span>
-    <h2 id="t-para">En 2027 yo bailo para…</h2>
+    <h2 id="t-para">En 2027 yo elijo…</h2>
     <div class="palabra g" id="palabra" aria-live="polite">sanar</div>
     <div class="chips pal" id="pal" role="group" aria-label="Elige tu palabra"></div>
-    <p class="para-n" id="para-n">Toca la tuya. Va con tu pedido.</p>
+    <p class="para-n" id="para-n">Toca lo que eliges. Va con tu pedido.</p>
   </section>
 
   <!-- ═════════ DECLARACIÓN (escena que avanza con el scroll) ═════════ -->
@@ -400,7 +402,7 @@
         <div class="resumen" aria-live="polite">
           <div class="fila"><span>Kit</span><b id="rs-kit">—</b></div>
           <div class="fila"><span>Nombre atrás</span><b id="rs-nom">—</b></div>
-          <div class="fila" id="rs-pal" hidden><span>Mi 2027 es para</span><b id="rs-pal-v">—</b></div>
+          <div class="fila" id="rs-pal" hidden><span>Este 2027 elijo</span><b id="rs-pal-v">—</b></div>
           <div class="fila"><span>Precio</span><b id="rs-base">—</b></div>
           <div class="fila desc" id="rs-desc-f" hidden><span id="rs-desc-l">Tu descuento</span><b id="rs-desc">—</b></div>
           <div class="fila tot"><span>Total</span><b class="g" id="rs-tot">—</b></div>
@@ -440,8 +442,8 @@
 
   <!-- ═════════ CIERRE ═════════ -->
   <section class="cierre" id="cierre">
-    <h2><span class="g">Baile, amor y sabor.</span><br>Ese es el plan de 2027.</h2>
-    <p id="cierre-p">Este año me elijo. Y me elijo bailando.</p>
+    <h2>Este 2027 me elijo.<br><span class="g">Y sobre todo, sanar.</span></h2>
+    <p id="cierre-p">Elijo bailar, disfrutar, reír, soñar. Y lo llevo puesto.</p>
     <a class="btn rosa" href="#kit">Quiero mi camiseta</a>
   </section>
 
@@ -596,7 +598,7 @@ $('#pedido').addEventListener('submit', function(e){
   var k = kitActual(), dto = estado.plan !== 'ninguno', total = dto ? conDescuento(k.precio) : k.precio;
   var planTxt = estado.plan === 'activo' ? 'Tengo plan activo (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : estado.plan === 'comprando' ? 'Voy a sacar mi plan (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : 'Sin plan';
   var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027 (preventa).\n' +
-    '• Kit: ' + k.nombre + (estado.palabra ? '\n• Mi 2027 es para: ' + estado.palabra : '') + '\n• Nombre en la espalda: ' + nomEsp + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
+    '• Kit: ' + k.nombre + (estado.palabra ? '\n• Este 2027 elijo: ' + estado.palabra : '') + '\n• Nombre en la espalda: ' + nomEsp + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
     '\nVoy a transferir y les mando el comprobante.';
   mostrarPago();
   window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
@@ -662,12 +664,11 @@ if ('IntersectionObserver' in window) {
 
 /* ═══════════════ 2027: lo vivo de la página ═══════════════ */
 var PALABRAS = [
-  { w: 'sanar',     c: '#ff2e8f' },
-  { w: 'reírme',    c: '#ffc14d' },
-  { w: 'soltar',    c: '#8f3dff' },
-  { w: 'confiar',   c: '#2ec4b6' },
-  { w: 'brillar',   c: '#ff6b35' },
-  { w: 'gozar',     c: '#c6ff3d' }
+  { w: 'bailar',    c: '#ff6b35' },
+  { w: 'disfrutar', c: '#ffc14d' },
+  { w: 'reír',      c: '#c6ff3d' },
+  { w: 'soñar',     c: '#8f3dff' },
+  { w: 'sanar',     c: '#ff2e8f' }
 ];
 estado.palabra = '';
 var palEl = $('#palabra'), palBox = $('#pal');
@@ -679,7 +680,7 @@ PALABRAS.forEach(function(p){
     palEl.textContent = p.w; palEl.style.backgroundImage = 'linear-gradient(100deg,#fff,' + p.c + ')';
     palEl.classList.remove('sw'); void palEl.offsetWidth; palEl.classList.add('sw');
     document.documentElement.style.setProperty('--c1', p.c);
-    $('#para-n').textContent = 'Tu 2027 es para ' + p.w + '. Va escrito en tu pedido.';
+    $('#para-n').textContent = p.w === 'sanar' ? 'Sobre todo, sanar. Va escrito en tu pedido.' : 'Eliges ' + p.w + '. Va escrito en tu pedido.';
     var rp = $('#rs-pal'); if (rp) { rp.hidden = false; $('#rs-pal-v').textContent = p.w; }
   });
   palBox.appendChild(bt);
@@ -734,7 +735,7 @@ var FRASES = [
   { t: 'Y por esa puerta se sale distinto.', c: '#ff2e8f' },
   { t: 'Más suelto. Más alegre. <span class="g">Más tú.</span>', c: '#ffc14d' },
   { t: 'Por dentro y por fuera.', c: '#2ec4b6' },
-  { t: '2027 no se espera. <span class="g">Se baila.</span>', c: '#ff2e8f' }
+  { t: 'Este 2027 me elijo. Y sobre todo, <span class="g">sanar.</span>', c: '#ff2e8f' }
 ];
 var frEl = $('#frases'), pgEl = $('#prog'), esc = $('#escena');
 FRASES.forEach(function(f){
