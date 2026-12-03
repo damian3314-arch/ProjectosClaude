@@ -173,11 +173,77 @@
   .barra .t{flex:1;min-width:0;font-weight:800;line-height:1.1}.barra .t small{display:block;font-weight:500;color:var(--tx-2);font-size:.78rem}
   .barra .btn{width:auto;padding:.8rem 1.2rem;font-size:1rem;white-space:nowrap}
 
+
+  /* ───── 2027: capas del hero ───── */
+  .hero{min-height:92svh;display:flex;flex-direction:column}
+  .num27{position:absolute;z-index:-1;right:-6vw;top:12%;font-size:clamp(11rem,52vw,34rem);font-weight:800;letter-spacing:-.08em;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);user-select:none;pointer-events:none;transform:translateY(calc(var(--sy,0)*-.12px))}
+  .blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+  .blob.b1{width:24rem;height:24rem;left:-8rem;top:20%;background:#ff2e8f;animation:deriva 14s ease-in-out infinite alternate}
+  .blob.b2{width:22rem;height:22rem;right:-6rem;bottom:-4rem;background:#8f3dff;animation:deriva 17s ease-in-out infinite alternate-reverse}
+  @keyframes deriva{to{transform:translate(4rem,-3rem) scale(1.25)}}
+  .hero-g{flex:1}
+  .kicker b{color:var(--gold);font-variant-numeric:tabular-nums}
+  h1 .l1,h1 .l2{display:inline-block}
+  .hero-tx h1{font-size:clamp(3.4rem,17vw,7.4rem);animation:entra .9s cubic-bezier(.23,1,.32,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(26px) scale(.98)}}
+  .decl{margin:1.2rem auto 0;max-width:28rem;font-size:1.22rem;line-height:1.35;font-weight:500;color:var(--tx-2)}
+  .decl span{display:block;opacity:0;transform:translateY(10px);animation:linea .7s cubic-bezier(.23,1,.32,1) forwards}
+  .decl span:nth-child(1){animation-delay:.5s}.decl span:nth-child(2){animation-delay:1s}.decl span:nth-child(3){animation-delay:1.5s}.decl span:nth-child(4){animation-delay:2.1s}
+  .decl .rem{margin-top:.4rem;color:#fff;font-weight:800;font-size:1.3rem}
+  @keyframes linea{to{opacity:1;transform:none}}
+  .camis{perspective:900px;animation:none}
+  .camis .tilt{position:relative;transform-style:preserve-3d;transition:transform .18s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--pulso,1))}
+  .camis svg{animation:flota 5s ease-in-out infinite}
+  .brillo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 45%);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 92 130 40 Z'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><path d='M130 40 L58 76 L16 152 L76 178 L100 142 L100 398 Q100 416 118 416 L282 416 Q300 416 300 398 L300 142 L324 178 L384 152 L342 76 L270 40 Q200 92 130 40 Z'/></svg>") center/100% 100% no-repeat}
+  .camis::before{transform:scale(var(--pulso,1))}
+
+  /* ritmo */
+  .ritmo{max-width:62rem;margin:1.6rem auto 0;width:100%;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
+  .r-btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;padding:.75rem 1.1rem;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+  .r-btn:active{transform:scale(.96)}
+  .r-btn[aria-pressed="true"]{background:linear-gradient(100deg,#ff7a3d,#ff2e8f);border-color:transparent}
+  .clave{display:flex;gap:.32rem;align-items:center}
+  .clave i{width:.62rem;height:.62rem;border-radius:50%;background:var(--line-2);transition:transform .08s,background .08s,box-shadow .08s}
+  .clave i.hit{background:rgba(255,255,255,.3)}
+  .clave i.hit.on{background:var(--gold);transform:scale(1.9);box-shadow:0 0 14px var(--gold)}
+  .clave i:nth-child(4n+1){margin-left:.35rem}
+  .clave i:first-child{margin-left:0}
+
+  /* mi 2027 es para… */
+  .para{text-align:center;padding:2rem 0}
+  .para h2{font-size:clamp(1.6rem,6vw,2.4rem);color:var(--tx-2)}
+  .palabra{margin:.3rem 0 1.2rem;font-size:clamp(4.2rem,22vw,11rem);line-height:1;font-weight:800;letter-spacing:-.06em;min-height:1.1em;transition:filter .3s}
+  .palabra.sw{animation:cambia .55s cubic-bezier(.23,1,.32,1)}
+  @keyframes cambia{from{opacity:0;transform:translateY(.25em) scale(.9);filter:blur(10px)}}
+  .chips.pal button{font-size:1.05rem;padding:.7rem 1.2rem}
+  .chips.pal button[aria-pressed="true"]{background:linear-gradient(100deg,#ff7a3d,#ff2e8f);border-color:transparent;color:#fff}
+  .para-n{margin:1rem 0 0;font-size:.88rem;color:var(--tx-3)}
+
+  /* escena de la declaración: se queda fija y las frases cambian con el scroll */
+  .escena{position:relative;height:420svh;margin-top:2rem}
+  .stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:46rem;margin:0 auto;padding:0 .2rem;overflow:visible}
+  .stage .glow{position:absolute;z-index:-1;left:50%;top:50%;width:min(90vw,40rem);height:min(90vw,40rem);border-radius:50%;transform:translate(-50%,-50%);filter:blur(80px);opacity:.38;background:var(--c1,#ff2e8f);transition:background .8s}
+  .frases{position:relative;width:100%;min-height:14rem}
+  .frase{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%);margin:0;font-size:clamp(2.6rem,13.5vw,5.6rem);line-height:.98;font-weight:800;letter-spacing:-.05em;opacity:0;filter:blur(12px);transition:opacity .6s ease,filter .6s ease,transform .8s cubic-bezier(.23,1,.32,1)}
+  .frase.on{opacity:1;filter:none;transform:translateY(-50%)}
+  .frase.va{opacity:0;filter:blur(12px);transform:translateY(-70%)}
+  .prog{position:absolute;left:0;bottom:12svh;display:flex;gap:.4rem}
+  .prog i{width:1.6rem;height:4px;border-radius:2px;background:var(--line-2);transition:background .3s,width .3s}
+  .prog i.on{background:var(--hot);width:2.8rem}
+
+  .frase-sola{display:none}
+  @media (prefers-reduced-motion:reduce){
+    .escena{height:auto;margin-top:2rem}.stage{position:static;height:auto;padding:2rem 0}.frases{min-height:0}
+    .frase{position:static;opacity:1;filter:none;transform:none;margin-bottom:1rem}.prog{display:none}
+    .decl span,.hero-tx h1{animation:none;opacity:1;transform:none}.blob{animation:none}
+  }
+
   .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
   .rv.on{opacity:1;transform:none}
 
   @media (min-width:860px){
     .hero{padding-bottom:4rem}
+    .ritmo{justify-content:flex-start}
     .hero-g{grid-template-columns:1.1fr .9fr;align-items:center;text-align:left;gap:3rem;margin-top:2.4rem}
     .lema{margin-left:0}
     .hero .btn{margin-left:0}
@@ -198,20 +264,27 @@
 
   <!-- ═════════ HERO ═════════ -->
   <header class="hero" id="hero">
+    <div class="num27" aria-hidden="true">2027</div>
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
     <div class="top">
       <a href="index.html" aria-label="Volver a Tumbao"><img class="logo" src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" fetchpriority="high"></a>
       <span class="preventa" id="chip-preventa"><i></i><span id="chip-t">Preventa abierta</span></span>
     </div>
     <div class="hero-g">
-      <div>
-        <p class="kicker">Edición 2027</p>
-        <h1><span class="g">Baila</span><br>pa' sanar.</h1>
-        <p class="lema">La camiseta que dice lo que Tumbao es: <b>un lugar seguro donde llegas como estás y sales con más ganas.</b> Estrena 2027 con ella puesta.</p>
-        <a class="btn" href="#kit" id="cta-hero">Quiero la mía</a>
+      <div class="hero-tx">
+        <p class="kicker" id="kicker">Faltan <b id="dias-n">—</b> días para 2027</p>
+        <h1><span class="l1">Este año</span><br><span class="g l2">me elijo.</span></h1>
+        <p class="decl" id="decl">
+          <span>Llego como estoy.</span>
+          <span>Me muevo sin pedir permiso.</span>
+          <span>Me río más fuerte y suelto lo que pesa.</span>
+          <span class="rem">Y 2027 me encuentra bailando.</span>
+        </p>
+        <a class="btn" href="#kit" id="cta-hero">Quiero ponerme esta declaración</a>
         <p class="cierra" id="cierra">Se hace por pedido · llega a finales de enero</p>
-        <div class="eq" id="eq" aria-hidden="true"></div>
       </div>
-      <figure class="camis" style="margin:0">
+      <figure class="camis" id="camis" style="margin:0">
+        <div class="tilt" id="tilt">
         <!-- Maqueta ilustrativa. Cuando esté la foto/mockup real, se cambia este <svg> por <img src="img/camiseta-2027.jpg"> -->
         <svg viewBox="0 0 400 440" role="img" aria-label="Camiseta Tumbao 2027: Baila pa' sanar">
           <defs>
@@ -226,20 +299,36 @@
           <text x="200" y="338" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="64" letter-spacing="2" fill="none" stroke="url(#gt)" stroke-width="2.2">2027</text>
           <text x="200" y="372" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="13" letter-spacing="6" fill="#8a7e94">TUMBAO</text>
         </svg>
+        <span class="brillo" aria-hidden="true"></span>
+        </div>
         <figcaption>Diseño ilustrativo. La estampa final puede variar un poco.</figcaption>
       </figure>
     </div>
+
+    <!-- la clave del son: suena al tocarla y la página late con ella -->
+    <div class="ritmo" id="ritmo">
+      <button type="button" class="r-btn" id="r-btn" aria-pressed="false"><span class="r-ic" aria-hidden="true">▶</span><span id="r-t">Ponle ritmo</span></button>
+      <div class="clave" id="clave" aria-hidden="true"></div>
+    </div>
   </header>
 
-  <!-- ═════════ MANIFIESTO ═════════ -->
-  <section class="manif" id="manif" aria-label="Declaración de Tumbao">
-    <span class="eyebrow">La declaración</span>
-    <p>Aquí no se llega perfecto.</p>
-    <p>Se llega <em class="g">como se puede</em>.</p>
-    <p>Y se sale distinto: más alegre, más suelto, con más confianza.</p>
-    <p>Por dentro y por fuera.</p>
-    <p>2027 no se espera. <em class="g">Se baila.</em></p>
-    <p class="firma">Ponértela es decirlo sin hablar: este año me muevo, me cuido y me río. Con Tumbao.</p>
+  <!-- ═════════ MI 2027 ES PARA… ═════════ -->
+  <section class="para" id="para" aria-labelledby="t-para">
+    <span class="eyebrow">Hazla tuya</span>
+    <h2 id="t-para">En 2027 yo bailo para…</h2>
+    <div class="palabra g" id="palabra" aria-live="polite">sanar</div>
+    <div class="chips pal" id="pal" role="group" aria-label="Elige tu palabra"></div>
+    <p class="para-n" id="para-n">Toca la tuya. Va con tu pedido.</p>
+  </section>
+
+  <!-- ═════════ DECLARACIÓN (escena que avanza con el scroll) ═════════ -->
+  <section class="escena" id="escena" aria-label="Declaración de Tumbao">
+    <div class="stage" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <span class="eyebrow">La declaración</span>
+      <div class="frases" id="frases"></div>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+    </div>
   </section>
 
   <!-- ═════════ RAZONES ═════════ -->
@@ -282,6 +371,7 @@
 
         <div class="resumen" aria-live="polite">
           <div class="fila"><span>Kit</span><b id="rs-kit">—</b></div>
+          <div class="fila" id="rs-pal" hidden><span>Mi 2027 es para</span><b id="rs-pal-v">—</b></div>
           <div class="fila"><span>Precio</span><b id="rs-base">—</b></div>
           <div class="fila desc" id="rs-desc-f" hidden><span id="rs-desc-l">Tu descuento</span><b id="rs-desc">—</b></div>
           <div class="fila tot"><span>Total</span><b class="g" id="rs-tot">—</b></div>
@@ -321,8 +411,8 @@
 
   <!-- ═════════ CIERRE ═════════ -->
   <section class="cierre" id="cierre">
-    <h2><span class="g">Baile, amor y flow.</span><br>Ese es el plan de 2027.</h2>
-    <p id="cierre-p">Empieza el año con algo puesto que ya dice por ti hacia dónde vas.</p>
+    <h2><span class="g">Baile, amor y sabor.</span><br>Ese es el plan de 2027.</h2>
+    <p id="cierre-p">Este año me elijo. Y me elijo bailando.</p>
     <a class="btn rosa" href="#kit">Quiero mi camiseta</a>
   </section>
 
@@ -346,10 +436,10 @@ var CONFIG = {
   TALLAS: ['XS','S','M','L','XL'],
   KITS: [
     { id: 'camiseta', nombre: 'La camiseta',        incluye: 'Baila pa\' sanar · Edición 2027',                          precio: 65000,  iconos: ['camisa'] },
-    { id: 'flow',     nombre: 'Kit Flow',           incluye: 'Camiseta + toalla para sudar con estilo',                  precio: 85000,  iconos: ['camisa','toalla'] },
-    { id: 'full',     nombre: 'Kit Tumbao Full',    incluye: 'Camiseta + toalla + termo para llegar y tomar agua',       precio: 135000, iconos: ['camisa','toalla','termo'], sello: 'Más completo' }
+    { id: 'sabor',    nombre: 'Kit Sabor',          incluye: 'Camiseta + toalla para sudar con ganas',                  precio: 85000,  iconos: ['camisa','toalla'] },
+    { id: 'completo',     nombre: 'Kit Tumbao Completo', incluye: 'Camiseta + toalla + termo: llegas lista, llegas listo',       precio: 135000, iconos: ['camisa','toalla','termo'], sello: 'Más completo' }
   ],
-  KIT_INICIAL: 'flow',
+  KIT_INICIAL: 'sabor',
   PLANES_URL: { mensualidad: 'mensualidad.html?pase=mensualidad', tiquetera: 'mensualidad.html?pase=8' },
   PRECIO_PLAN: { mensualidad: 125000, tiquetera: 96000 }   // se actualizan solos desde el Worker si responde
 };
@@ -379,10 +469,6 @@ if (quedan < 0) {
   $('#cierra').innerHTML = cuando + ' · llega a ' + CONFIG.ENTREGA;
   $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>' + (quedan <= 1 ? (quedan === 0 ? 'Último día de preventa' : 'Cierra mañana') : 'Preventa hasta el ' + cierreTxt) + '</small>';
 }
-
-/* ── barritas del hero ── */
-var eq = $('#eq');
-for (var i = 0; i < 26; i++) { var b = document.createElement('i'); b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's'; b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's'; eq.appendChild(b); }
 
 /* ── iconos de los kits ── */
 var ICO = {
@@ -478,7 +564,7 @@ $('#pedido').addEventListener('submit', function(e){
   var k = kitActual(), dto = estado.plan !== 'ninguno', total = dto ? conDescuento(k.precio) : k.precio;
   var planTxt = estado.plan === 'activo' ? 'Tengo plan activo (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : estado.plan === 'comprando' ? 'Voy a sacar mi plan (descuento ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + '%)' : 'Sin plan';
   var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027 (preventa).\n' +
-    '• Kit: ' + k.nombre + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
+    '• Kit: ' + k.nombre + (estado.palabra ? '\n• Mi 2027 es para: ' + estado.palabra : '') + '\n• Talla: ' + estado.talla + '\n• Nombre: ' + nombre + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) +
     '\nVoy a transferir y les mando el comprobante.';
   mostrarPago();
   window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
@@ -533,11 +619,140 @@ if ('IntersectionObserver' in window && !reducir) {
 
 /* ── barra pegada: aparece pasado el hero y se esconde cuando ya estás comprando ── */
 if ('IntersectionObserver' in window) {
-  var barra = $('#barra'), vHero = true, vKit = false;
-  var act = function(){ var ver = !vHero && !vKit; barra.classList.toggle('on', ver); barra.setAttribute('aria-hidden', ver ? 'false' : 'true'); };
+  var barra = $('#barra'), vHero = true, vKit = false, vEsc = false;
+  var act = function(){ var ver = !vHero && !vKit && !vEsc; barra.classList.toggle('on', ver); barra.setAttribute('aria-hidden', ver ? 'false' : 'true'); };
   new IntersectionObserver(function(es){ vHero = es[0].isIntersecting; act(); }, { threshold: .15 }).observe($('#hero'));
   new IntersectionObserver(function(es){ vKit = es[0].isIntersecting; act(); }, { threshold: .15 }).observe($('#kit'));
+  new IntersectionObserver(function(es){ vEsc = es[0].isIntersecting; act(); }, { threshold: .02 }).observe($('#stage'));
 }
+
+
+/* ═══════════════ 2027: lo vivo de la página ═══════════════ */
+var PALABRAS = [
+  { w: 'sanar',     c: '#ff2e8f' },
+  { w: 'reírme',    c: '#ffc14d' },
+  { w: 'soltar',    c: '#8f3dff' },
+  { w: 'confiar',   c: '#2ec4b6' },
+  { w: 'brillar',   c: '#ff6b35' },
+  { w: 'gozar',     c: '#c6ff3d' }
+];
+estado.palabra = '';
+var palEl = $('#palabra'), palBox = $('#pal');
+PALABRAS.forEach(function(p){
+  var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = p.w; bt.setAttribute('aria-pressed', 'false');
+  bt.addEventListener('click', function(){
+    estado.palabra = p.w;
+    palBox.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+    palEl.textContent = p.w; palEl.style.backgroundImage = 'linear-gradient(100deg,#fff,' + p.c + ')';
+    palEl.classList.remove('sw'); void palEl.offsetWidth; palEl.classList.add('sw');
+    document.documentElement.style.setProperty('--c1', p.c);
+    $('#para-n').textContent = 'Tu 2027 es para ' + p.w + '. Va escrito en tu pedido.';
+    var rp = $('#rs-pal'); if (rp) { rp.hidden = false; $('#rs-pal-v').textContent = p.w; }
+  });
+  palBox.appendChild(bt);
+});
+
+/* cuenta regresiva a 2027 */
+(function(){
+  var d = Math.max(0, Math.round((Date.parse('2027-01-01T12:00:00-05:00') - Date.parse(hoy + 'T12:00:00-05:00')) / 86400000));
+  var el = $('#dias-n'); if (d === 0) { $('#kicker').innerHTML = 'Hoy empieza <b>2027</b>'; return; }
+  if (d === 1) $('#kicker').innerHTML = 'Falta <b>1</b> día para 2027';
+  if (reducir) { if (el) el.textContent = d; return; }
+  var t0 = performance.now();
+  (function paso(t){ var k = Math.min(1, (t - t0) / 1400); if (el) el.textContent = Math.round(d * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); })(t0);
+})();
+
+/* camiseta que sigue al dedo / al mouse */
+(function(){
+  var tilt = $('#tilt'), fig = $('#camis');
+  function pon(x, y){ // x,y en -1..1
+    tilt.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg'); tilt.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
+    tilt.style.setProperty('--gx', ((x + 1) * 50).toFixed(0) + '%'); tilt.style.setProperty('--gy', ((y + 1) * 50).toFixed(0) + '%');
+  }
+  if (reducir) return;
+  window.addEventListener('pointermove', function(e){
+    var r = fig.getBoundingClientRect(); var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    pon(Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth / 2))), Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight / 2))));
+  }, { passive: true });
+  window.addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; pon(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 30))); }, { passive: true });
+})();
+
+/* scroll: parallax del 2027 gigante + escena de la declaración */
+var FRASES = [
+  { t: 'Aquí nadie llega perfecto.', c: '#8f3dff' },
+  { t: 'Se llega como se puede: cansado, con pena, con ganas.', c: '#ff6b35' },
+  { t: 'Y por esa puerta se sale distinto.', c: '#ff2e8f' },
+  { t: 'Más suelto. Más alegre. <span class="g">Más tú.</span>', c: '#ffc14d' },
+  { t: 'Por dentro y por fuera.', c: '#2ec4b6' },
+  { t: '2027 no se espera. <span class="g">Se baila.</span>', c: '#ff2e8f' }
+];
+var frEl = $('#frases'), pgEl = $('#prog'), esc = $('#escena');
+FRASES.forEach(function(f){
+  var p = document.createElement('p'); p.className = 'frase'; p.innerHTML = f.t; frEl.appendChild(p);
+  pgEl.appendChild(document.createElement('i'));
+});
+var fr = frEl.children, pg = pgEl.children, frAct = -1;
+function escena(){
+  var r = esc.getBoundingClientRect(), total = r.height - innerHeight;
+  var k = total > 0 ? Math.min(0.999, Math.max(0, -r.top / total)) : 0;
+  var i = Math.floor(k * FRASES.length);
+  if (r.top > innerHeight * .5 || r.bottom < innerHeight * .5) i = -1;
+  if (i === frAct) return;
+  frAct = i;
+  for (var n = 0; n < fr.length; n++) { fr[n].className = 'frase' + (n === i ? ' on' : n < i ? ' va' : ''); pg[n].className = n === i ? 'on' : ''; }
+  if (i >= 0) $('#stage').style.setProperty('--c1', FRASES[i].c);
+}
+var raf = 0;
+function alScroll(){
+  if (raf) return; raf = requestAnimationFrame(function(){ raf = 0;
+    document.documentElement.style.setProperty('--sy', window.scrollY);
+    if (!reducir) escena();
+  });
+}
+if (reducir) { for (var n = 0; n < fr.length; n++) fr[n].className = 'frase'; } else { addEventListener('scroll', alScroll, { passive: true }); addEventListener('resize', alScroll); alScroll(); }
+
+/* la clave del son 3-2, sintetizada: sin archivos de audio */
+(function(){
+  var cl = $('#clave'), btn = $('#r-btn'), AC = window.AudioContext || window.webkitAudioContext;
+  var PASOS = 16, GOLPES = { 0: 1, 3: 1, 6: 1, 10: 1, 12: 1 };   // clave 3-2 sobre 16 pulsos
+  var puntos = [];
+  for (var i = 0; i < PASOS; i++) { var d = document.createElement('i'); if (GOLPES[i]) d.className = 'hit'; cl.appendChild(d); puntos.push(d); }
+  if (!AC) { $('#ritmo').hidden = true; return; }
+  var ctx, tempo = 98, paso = 0, prox = 0, timer = 0, suena = false, cola = [];
+  function golpe(t, kind){
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g); g.connect(ctx.destination);
+    if (kind === 'clave') { o.type = 'sine'; o.frequency.setValueAtTime(2300, t); o.frequency.exponentialRampToValueAtTime(1900, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.start(t); o.stop(t + .1); }
+    else { o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(70, t + .16); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.55, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .24); o.start(t); o.stop(t + .26); }
+  }
+  function agenda(){
+    var dur = 60 / tempo / 4;
+    while (prox < ctx.currentTime + .12) {
+      if (GOLPES[paso]) golpe(prox, 'clave');
+      if (paso === 0 || paso === 8) golpe(prox, 'bombo');          // un latido grave: el cuerpo lo siente
+      cola.push([prox, paso]); prox += dur; paso = (paso + 1) % PASOS;
+    }
+  }
+  function dibuja(){
+    if (!suena) return;
+    while (cola.length && cola[0][0] <= ctx.currentTime) {
+      var c = cola.shift(), p = puntos[c[1]];
+      puntos.forEach(function(x){ x.classList.remove('on'); }); p.classList.add('on');
+      if (GOLPES[c[1]] || c[1] % 8 === 0) { $('#tilt').style.setProperty('--pulso', c[1] % 8 === 0 ? '1.045' : '1.02'); setTimeout(function(){ $('#tilt').style.setProperty('--pulso', '1'); }, 90); }
+    }
+    requestAnimationFrame(dibuja);
+  }
+  btn.addEventListener('click', function(){
+    if (!suena) {
+      ctx = ctx || new AC(); if (ctx.resume) ctx.resume();
+      suena = true; paso = 0; cola = []; prox = ctx.currentTime + .08;
+      timer = setInterval(agenda, 25); agenda(); requestAnimationFrame(dibuja);
+      btn.setAttribute('aria-pressed', 'true'); $('#r-t').textContent = 'Pausar'; $('.r-ic').textContent = '❚❚';
+    } else {
+      suena = false; clearInterval(timer); puntos.forEach(function(x){ x.classList.remove('on'); });
+      btn.setAttribute('aria-pressed', 'false'); $('#r-t').textContent = 'Ponle ritmo'; $('.r-ic').textContent = '▶';
+    }
+  });
+})();
 
 pintar();
 
