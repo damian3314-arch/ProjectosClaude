@@ -100,7 +100,11 @@
   .giro{position:relative;transform-style:preserve-3d;transition:transform .8s var(--ease-drawer);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--giro,0deg))) scale(var(--pulso,1))}
   .cara{backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .cara.espalda{position:absolute;inset:0;transform:rotateY(180deg)}
-  .camis-svg{width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(10,12,80,.5));animation:flota 6s ease-in-out infinite}
+  .camis-img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(8,24,80,.5));user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .tilt{animation:flota 6s ease-in-out infinite;cursor:grab;touch-action:pan-y}
+  .tilt.arr{cursor:grabbing;animation-play-state:paused}
+  .tilt.arr .giro{transition:none}
+  .arrastra{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
   @keyframes flota{50%{transform:translateY(-9px)}}
   .girar{position:absolute;right:-.2rem;top:.3rem;z-index:3;display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-weight:700;font-size:.95rem;color:var(--tinta);cursor:pointer;border:0;padding:.65rem 1rem;border-radius:999px;background:var(--lima);box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transform:rotate(3deg);transition:transform .16s var(--ease-out)}
   .girar:active{transform:rotate(3deg) scale(.95)}
@@ -195,11 +199,13 @@
   .vista .disco{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.38),rgba(255,255,255,0) 42%),radial-gradient(circle at 72% 80%,rgba(10,30,90,.55),rgba(10,30,90,0) 60%),linear-gradient(160deg,#5AA7EA 0%,#2B6CC4 55%,#1D54A6 100%);box-shadow:inset -14px -18px 40px rgba(8,24,80,.35)}
   .vista .disco::before{content:"";position:absolute;left:-3%;top:8%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lima) 55%,#A89BE0)}
   .vista .disco::after{content:"";position:absolute;left:-14%;right:-14%;top:37%;bottom:37%;border-radius:50%;border:3px solid rgba(207,198,247,.85);border-bottom-color:rgba(207,198,247,.35);transform:rotate(-16deg)}
-  .vista .v-camis{position:absolute;left:12%;right:12%;top:12%;filter:drop-shadow(0 18px 16px rgba(10,12,80,.5))}
-  .vista .v-camis svg{animation:none}
+  .vista .v-camis{position:absolute;left:11%;right:11%;top:7%;perspective:1000px;cursor:grab;touch-action:pan-y}
+  .vista .v-camis .giro{transition:transform .8s var(--ease-drawer)}
+  .vista .v-camis.arr{cursor:grabbing}.vista .v-camis.arr .giro{transition:none}
+  .vista .v-camis .camis-img{filter:drop-shadow(0 16px 14px rgba(8,24,80,.5))}
   .vista .v-toalla,.vista .v-termo{position:absolute;opacity:0;transform:scale(.85) translateY(10px);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
-  .vista .v-toalla{left:-3%;bottom:8%;width:32%;rotate:-9deg}
-  .vista .v-termo{right:-1%;bottom:6%;width:19%;rotate:7deg}
+  .vista .v-toalla{left:-3%;bottom:8%;width:32%;rotate:-9deg;z-index:2}
+  .vista .v-termo{right:-1%;bottom:6%;width:19%;rotate:7deg;z-index:2}
   .vista.t .v-toalla,.vista.m .v-termo{opacity:1;transform:none}
   .paso{margin-top:2.6rem}
   .paso:first-of-type{margin-top:0}
@@ -413,34 +419,19 @@
         <button type="button" class="girar" id="ver-esp" aria-pressed="false">Mírale la espalda ↻</button>
         <div class="tilt" id="tilt"><div class="giro" id="giro">
           <div class="cara frente">
-            <!-- Maqueta ilustrativa: cuando haya foto real, se cambia por <img src="img/camiseta-2027.jpg"> -->
-            <svg class="camis-svg" viewBox="0 0 400 440" role="img" aria-label="Frente de la camiseta: Baila pa' sanar 2027">
-              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(10,12,80,.35)"/>
-              <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 92 140 38 Z" fill="url(#gTela)"/>
-              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".25"/>
-              <path d="M140 38 Q200 92 260 38" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
-              <path d="M146 44 Q200 90 254 44" fill="none" stroke="#3a342d" stroke-width="2" stroke-linecap="round"/>
-              <text x="200" y="196" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="66" letter-spacing="-3" fill="#CFC6F7">BAILA</text>
-              <text x="200" y="248" text-anchor="middle" font-family="Inter Tight,sans-serif" font-style="italic" font-weight="500" font-size="44" letter-spacing="-1" fill="#FFFFFF">pa' sanar</text>
-              <path d="M126 266 C 164 258, 236 274, 274 262" fill="none" stroke="#2B6CC4" stroke-width="6" stroke-linecap="round"/>
-              <text x="200" y="338" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="70" letter-spacing="-2" fill="none" stroke="#CFC6F7" stroke-width="2.2">2027</text>
-              <text x="200" y="372" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="12" letter-spacing="7" fill="#9d978c">TUMBAO</text>
-            </svg>
+            <img class="camis-img" src="img/camiseta-frente.webp" width="820" height="1025" alt="Frente de la camiseta negra: Baila pa' sanar 2027" fetchpriority="high" draggable="false">
           </div>
           <div class="cara espalda">
-            <svg class="camis-svg" id="hero-back" viewBox="0 0 400 440" role="img" aria-label="Espalda de la camiseta con tu nombre" style="animation:none">
-              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(10,12,80,.35)"/>
-              <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 56 140 38 Z" fill="url(#gTela)"/>
-              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".25"/>
-              <path d="M140 38 Q200 56 260 38" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
-              <text x="200" y="120" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="11" letter-spacing="6" fill="#9d978c">BAILA PA' SANAR · 2027</text>
-              <text class="nom-esp" x="200" y="228" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="64" letter-spacing="-1" fill="#CFC6F7">TU NOMBRE</text>
-              <path d="M110 250 C 150 243, 250 258, 290 247" fill="none" stroke="#2B6CC4" stroke-width="6" stroke-linecap="round"/>
-              <text x="200" y="376" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="46" fill="none" stroke="#CFC6F7" stroke-width="2" opacity=".8">2027</text>
+            <svg class="camis-img" viewBox="0 0 820 1025" role="img" aria-label="Espalda de la camiseta con tu nombre">
+              <image href="img/camiseta-espalda.webp" width="820" height="1025"/>
+              <text x="410" y="262" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15" letter-spacing="8" fill="#9d978c">BAILA PA' SANAR · 2027</text>
+              <text class="nom-esp" x="410" y="395" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="120" letter-spacing="-3" fill="#CFC6F7">TU NOMBRE</text>
+              <path d="M250 428 C 330 418, 490 438, 570 423" fill="none" stroke="#2B6CC4" stroke-width="8" stroke-linecap="round"/>
+              <text x="410" y="660" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="none" stroke="#CFC6F7" stroke-width="3" opacity=".85">2027</text>
             </svg>
           </div>
         </div></div>
-        <p class="nota-i">Diseño ilustrativo. La estampa final puede variar un poco.</p>
+        <p class="nota-i"><span class="arrastra" id="arrastra">↔ Arrastra para girarla 360°</span><br>Imagen de referencia: la estampa final puede variar un poco.</p>
       </figure>
     </div>
   </div>
@@ -688,9 +679,9 @@ var ICO = {
   toalla: '<svg viewBox="0 0 100 130" aria-hidden="true"><use href="#sToalla"/></svg>',
   termo: '<svg viewBox="0 0 50 130" aria-hidden="true"><use href="#sTermo"/></svg>'
 };
-var BACK = $('#hero-back').outerHTML.replace(' id="hero-back"', '').replace(' style="animation:none"', '');
+var CAMISA = $('#giro').innerHTML;
 ['#vista-d', '#vista-m'].forEach(function(s){
-  $(s).innerHTML = '<div class="disco"></div><div class="v-camis">' + BACK + '</div>' +
+  $(s).innerHTML = '<div class="disco"></div><div class="v-camis"><div class="giro" style="--giro:180deg">' + CAMISA + '</div></div>' +
     '<svg class="v-toalla" viewBox="0 0 100 130" aria-hidden="true"><use href="#sToalla"/></svg><svg class="v-termo" viewBox="0 0 50 130" aria-hidden="true"><use href="#sTermo"/></svg>';
 });
 
@@ -772,12 +763,44 @@ $('#max-n').textContent = CONFIG.MAX_NOMBRE; $('#nom-esp').maxLength = CONFIG.MA
 function limpioNombre(v){ return v.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ ]/g, '').replace(/\s+/g, ' ').slice(0, CONFIG.MAX_NOMBRE); }
 function pintaNombre(){
   var n = limpioNombre($('#nom-esp').value), t = n.trim() || 'TU NOMBRE';
-  $$('.nom-esp').forEach(function(el){ el.textContent = t; el.setAttribute('font-size', String(Math.max(30, Math.min(64, Math.floor(215 / Math.max(t.length * .64, 1)))))); });
+  $$('.nom-esp').forEach(function(el){ el.textContent = t; el.setAttribute('font-size', String(Math.max(54, Math.min(130, Math.floor(470 / Math.max(t.length * .64, 1)))))); });
   $('#rs-nom').textContent = n.trim() || '—';
 }
 $('#nom-esp').addEventListener('input', function(){ this.value = limpioNombre(this.value); pintaNombre(); $('#err').hidden = true; });
-function giraA(esp){ $('#giro').style.setProperty('--giro', esp ? '180deg' : '0deg'); $('#ver-esp').setAttribute('aria-pressed', esp ? 'true' : 'false'); $('#ver-esp').textContent = esp ? 'Ver el frente ↻' : 'Mírale la espalda ↻'; }
-$('#ver-esp').addEventListener('click', function(){ giraA(this.getAttribute('aria-pressed') !== 'true'); });
+/* ── visor 360°: se arrastra con el dedo o el mouse, con inercia, y se acomoda de frente o de espalda ── */
+function visor(host, giro, inicial){
+  var v = { ang: inicial || 0, host: host, giro: giro, al: null, _t: 0 };
+  function pon(a){ v.ang = a; giro.style.setProperty('--giro', a.toFixed(1) + 'deg'); }
+  v.pon = pon;
+  v.ve = function(a, ms){ giro.style.transition = 'transform ' + ms + 'ms var(--ease-drawer)'; pon(a); clearTimeout(v._t); v._t = setTimeout(function(){ giro.style.transition = ''; if (v.al) v.al(); }, ms); };
+  v.cara = function(){ return Math.round(v.ang / 180); };
+  pon(v.ang);
+  var x0 = 0, a0 = 0, t0 = 0, last = 0, vel = 0, abajo = false, mov = false;
+  host.addEventListener('pointerdown', function(e){ if (e.button) return; abajo = true; mov = false; x0 = last = e.clientX; a0 = v.ang; t0 = performance.now(); vel = 0; giro.style.transition = 'none'; clearTimeout(v._t); });
+  host.addEventListener('pointermove', function(e){
+    if (!abajo) return; var dx = e.clientX - x0;
+    if (!mov && Math.abs(dx) < 6) return;
+    if (!mov) { mov = true; host.classList.add('arr'); try { host.setPointerCapture(e.pointerId); } catch (_) {} }
+    var ahora = performance.now(), dt = Math.max(1, ahora - t0); vel = (e.clientX - last) / dt * 0.42; last = e.clientX; t0 = ahora;
+    pon(a0 + dx * 0.45);
+  });
+  function suelta(){
+    if (!abajo) return; abajo = false; host.classList.remove('arr'); if (!mov) return;
+    v.ve(Math.round((v.ang + vel * 220) / 180) * 180, 750);   // proyecta con la velocidad y se acomoda de frente o de espalda
+  }
+  host.addEventListener('pointerup', suelta); host.addEventListener('pointercancel', suelta);
+  return v;
+}
+var vHero = visor($('#tilt'), $('#giro'), 0);
+[$('#vista-d .v-camis'), $('#vista-m .v-camis')].forEach(function(h){ visor(h, h.querySelector('.giro'), 180); });
+function etiquetaGiro(){ var esp = Math.abs(vHero.cara()) % 2 === 1; $('#ver-esp').setAttribute('aria-pressed', esp ? 'true' : 'false'); $('#ver-esp').textContent = esp ? 'Ver el frente ↻' : 'Mírale la espalda ↻'; }
+vHero.al = etiquetaGiro;
+$('#ver-esp').addEventListener('click', function(){ vHero.ve((vHero.cara() + 1) * 180, 800); setTimeout(etiquetaGiro, 0); });
+/* al verla por primera vez da una vuelta completa: así se entiende que es 360° */
+if (!reducir && 'IntersectionObserver' in window) {
+  var ioV = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { ioV.disconnect(); setTimeout(function(){ if (!vHero.host.classList.contains('arr')) vHero.ve(vHero.ang + 360, 1700); }, 900); } }); }, { threshold: .5 });
+  ioV.observe($('#camis'));
+}
 $('#celular').addEventListener('input', function(){ this.value = this.value.replace(/[^\d +]/g, ''); });
 
 /* ═══════════════ EL COBRO EN LA PÁGINA ═══════════════
