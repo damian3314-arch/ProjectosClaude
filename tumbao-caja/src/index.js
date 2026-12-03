@@ -519,6 +519,28 @@ const ADMIN = {
                 } },
   'tiqueteras-listar': { fn: 'admin_tiqueteras_listar',
                 args: (b) => ({ p_estado: b.estado === 'todas' ? 'todas' : 'activas' }) },
+
+  // 0229: camiseta 2027. La compra de la página aparece sola; recepción solo valida lo que el banco no cruzó, y marca la entrega.
+  'camisetas-listar': { fn: 'admin_camisetas_listar',
+                args: (b) => ({ p_estado: b.estado === 'todas' ? 'todas' : 'activas' }) },
+  'camiseta-validar': { fn: 'admin_camiseta_validar',
+                args: (b) => {
+                  const id = enteroPositivo(b.id);
+                  if (!id) return { _error: 'ID_INVALIDO' };
+                  return { p_id: id, p_pago_id: UUID(b.pago_id), p_referencia: TXT(b.referencia, 80) || null };
+                } },
+  'camiseta-descartar': { fn: 'admin_camiseta_descartar',
+                args: (b) => {
+                  const id = enteroPositivo(b.id);
+                  if (!id) return { _error: 'ID_INVALIDO' };
+                  return { p_id: id, p_motivo: TXT(b.motivo, 200) || null };
+                } },
+  'camiseta-entregar': { fn: 'admin_camiseta_entregar',
+                args: (b) => {
+                  const id = enteroPositivo(b.id);
+                  if (!id) return { _error: 'ID_INVALIDO' };
+                  return { p_id: id, p_entregada: b.entregada !== false };
+                } },
 };
 
 /* ---------------------------------------------------------------------
@@ -1137,6 +1159,62 @@ async function pagina(request, env, ruta, origen, ctx) {
           r && r.error === 'NO_EXISTE' ? 404 : 400, origen);
       }
       return json(r, 200, origen);
+    }
+
+    /* ═══════ CAMISETA 2027, PREVENTA EN LÍNEA (0229) ═════════════════
+       Mismo mecanismo que la tiquetera: se crea el pedido, se avisa
+       «ya pagué», y la página pregunta sola hasta que el banco lo cruza
+       o se acaban los minutos (entonces recepción lo valida). El precio
+       sale SIEMPRE de la base; el navegador solo manda la clave del kit. */
+
+    if (ruta === '/tumbao/camiseta/config' && metodo === 'GET') {
+      const r = await rpc(env, 'camiseta_config', {});
+      return json({ ok: true, config: r || {} }, 200, origen);
+    }
+
+    if (ruta === '/tumbao/camiseta/comprar' && metodo === 'POST') {
+      if (txt(b.apellido2, 40) !== '') return json({ ok: true, codigo: 'OK' }, 200, origen);
+      let tel = txt(b.celular, 25).replace(/\D/g, '');
+      if (tel.length === 12 && tel.startsWith('57')) tel = tel.slice(2);
+      const nombre = txt(b.nombre, 80);
+      const habeas = b.habeas === true || b.habeas === 'true';
+      if (!(nombre.length >= 2 && tel.length === 10 && habeas)) {
+        return json({ ok: false, error: 'datos_incompletos',
+          mensaje: 'Revisa el nombre, el celular y la autorización de datos.' }, 400, origen);
+      }
+      const r = await rpc(env, 'iniciar_pedido_camiseta', {
+        p_nombre: nombre, p_telefono: tel, p_espalda: txt(b.nombre_espalda, 20),
+        p_talla: txt(b.talla, 4), p_kit: txt(b.kit, 20), p_palabra: txt(b.palabra, 20) || null,
+        p_plan: txt(b.plan, 12) || 'ninguno',
+      });
+      if (!r || !r.ok) {
+        return json({ ok: false, error: (r && r.error) || 'desconocido',
+          mensaje: (r && r.mensaje) || 'No pudimos apartar tu camiseta. Escríbenos por WhatsApp.' }, 400, origen);
+      }
+      await registrarNovedades(env, b, tel, 'camiseta');
+      return json(r, 200, origen);
+    }
+
+    if (ruta === '/tumbao/camiseta/pague' && metodo === 'POST') {
+      const codigo = txt(b.codigo, 40);
+      if (!codigo) return json({ ok: false, error: 'CODIGO_INVALIDO' }, 400, origen);
+      const r = await rpc(env, 'camiseta_reportar_pago', { p_codigo: codigo, p_referencia: txt(b.referencia, 60) || null });
+      if (!r || !r.ok) {
+        return json({ ok: false, error: (r && r.error) || 'desconocido',
+          mensaje: 'No pudimos registrar tu aviso. Escríbenos por WhatsApp.' },
+          r && r.error === 'no_encontrada' ? 404 : 400, origen);
+      }
+      return json(r, 200, origen);
+    }
+
+    if (ruta === '/tumbao/camiseta/estado' && metodo === 'GET') {
+      const codigo = txt(q.get('codigo'), 40);
+      const r = q.get('vencido') === '1'
+        ? await rpc(env, 'marcar_camiseta_pendiente_validacion', { p_codigo: codigo })
+        : await rpc(env, 'conciliar_camiseta', { p_codigo: codigo });
+      if (!r || !r.ok) return json({ ok: false, error: (r && r.error) || 'no_encontrada' }, 404, origen);
+      return json({ ok: true, estado: r.estado, codigo: r.codigo,
+        nombre_espalda: r.nombre_espalda || null, total_cop: r.total_cop || null }, 200, origen);
     }
 
     /* ═══════ TIQUETERA EN LÍNEA (0098) ═══════════════════════════════

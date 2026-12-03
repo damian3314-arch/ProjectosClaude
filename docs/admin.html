@@ -1906,6 +1906,8 @@ const CONFIG = {
            quien esté atendiendo. -->
       <button class="tab" role="tab" id="tab-tiqueteras" aria-selected="false">
         <span class="ic" aria-hidden="true"><svg><use href="#ph-ticket"/></svg></span>Tiqueteras</button>
+      <button class="tab sec" role="tab" id="tab-camisetas" aria-selected="false">
+        <span class="ic" aria-hidden="true"><svg><use href="#ph-ticket"/></svg></span>Camisetas<span class="globo" id="globo-cam" hidden></span></button>
 
       <div class="lat-grupo sec" id="grupo-negocio">Negocio</div>
       <button class="tab sec" role="tab" id="tab-resumen" aria-selected="false" hidden>
@@ -2338,6 +2340,15 @@ const CONFIG = {
         <label class="suave"><input type="checkbox" id="tiq-ver-todas"> Ver vencidas y agotadas</label>
       </div>
       <div id="tiq-lista"></div>
+    </div>
+
+    <div class="panel" id="p-camisetas">
+      <div class="semana-bar">
+        <button class="btn-min ico-btn" id="cam-recargar" title="Recargar"><svg aria-hidden="true"><use href="#ph-arrows-clockwise"/></svg><span class="sr">Recargar</span></button>
+        <label class="suave"><input type="checkbox" id="cam-ver-todas"> Ver también descartadas y sin pagar</label>
+        <span class="suave" id="cam-resumen"></span>
+      </div>
+      <div id="cam-lista"></div>
     </div>
 
     <div class="panel" id="p-usuarios">
@@ -3021,7 +3032,7 @@ const CONFIG = {
   }
 
   const PANELES = ['resumen', 'tesoreria', 'tablero', 'horario', 'pendientes',
-                   'disfrutar', 'caja', 'mensualidad', 'salidas', 'tiqueteras', 'usuarios', 'opina'];
+                   'disfrutar', 'caja', 'mensualidad', 'salidas', 'tiqueteras', 'camisetas', 'usuarios', 'opina'];
   // El nombre de cada sección, para el título de arriba. Vive aquí y no
   // en el HTML porque en el celular el botón dice «Tesorería» en letra
   // pequeña y el título tiene que poder decir algo más largo.
@@ -3029,7 +3040,7 @@ const CONFIG = {
     resumen: 'Resumen', tesoreria: 'Tesorería', tablero: 'Tablero',
     horario: 'Horario', pendientes: 'Por validar', disfrutar: 'Por disfrutar',
     caja: 'Caja', mensualidad: 'Mensualidad', usuarios: 'Usuarios',
-    salidas: 'Salidas por clasificar', tiqueteras: 'Tiqueteras', opina: 'Opina',
+    salidas: 'Salidas por clasificar', tiqueteras: 'Tiqueteras', camisetas: 'Camisetas 2027', opina: 'Opina',
   };
   /* ---------- «Más», la hoja del celular ----------
      Abre la misma <nav> hacia arriba, con las secciones que no caben en
@@ -8369,6 +8380,112 @@ const CONFIG = {
 
   $('#tab-tiqueteras').addEventListener('click',
     () => { verPanel('tiqueteras'); cargarTiqueteras(); });
+  /* ═══════════════ camisetas 2027 (0229) ═══════════════
+     La compra se hace sola en la página y el banco la cruza. Aquí se ve
+     cada pedido (nombre en la espalda, talla, kit), se valida a mano el
+     que el banco no cruzó y se marca la entrega. */
+  async function cargarCamisetas(forzar) {
+    if (!forzar && esReciente('camisetas')) return;
+    traido.set('camisetas', Date.now());
+    try {
+      const d = await api('camisetas-listar', { estado: $('#cam-ver-todas').checked ? 'todas' : 'activas' });
+      pintarCamisetas(d.pedidos || [], d.resumen || {});
+    } catch (e) {
+      traido.delete('camisetas');
+      fallo(e, 'No se pudieron leer las camisetas');
+    }
+  }
+
+  function pintarCamisetas(lista, r) {
+    $('#cam-resumen').textContent = `${r.pagadas || 0} pagadas · ${pesos(r.recaudado_cop || 0)} recaudado` +
+      (r.por_validar ? ` · ${r.por_validar} por validar` : '');
+    const g = $('#globo-cam');
+    if (g) { g.hidden = !r.por_validar; g.textContent = r.por_validar || ''; }
+    if (!lista.length) { $('#cam-lista').innerHTML = '<p class="suave">Todavía no hay pedidos de camiseta.</p>'; return; }
+    $('#cam-lista').innerHTML = lista.map(c => {
+      const pend = c.estado === 'pendiente_pago' || c.estado === 'pendiente_validacion';
+      return `
+      <div class="fila mens">
+        <div class="cuerpo">
+          <div class="nom">${esc(c.nombre_espalda)} · ${esc(c.talla)}
+            <span class="et">${esc(c.kit_nombre)}</span>
+            ${c.estado === 'pagada' ? '<span class="et bien">pagada</span>' : ''}
+            ${pend ? `<span class="et ojo">${c.reporto_pago ? 'dijo que pagó · por validar' : 'por validar'}</span>` : ''}
+            ${c.estado === 'descartada' ? '<span class="et">descartada</span>' : ''}
+            ${c.entregada_en ? '<span class="et bien">entregada</span>' : ''}
+          </div>
+          <div class="ag">Pidió ${esc(c.nombre)} · ${esc(c.telefono)} · ${esc(pesos(c.total_cop))}
+            ${c.descuento_cop ? ' (con plan, −' + esc(pesos(c.descuento_cop)) + ')' : ''}
+            ${c.palabra ? ' · elige «' + esc(c.palabra) + '»' : ''} · ${esc(fmtCorto(String(c.creada_en || '').slice(0, 10)))}</div>
+          ${pend ? `
+          <div class="cam-validar" data-id="${Number(c.id)}" data-precio="${Number(c.total_cop)}">
+            <p class="suave">Valídalo cuando veas que la plata entró. Entra a la caja de hoy como «camiseta».</p>
+            <label class="topes-campo"><span>Depósito del banco</span>
+              <select class="cv-deposito"><option value="">Cargando depósitos…</option></select></label>
+            <label class="topes-campo"><span>o referencia del comprobante</span>
+              <input type="text" class="cv-referencia" maxlength="80" placeholder="Nequi 123456"></label>
+            <div class="topes-pie">
+              <button class="btn primario chico cv-ok">Validar pago</button>
+              <button class="btn chico cv-descartar">Descartar (no pagó)</button>
+            </div>
+          </div>` : ''}
+          ${c.estado === 'pagada' ? `
+          <div class="topes-pie"><button class="btn chico cv-entrega" data-id="${Number(c.id)}" data-ya="${c.entregada_en ? 1 : 0}">
+            ${c.entregada_en ? 'Quitar «entregada»' : 'Marcar entregada'}</button></div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    if (lista.some(c => c.estado === 'pendiente_pago' || c.estado === 'pendiente_validacion')) depositosParaCamisetas();
+  }
+
+  async function depositosParaCamisetas() {
+    let libres = [];
+    try { const d = await alWorker('dia', {}); libres = Array.isArray(d.pagos_libres) ? d.pagos_libres : []; } catch (_) {}
+    for (const caja of document.querySelectorAll('#cam-lista .cam-validar')) {
+      const precio = Number(caja.dataset.precio || 0);
+      const sirven = libres.filter(p => Number(p.saldo_cop || 0) >= precio);
+      caja.querySelector('.cv-deposito').innerHTML = '<option value="">Todavía no aparece en el banco</option>' +
+        sirven.map(p => `<option value="${esc(p.id)}">${esc(p.cuando)} · ${esc(pesos(p.saldo_cop))} · ${esc(p.remitente || 'sin nombre')}</option>`).join('');
+    }
+  }
+
+  $('#cam-lista').addEventListener('click', async (ev) => {
+    const ok = ev.target.closest('.cv-ok'), des = ev.target.closest('.cv-descartar'), ent = ev.target.closest('.cv-entrega');
+    const btn = ok || des || ent;
+    if (!btn) return;
+    btn.disabled = true;
+    try {
+      if (ent) {
+        await api('camiseta-entregar', { id: Number(ent.dataset.id), entregada: ent.dataset.ya !== '1' });
+      } else {
+        const caja = btn.closest('.cam-validar'), id = Number(caja.dataset.id);
+        if (des) {
+          const motivo = window.prompt('¿Por qué se descarta? (queda anotado)', 'No pagó');
+          if (motivo === null) { btn.disabled = false; return; }
+          await api('camiseta-descartar', { id, motivo });
+          nota('Pedido descartado', 'bien', 'Ya no aparece por validar.');
+        } else {
+          const pago_id = caja.querySelector('.cv-deposito').value || null;
+          const referencia = caja.querySelector('.cv-referencia').value.trim();
+          if (!pago_id && referencia.length < 4) {
+            nota('Falta el soporte', 'mal', 'Escoge el depósito del banco o escribe la referencia del comprobante.');
+            btn.disabled = false; return;
+          }
+          const d = await api('camiseta-validar', { id, pago_id, referencia });
+          nota('Pedido validado', 'bien', `${d.nombre}: camiseta pagada. Entró a la caja de hoy.`);
+          traido.delete('caja');
+        }
+      }
+      await cargarCamisetas(true);
+    } catch (e) {
+      fallo(e, 'No se pudo guardar');
+      btn.disabled = false;
+    }
+  });
+  $('#tab-camisetas').addEventListener('click', () => { verPanel('camisetas'); cargarCamisetas(); });
+  $('#cam-recargar').addEventListener('click', () => cargarCamisetas(true));
+  $('#cam-ver-todas').addEventListener('change', () => cargarCamisetas(true));
+
   $('#tiq-recargar').addEventListener('click', () => cargarTiqueteras(true));
   $('#tiq-ver-todas').addEventListener('change', () => cargarTiqueteras(true));
 

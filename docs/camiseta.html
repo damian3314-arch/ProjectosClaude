@@ -4,322 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Este 2027 me elijo · Camiseta Tumbao</title>
-<meta name="description" content="Este 2027 me elijo. Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. La camiseta Tumbao con tu nombre en la espalda: preventa abierta, llega a finales de enero.">
-<meta name="theme-color" content="#EADCFA">
-<link rel="preload" href="fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/caveat-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Este 2027 me elijo. Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. La camiseta Tumbao con tu nombre en la espalda: apártala y págala aquí. Llega a finales de enero.">
+<meta name="theme-color" content="#F2ECE0">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Este 2027 me elijo · Camiseta Tumbao">
-<meta property="og:description" content="Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. Camiseta con tu nombre. Preventa abierta.">
+<meta property="og:description" content="Elijo bailar, disfrutar, reír, soñar, pero sobre todo sanar. Camiseta con tu nombre. Págala aquí.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tumbaobaila.com/img/og-camiseta.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/panel-192.png">
 <style>
-  @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-500.woff2) format('woff2')}
-  @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format('woff2')}
-  @font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-700.woff2) format('woff2')}
-  @font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(fonts/caveat-700.woff2) format('woff2')}
+  @font-face{font-family:Fraunces;font-weight:100 900;font-style:normal;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+  @font-face{font-family:Fraunces;font-weight:100 900;font-style:italic;font-display:swap;src:url(fonts/fraunces-italic.woff2) format('woff2')}
+  @font-face{font-family:Bricolage;font-weight:200 800;font-style:normal;font-display:swap;src:url(fonts/bricolage.woff2) format('woff2')}
 
-  /* ───────────────────────────────────────────────────────────────
-     SISTEMA
-     Colores = los de la marca (ver campana/LEEME.md). Tinta morada, nunca negro.
-     Radios: 28 (tarjetas) y 999 (píldoras). Escala de espacio: 8pt.
-     Curvas: las fuertes, no las de CSS por defecto.
-     ─────────────────────────────────────────────────────────────── */
+  /* ─────────────────────────────────────────────────────────────
+     2027 = estética nueva. Ya no es la paleta del logo ni del salón:
+     papel crema + tinta + azul ultramar + lima ácida.
+     Serif expresiva (Fraunces) para la voz, grotesca (Bricolage) para la UI.
+     Cada sección cambia de piel: papel · lima · ultramar · arcilla · tinta · papel · lima · ultramar.
+     ───────────────────────────────────────────────────────────── */
   :root{
-    --lila:#EADCFA; --lila-50:#F7F1FD; --lila-200:#D9C3F4; --lila-300:#C7A8EE;
-    --morado:#3B2258; --morado-2:#5B4575; --noche:#1B0F2D;
-    --naranja:#EE6B31; --magenta:#E8226A; --amarillo:#F7DE4A;
-    --btn-a:#E5521F; --btn-b:#D91B62;
+    --papel:#F2ECE0; --arcilla:#E6DDCB; --tinta:#14110F; --tinta-2:#4A443C;
+    --ultra:#2A36F5; --lima:#D8FF3E; --nube:#FBF8F1;
     --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
-    --fred:Fredoka,ui-rounded,system-ui,sans-serif; --mano:Caveat,cursive;
-    --r:28px;
+    --voz:Fraunces,Georgia,serif; --ui:Bricolage,ui-sans-serif,system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:1rem}
-  body{margin:0;background:var(--lila);color:var(--morado);font-family:var(--fred);font-weight:500;font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--ui);font-weight:450;font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   img,svg{display:block;max-width:100%}
   button,a,label,summary{touch-action:manipulation}
   button,.btn,.chip,summary{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-  :focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:12px}
-  .in{max-width:64rem;margin:0 auto;padding:0 1.25rem}
-  .mano{font-family:var(--mano);font-weight:700;letter-spacing:0}
-  h1,h2,h3{font-family:var(--fred);font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.02}
-  h2{font-size:clamp(2.2rem,7.5vw,3.6rem)}
-  .eyebrow{display:block;margin:0 0 .5rem;font-family:var(--mano);font-weight:700;font-size:1.7rem;line-height:1;color:var(--magenta);transform:rotate(-2deg);transform-origin:left}
-  .grad{background:linear-gradient(100deg,var(--naranja),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+  :focus-visible{outline:3px solid var(--ultra);outline-offset:3px;border-radius:10px}
+  .in{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+  h1,h2,h3{font-family:var(--voz);font-weight:700;margin:0;letter-spacing:-.035em;line-height:.98;font-variation-settings:"opsz" 144}
+  h2{font-size:clamp(2.4rem,8vw,4.4rem)}
+  h2 em,h1 em{font-style:italic;font-weight:500}
+  .tag{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1rem;font-family:var(--ui);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .tag::before{content:"";width:1.6rem;height:2px;background:currentColor}
 
-  /* botones: la respuesta empieza al pulsar, no al soltar */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:600;font-size:1.15rem;line-height:1.1;color:#fff;padding:1.1rem 1.6rem;border-radius:999px;
-    background:linear-gradient(135deg,var(--btn-a),var(--btn-b));box-shadow:0 16px 32px -14px rgba(217,27,98,.75),inset 0 1px 0 rgba(255,255,255,.35);
-    transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),opacity .2s}
+  /* botones: responden al pulsar */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;width:100%;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;font-size:1.1rem;line-height:1.1;color:var(--lima);background:var(--tinta);padding:1.15rem 1.6rem;border-radius:999px;
+    box-shadow:0 14px 28px -14px rgba(20,17,15,.65);transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),opacity .2s,background .2s}
+  .btn svg{width:1.1rem;height:1.1rem;flex:none;transition:transform .3s var(--ease-out)}
   .btn:active{transform:scale(.97);transition-duration:.1s}
-  .btn.sol{background:var(--amarillo);color:var(--morado);box-shadow:0 16px 32px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)}
-  .btn.suave{background:#fff;color:var(--morado);box-shadow:inset 0 0 0 2px var(--lila-300);font-size:1rem;padding:.85rem 1.2rem}
+  .btn.ultra{background:var(--ultra);color:#fff;box-shadow:0 16px 30px -14px rgba(42,54,245,.8)}
+  .btn.lima{background:var(--lima);color:var(--tinta);box-shadow:0 14px 28px -14px rgba(0,0,0,.5)}
+  .btn.borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta);font-size:1rem;padding:.9rem 1.2rem}
   .btn[disabled]{opacity:.45;pointer-events:none}
-  @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px rgba(217,27,98,.85),inset 0 1px 0 rgba(255,255,255,.35)}.btn:active{transform:scale(.97)}.btn.suave:hover{box-shadow:inset 0 0 0 2px var(--magenta)}}
+  @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}.btn:hover svg{transform:translateX(4px)}.btn:active{transform:scale(.97)}.btn.borde:hover{background:var(--tinta);color:var(--lima)}}
 
-  /* ═════════ barra superior ═════════ */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(1rem + env(safe-area-inset-top)) 0 0}
-  .logo{width:4.6rem;height:auto}
-  .chip-p{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border-radius:999px;background:#fff;font-weight:600;font-size:.88rem;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(59,34,88,.4)}
-  .chip-p i{width:.55rem;height:.55rem;border-radius:50%;background:#2fbf71;animation:late 1.6s ease-in-out infinite}
-  @keyframes late{50%{transform:scale(.45);opacity:.5}}
-
-  /* ═════════ HERO ═════════ */
-  .hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding-bottom:5.5rem;
-    background:radial-gradient(70% 50% at 100% 0%,rgba(232,34,106,.22),transparent 70%),radial-gradient(60% 45% at 0% 60%,rgba(238,107,49,.22),transparent 70%),var(--lila)}
-  .hero .num{position:absolute;z-index:-1;right:-4vw;top:9%;font-weight:700;font-size:clamp(11rem,50vw,30rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(59,34,88,.09);pointer-events:none;user-select:none}
-  .hero-g{display:grid;gap:1rem;padding-top:1.4rem}
-  .kick{margin:0;font-family:var(--mano);font-weight:700;font-size:1.65rem;line-height:1.1;color:var(--magenta);transform:rotate(-1.5deg);transform-origin:left}
-  .kick b{font-family:var(--fred);color:var(--morado)}
-  h1{font-size:clamp(3.5rem,17.5vw,8rem);line-height:.92;margin-top:.5rem;letter-spacing:-.035em}
-  h1 .me{position:relative;display:inline-block;padding-bottom:.12em}
-  h1 .me .subr{position:absolute;left:-1%;bottom:-.02em;width:102%;height:.2em;overflow:visible}
-  h1 .me .subr path{fill:none;stroke:var(--amarillo);stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:traza .9s var(--ease-out) .7s forwards}
-  @keyframes traza{to{stroke-dashoffset:0}}
-  .decl{margin:1.2rem 0 0;font-size:clamp(1.3rem,5.4vw,1.75rem);line-height:1.38;max-width:30rem}
-  .decl .mk{background:linear-gradient(var(--amarillo),var(--amarillo)) no-repeat 0 90%/0% .42em;padding:0 .08em;animation:marca .55s var(--ease-out) var(--d) forwards}
-  @keyframes marca{to{background-size:100% .42em}}
-  .decl .sanar{display:block;margin-top:.25rem;font-size:1.9em;line-height:1;opacity:0;transform:translateY(.3em);animation:sube .8s var(--ease-out) 2.1s forwards}
-  .decl .sanar em{font-style:normal}
-  .decl .sanar small{font-family:var(--fred);font-size:.5em;font-weight:500;color:var(--morado);letter-spacing:0;margin-right:.3em}
+  /* ═════════ HERO · papel ═════════ */
+  .hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding-bottom:6rem;background:var(--papel)}
+  .grano{position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .18 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(1.1rem + env(safe-area-inset-top)) 0 0}
+  .logo{width:4.4rem;height:auto;filter:grayscale(1) contrast(1.4)}
+  .top-r{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .top-r .pt{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border-radius:999px;background:var(--tinta);color:var(--lima)}
+  .top-r .pt i{width:.5rem;height:.5rem;border-radius:50%;background:var(--lima);animation:late 1.6s ease-in-out infinite}
+  @keyframes late{50%{transform:scale(.4);opacity:.5}}
+  .hero-g{display:grid;gap:1.4rem;padding-top:1.6rem}
+  .kick{margin:0;font-weight:700;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+  .kick b{display:inline-block;min-width:1.6ch;padding:.1em .45em;margin:0 .25em;border-radius:999px;background:var(--ultra);color:#fff;font-size:1em;text-align:center}
+  h1{font-size:clamp(3.8rem,19vw,9.6rem);line-height:.84;margin-top:.9rem;letter-spacing:-.05em}
+  h1 .l{display:block;overflow:hidden;padding:.06em .04em .24em;margin:-.06em -.04em -.24em}
+  h1 .l>span{display:block;transform:translateY(105%);animation:sube-l .95s var(--ease-out) forwards}
+  h1 .l:nth-child(2)>span{animation-delay:.12s}
+  @keyframes sube-l{to{transform:none}}
+  h1 .me{position:relative;display:inline-block;color:var(--ultra);font-style:italic;font-weight:600}
+  h1 .me::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.08em;height:.26em;background:var(--lima);transform-origin:left;transform:scaleX(0);animation:traza .8s var(--ease-out) .9s forwards}
+  @keyframes traza{to{transform:scaleX(1)}}
+  .decl{margin:1.6rem 0 0;font-family:var(--voz);font-weight:400;font-size:clamp(1.35rem,5.6vw,1.9rem);line-height:1.28;letter-spacing:-.012em;max-width:31rem;font-variation-settings:"opsz" 36}
+  .decl .mk{background:linear-gradient(var(--lima),var(--lima)) no-repeat 0 88%/0% .4em;animation:marca-in .6s var(--ease-out) var(--d) forwards}
+  @keyframes marca-in{to{background-size:100% .4em}}
+  .decl .sanar{display:block;margin-top:.3rem;font-size:2.15em;line-height:.95;font-style:italic;font-weight:600;letter-spacing:-.04em;color:var(--ultra);opacity:0;transform:translateY(.25em);animation:sube .9s var(--ease-out) 2.2s forwards}
+  .decl .sanar small{font-family:var(--ui);font-style:normal;font-weight:700;font-size:.34em;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);margin-right:.4em;vertical-align:.5em}
   @keyframes sube{to{opacity:1;transform:none}}
-  .hero .btn{margin-top:1.6rem;max-width:23rem}
-  .desde{margin:.9rem 0 0;color:var(--morado-2)}
-  .desde b{color:var(--morado);font-weight:700}
-  .entra{opacity:0;transform:translateY(16px);animation:sube .7s var(--ease-out) forwards}
-  .e1{animation-delay:.05s}.e2{animation-delay:.12s}.e3{animation-delay:.2s}.e4{animation-delay:2.5s}.e5{animation-delay:2.6s}
+  .entra{opacity:0;transform:translateY(14px);animation:sube .7s var(--ease-out) forwards}
+  .e1{animation-delay:.05s}.e2{animation-delay:.15s}.e3{animation-delay:.25s}.e4{animation-delay:2.5s}.e5{animation-delay:2.62s}
+  .hero .btn{margin-top:1.8rem;max-width:23rem}
+  .desde{margin:1rem 0 0;color:var(--tinta-2);font-size:.98rem}
+  .desde b{color:var(--tinta);font-weight:700}
 
-  /* la camiseta (maqueta): escenario lila claro + tilt */
-  .stage-c{position:relative;max-width:26rem;margin:1.2rem auto 0;width:100%}
-  .stage-c::before{content:"";position:absolute;inset:4% -2% 8%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--lila-50) 40%,var(--lila-200) 72%,rgba(217,195,244,0) 74%);box-shadow:0 40px 80px -30px rgba(232,34,106,.35);z-index:-1;transform:scale(var(--pulso,1));transition:transform .09s var(--ease-out)}
+  /* camiseta: sobre un arco de ultramar */
+  .stage-c{position:relative;max-width:27rem;margin:.6rem auto 0;width:100%}
+  .arco{position:absolute;inset:2% 6% 4%;z-index:-1;border-radius:999px 999px 2rem 2rem;background:var(--ultra);overflow:hidden;transform:scale(var(--pulso,1));transition:transform .09s var(--ease-out)}
+  .arco::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 30%,rgba(216,255,62,.35),transparent 70%)}
+  .arco::after{content:"2027";position:absolute;left:50%;bottom:-.08em;transform:translateX(-50%);font-family:var(--voz);font-weight:800;font-size:11rem;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(216,255,62,.5)}
   .tilt{position:relative;perspective:1000px}
   .giro{position:relative;transform-style:preserve-3d;transition:transform .8s var(--ease-drawer);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--giro,0deg))) scale(var(--pulso,1))}
   .cara{backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .cara.espalda{position:absolute;inset:0;transform:rotateY(180deg)}
-  .camis-svg{width:100%;height:auto;filter:drop-shadow(0 26px 24px rgba(59,34,88,.35));animation:flota 6s ease-in-out infinite}
-  @keyframes flota{50%{transform:translateY(-8px)}}
-  .girar{position:absolute;right:-.4rem;top:.4rem;z-index:3;display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-weight:600;font-size:1rem;color:var(--morado);cursor:pointer;border:0;padding:.65rem 1rem;border-radius:999px;background:var(--amarillo);box-shadow:0 10px 22px -10px rgba(59,34,88,.6);transform:rotate(4deg);transition:transform .16s var(--ease-out)}
-  .girar:active{transform:rotate(4deg) scale(.96)}
-  .nota-i{margin:.6rem 0 0;text-align:center;font-size:.82rem;color:var(--morado-2)}
+  .camis-svg{width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(10,12,80,.5));animation:flota 6s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-9px)}}
+  .girar{position:absolute;right:-.2rem;top:.3rem;z-index:3;display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-weight:700;font-size:.95rem;color:var(--tinta);cursor:pointer;border:0;padding:.65rem 1rem;border-radius:999px;background:var(--lima);box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transform:rotate(3deg);transition:transform .16s var(--ease-out)}
+  .girar:active{transform:rotate(3deg) scale(.95)}
+  .nota-i{margin:.7rem 0 0;text-align:center;font-size:.8rem;color:var(--tinta-2)}
 
-  /* ritmo */
   .ritmo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.6rem}
-  .r-btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:600;font-size:1rem;color:var(--morado);cursor:pointer;padding:.7rem 1.1rem .7rem .8rem;border-radius:999px;border:0;background:#fff;box-shadow:0 10px 24px -12px rgba(59,34,88,.5);transition:transform .16s var(--ease-out),background .2s}
+  .r-btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:700;font-size:.95rem;color:var(--tinta);cursor:pointer;padding:.65rem 1.1rem .65rem .7rem;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 2px var(--tinta);transition:transform .16s var(--ease-out),background .2s,color .2s}
   .r-btn:active{transform:scale(.96)}
-  .r-btn .ic{width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#fff;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));padding-left:.1rem}
-  .r-btn[aria-pressed="true"]{background:var(--morado);color:#fff}
-  .r-btn[aria-pressed="true"] .ic{padding-left:0}
-  .clave{display:flex;gap:.3rem;align-items:center}
-  .clave i{width:.6rem;height:.6rem;border-radius:50%;background:rgba(59,34,88,.2);transition:transform .08s var(--ease-out),background .08s}
-  .clave i.hit{background:rgba(59,34,88,.5)}
-  .clave i.on{background:var(--magenta);transform:scale(1.8)}
+  .r-btn .ic{width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:.62rem;color:var(--lima);background:var(--tinta);padding-left:.1rem}
+  .r-btn[aria-pressed="true"]{background:var(--tinta);color:var(--lima)}
+  .r-btn[aria-pressed="true"] .ic{background:var(--lima);color:var(--tinta);padding-left:0}
+  .clave{display:flex;gap:.28rem;align-items:center}
+  .clave i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(20,17,15,.18);transition:transform .08s var(--ease-out),background .08s}
+  .clave i.hit{background:rgba(20,17,15,.5)}
+  .clave i.on{background:var(--ultra);transform:scale(1.9)}
   .clave i:nth-child(4n+1){margin-left:.35rem}.clave i:first-child{margin-left:0}
 
-  /* ═════════ banda ═════════ */
-  .banda{position:relative;z-index:2;margin:-3.2rem -4vw 0;background:var(--morado);color:var(--lila);transform:rotate(-1.6deg);padding:1rem 0;overflow:hidden;box-shadow:0 20px 40px -20px rgba(59,34,88,.6)}
-  .banda .carril{display:flex;width:max-content;animation:desfila 34s linear infinite}
-  .banda span{display:flex;align-items:center;gap:1.4rem;padding-right:1.4rem;font-weight:700;font-size:clamp(1.3rem,5vw,1.9rem);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-  .banda svg{width:1.1rem;height:1.1rem;fill:var(--amarillo);flex:none}
+  /* ═════════ banda · lima ═════════ */
+  .banda{position:relative;z-index:2;margin:-3.4rem -4vw 0;background:var(--lima);color:var(--tinta);transform:rotate(-2deg);padding:.9rem 0;overflow:hidden;border-block:2px solid var(--tinta)}
+  .banda .carril{display:flex;width:max-content;animation:desfila 38s linear infinite}
+  .banda span{display:flex;align-items:center;gap:1.4rem;padding-right:1.4rem;font-family:var(--voz);font-style:italic;font-weight:600;font-size:clamp(1.5rem,5.5vw,2.3rem);letter-spacing:-.02em;white-space:nowrap}
+  .banda svg{width:1.2rem;height:1.2rem;fill:var(--ultra);flex:none}
   @keyframes desfila{to{transform:translateX(-50%)}}
 
-  /* ═════════ declaración (escena que avanza con el scroll) ═════════ */
-  .escena{position:relative;height:330svh;margin-top:-1.6rem;background:var(--noche);color:var(--lila);border-radius:2.5rem 2.5rem 0 0}
+  /* ═════════ declaración · ultramar ═════════ */
+  .escena{position:relative;height:340svh;margin-top:-1.5rem;background:var(--ultra);color:var(--nube);border-radius:2.4rem 2.4rem 0 0}
   .stage{position:sticky;top:0;height:100svh;overflow:hidden;border-radius:inherit}
-  .stage .glow{position:absolute;left:50%;top:48%;width:min(100vw,46rem);height:min(100vw,46rem);border-radius:50%;transform:translate(-50%,-50%);filter:blur(90px);opacity:.5;background:var(--c1,#E8226A);transition:background .9s}
+  .stage .num-bg{position:absolute;right:-6vw;bottom:-5vw;font-family:var(--voz);font-weight:800;font-size:clamp(14rem,60vw,40rem);line-height:.75;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px rgba(216,255,62,.28);user-select:none;pointer-events:none}
+  .stage .halo{position:absolute;left:50%;top:44%;width:min(110vw,52rem);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--hs,1));filter:blur(80px);opacity:.55;background:radial-gradient(circle,var(--hc,#D8FF3E),transparent 65%);transition:transform 1.2s var(--ease-out),background .8s}
   .stage .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
-  .stage .eyebrow{color:var(--amarillo)}
-  .frases{position:relative;min-height:16rem;margin-bottom:5rem}
-  .frase{position:absolute;left:0;right:0;top:50%;margin:0;font-weight:700;font-size:clamp(2.7rem,12.5vw,6rem);line-height:1;letter-spacing:-.03em;color:#fff;opacity:0;filter:blur(12px);transform:translateY(-30%);transition:opacity .55s var(--ease-out),filter .55s var(--ease-out),transform .8s var(--ease-out)}
+  .stage .tag{color:var(--lima)}
+  .frases{position:relative;min-height:17rem;margin-bottom:5rem}
+  .frase{position:absolute;left:0;right:0;top:50%;margin:0;font-family:var(--voz);font-weight:500;font-style:italic;font-size:clamp(2.8rem,12.8vw,6.4rem);line-height:.96;letter-spacing:-.045em;color:var(--nube);opacity:0;filter:blur(14px);transform:translateY(-30%);transition:opacity .55s var(--ease-out),filter .55s var(--ease-out),transform .85s var(--ease-out);font-variation-settings:"opsz" 144}
   .frase.on{opacity:1;filter:none;transform:translateY(-50%)}
-  .frase.va{opacity:0;filter:blur(12px);transform:translateY(-72%)}
-  .frase .hl{color:var(--amarillo)}
+  .frase.va{opacity:0;filter:blur(14px);transform:translateY(-74%)}
+  .frase .hl{font-style:normal;font-weight:800;color:var(--lima)}
   .prog{position:absolute;left:1.25rem;bottom:11svh;display:flex;gap:.4rem}
-  .prog i{width:1.4rem;height:4px;border-radius:2px;background:rgba(234,220,250,.25);transition:background .3s,width .3s var(--ease-out)}
-  .prog i.on{background:var(--amarillo);width:2.6rem}
+  .prog i{width:1.2rem;height:3px;border-radius:2px;background:rgba(251,248,241,.28);transition:background .3s,width .35s var(--ease-out)}
+  .prog i.on{background:var(--lima);width:2.8rem}
   .esc-cta{position:absolute;left:1.25rem;bottom:calc(11svh + 1.8rem);width:min(20rem,calc(100% - 2.5rem));opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
   .esc-cta.on{opacity:1;pointer-events:auto;transform:none}
 
-  /* ═════════ yo elijo… ═════════ */
-  .elijo{padding:5rem 0 3.5rem;text-align:center;background:var(--lila);margin-top:-1px;position:relative}
-  .elijo h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--morado-2);font-weight:600}
-  .palabra{position:relative;isolation:isolate;display:inline-block;margin:.5rem 0 1.5rem;font-size:clamp(4.5rem,24vw,11rem);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--morado);min-height:1.05em}
-  .palabra::after{content:"";position:absolute;left:2%;right:2%;bottom:.1em;height:.14em;border-radius:999px;background:var(--amarillo);z-index:-1;transform-origin:left;animation:subraya .6s var(--ease-out)}
-  @keyframes subraya{from{transform:scaleX(0)}}
-  .palabra.sw span{display:inline-block;animation:cambia .5s var(--ease-out)}
-  @keyframes cambia{from{opacity:0;transform:translateY(.2em) scale(.94);filter:blur(8px)}}
-  .chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-  .chip{font:inherit;font-weight:600;font-size:1.05rem;color:var(--morado);cursor:pointer;padding:.7rem 1.3rem;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--lila-300);transition:transform .16s var(--ease-out),background .2s,color .2s,box-shadow .2s}
-  .chip:active{transform:scale(.95)}
-  .chip[aria-pressed="true"]{background:var(--morado);color:#fff;box-shadow:none}
-  @media (hover:hover) and (pointer:fine){.chip:hover{box-shadow:inset 0 0 0 2px var(--magenta)}}
-  .para-n{margin:1.1rem 0 0;font-size:.95rem;color:var(--morado-2)}
+  /* ═════════ yo elijo · arcilla ═════════ */
+  .elijo{padding:5rem 0 4rem;text-align:center;background:var(--arcilla);position:relative;margin-top:-1px;overflow:hidden}
+  .elijo h2{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:500;font-style:italic;color:var(--tinta-2)}
+  .palabra{position:relative;isolation:isolate;display:inline-block;margin:.4rem 0 1.6rem;font-family:var(--voz);font-style:italic;font-weight:600;font-size:clamp(4.6rem,25vw,12rem);line-height:1;letter-spacing:-.06em;color:var(--ultra);min-height:1.05em;font-variation-settings:"opsz" 144}
+  .palabra::after{content:"";position:absolute;left:0;right:0;bottom:.12em;height:.2em;background:var(--lima);z-index:-1;transform-origin:left;animation:traza .6s var(--ease-out)}
+  .palabra.sw span{display:inline-block;animation:cambia .55s var(--ease-out)}
+  @keyframes cambia{from{opacity:0;transform:translateY(.25em) rotate(-2deg);filter:blur(10px)}}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+  .chip{font:inherit;font-weight:700;font-size:1.05rem;color:var(--tinta);cursor:pointer;padding:.75rem 1.4rem;border-radius:999px;border:0;background:var(--nube);box-shadow:inset 0 0 0 2px var(--tinta);transition:transform .16s var(--ease-out),background .2s,color .2s}
+  .chip:nth-child(odd){transform:rotate(-1.5deg)}.chip:nth-child(even){transform:rotate(1.5deg)}
+  .chip:active{transform:scale(.93)}
+  .chip[aria-pressed="true"]{background:var(--tinta);color:var(--lima)}
+  @media (hover:hover) and (pointer:fine){.chip:hover{background:var(--lima)}.chip[aria-pressed="true"]:hover{background:var(--tinta)}}
+  .para-n{margin:1.1rem 0 0;font-size:.95rem;color:var(--tinta-2)}
   .para-cta{max-width:22rem;margin:1.3rem auto 0}
 
-  /* ═════════ qué es Tumbao ═════════ */
-  .que{padding:3rem 0 5rem}
-  .que-g{display:grid;gap:2.2rem;align-items:center}
-  .foto{position:relative;max-width:26rem;margin:0 auto;width:100%}
-  .foto img{width:100%;height:auto;border-radius:2rem;aspect-ratio:4/5;object-fit:cover;transform:rotate(-2deg);box-shadow:0 30px 60px -28px rgba(59,34,88,.6)}
-  .foto .sello{position:absolute;right:-.3rem;bottom:1.4rem;transform:rotate(5deg);background:var(--amarillo);color:var(--morado);font-family:var(--mano);font-weight:700;font-size:1.5rem;line-height:1;padding:.55rem .9rem;border-radius:999px;box-shadow:0 12px 24px -10px rgba(59,34,88,.6)}
-  .que h2{font-size:clamp(2rem,7vw,3.1rem)}
-  .que-p{margin:1rem 0 1.6rem;font-size:1.15rem;color:var(--morado-2)}
+  /* ═════════ qué es Tumbao · tinta ═════════ */
+  .que{background:var(--tinta);color:var(--nube);padding:5rem 0}
+  .que-g{display:grid;gap:2.4rem;align-items:center}
+  .foto{position:relative;max-width:25rem;margin:0 auto;width:100%}
+  .foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 1.6rem 1.6rem;filter:saturate(.9) contrast(1.05)}
+  .foto .sello{position:absolute;left:-.4rem;bottom:2rem;transform:rotate(-6deg);background:var(--lima);color:var(--tinta);font-family:var(--voz);font-style:italic;font-weight:600;font-size:1.4rem;line-height:1;padding:.6rem 1rem;border-radius:999px}
+  .que .tag{color:var(--lima)}
+  .que h2{font-size:clamp(2.1rem,7.4vw,3.6rem)}
+  .que-p{margin:1.1rem 0 1.8rem;font-size:1.15rem;color:#CFC8BB}
   .datos{list-style:none;margin:0;padding:0}
-  .datos li{display:flex;gap:1rem;align-items:baseline;padding:.9rem 0;border-top:2px solid rgba(59,34,88,.12)}
-  .datos li:last-child{border-bottom:2px solid rgba(59,34,88,.12)}
-  .datos b{flex:0 0 9.5rem;font-weight:700;font-size:1.1rem}
-  .datos span{color:var(--morado-2)}
+  .datos li{display:flex;gap:1rem;align-items:baseline;padding:.95rem 0;border-top:1px solid rgba(251,248,241,.2)}
+  .datos li:last-child{border-bottom:1px solid rgba(251,248,241,.2)}
+  .datos b{flex:0 0 9.5rem;font-family:var(--voz);font-weight:600;font-size:1.25rem;letter-spacing:-.02em;color:var(--lima)}
+  .datos span{color:#CFC8BB}
 
-  /* ═════════ configurador ═════════ */
-  .compra{background:var(--lila-50);border-radius:2.5rem 2.5rem 0 0;padding:4rem 0 5rem;position:relative}
-  .compra>.in>header{margin-bottom:2rem;max-width:36rem}
-  .compra>.in>header p{margin:.8rem 0 0;color:var(--morado-2);font-size:1.12rem}
+  /* ═════════ configurador · papel ═════════ */
+  .compra{background:var(--papel);padding:5rem 0 5rem;position:relative}
+  .compra>.in>header{margin-bottom:2.4rem;max-width:38rem}
+  .compra>.in>header p{margin:1rem 0 0;color:var(--tinta-2);font-size:1.12rem}
   .conf{display:grid;gap:2rem}
   .vista{position:relative;aspect-ratio:1/1;width:100%;max-width:26rem;margin:0 auto}
-  .vista .disco{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--lila) 70%);box-shadow:0 30px 60px -30px rgba(232,34,106,.4)}
-  .vista .v-camis{position:absolute;left:14%;right:14%;top:8%;filter:drop-shadow(0 20px 18px rgba(59,34,88,.35))}
+  .vista .disco{position:absolute;inset:2%;border-radius:999px 999px 1.6rem 1.6rem;background:var(--ultra);overflow:hidden}
+  .vista .disco::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 30%,rgba(216,255,62,.3),transparent 70%)}
+  .vista .v-camis{position:absolute;left:12%;right:12%;top:12%;filter:drop-shadow(0 18px 16px rgba(10,12,80,.5))}
   .vista .v-camis svg{animation:none}
   .vista .v-toalla,.vista .v-termo{position:absolute;opacity:0;transform:scale(.85) translateY(10px);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
-  .vista .v-toalla{left:-2%;bottom:6%;width:34%;rotate:-9deg}
-  .vista .v-termo{right:0;bottom:4%;width:20%;rotate:7deg}
+  .vista .v-toalla{left:-3%;bottom:8%;width:32%;rotate:-9deg}
+  .vista .v-termo{right:-1%;bottom:6%;width:19%;rotate:7deg}
   .vista.t .v-toalla,.vista.m .v-termo{opacity:1;transform:none}
-  .paso{margin-top:2.2rem}
-  .paso:first-child{margin-top:0}
-  .paso-h{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem}
-  .paso-h .n{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));flex:none}
-  .paso-h h3{font-size:1.5rem}
+  .paso{margin-top:2.6rem}
+  .paso:first-of-type{margin-top:0}
+  .paso-h{display:flex;align-items:center;gap:.8rem;margin:0 0 1.1rem}
+  .paso-h .n{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-family:var(--voz);font-weight:700;font-size:1.15rem;color:var(--lima);background:var(--tinta);flex:none}
+  .paso-h h3{font-size:1.9rem}
   .kits{display:grid;gap:.7rem}
-  .kitc{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;cursor:pointer;padding:1rem 1.1rem;border-radius:1.4rem;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 2px var(--lila-200);transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),background .2s}
+  .kitc{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;cursor:pointer;padding:1rem 1.1rem;border-radius:1.2rem;background:var(--nube);box-shadow:inset 0 0 0 2px rgba(20,17,15,.14);transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),background .2s}
   .kitc:active{transform:scale(.985)}
   .kitc input{position:absolute;opacity:0;pointer-events:none}
-  .kitc:has(input:checked){background:#fff;box-shadow:inset 0 0 0 3px var(--magenta),0 18px 36px -20px rgba(232,34,106,.6)}
-  .kitc:has(input:focus-visible){outline:3px solid var(--magenta);outline-offset:3px}
+  .kitc:has(input:checked){background:#fff;box-shadow:inset 0 0 0 3px var(--ultra),0 18px 34px -20px rgba(42,54,245,.7)}
+  .kitc:has(input:focus-visible){outline:3px solid var(--ultra);outline-offset:3px}
   .kitc .ico{display:flex;gap:.2rem;width:4.4rem;justify-content:center;align-items:center}
   .kitc .ico svg{height:2.6rem;width:auto}
-  .kitc h4{margin:0;font-size:1.18rem;font-weight:700;letter-spacing:-.01em}
-  .kitc .inc{margin:.1rem 0 0;font-size:.9rem;color:var(--morado-2);line-height:1.3}
+  .kitc h4{margin:0;font-family:var(--voz);font-size:1.3rem;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  .kitc .inc{margin:.2rem 0 0;font-size:.9rem;color:var(--tinta-2);line-height:1.3}
   .kitc .pr{text-align:right}
-  .kitc .pr b{display:block;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .kitc .pr s{font-size:.85rem;color:var(--morado-2)}
-  .kitc .sello-k{position:absolute;top:-.6rem;right:1rem;padding:.15rem .7rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;background:var(--amarillo);color:var(--morado)}
-  .plan{margin-top:1.2rem;padding:1.2rem;border-radius:var(--r);background:#fff;box-shadow:0 20px 40px -28px rgba(59,34,88,.5)}
-  .plan h4{margin:0;font-size:1.2rem;font-weight:700}
-  .plan>p{margin:.2rem 0 .9rem;color:var(--morado-2);font-size:.95rem}
+  .kitc .pr b{display:block;font-family:var(--voz);font-size:1.5rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .kitc .pr s{font-size:.85rem;color:var(--tinta-2)}
+  .kitc .sello-k{position:absolute;top:-.65rem;right:1rem;padding:.15rem .7rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--lima);color:var(--tinta)}
+  .plan{margin-top:1.2rem;padding:1.3rem;border-radius:1.4rem;background:var(--tinta);color:var(--nube)}
+  .plan h4{margin:0;font-family:var(--voz);font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
+  .plan>p{margin:.3rem 0 1rem;color:#CFC8BB;font-size:.97rem}
+  .plan>p b{color:var(--lima)}
   .opts{display:grid;gap:.5rem}
-  .opt{display:flex;align-items:center;gap:.8rem;cursor:pointer;padding:.8rem 1rem;border-radius:1.1rem;background:var(--lila-50);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s var(--ease-out),background .2s}
-  .opt input{accent-color:var(--magenta);width:1.2rem;height:1.2rem;flex:none}
-  .opt:has(input:checked){background:#fff;box-shadow:inset 0 0 0 2px var(--magenta)}
-  .opt:has(input:focus-visible){outline:3px solid var(--magenta);outline-offset:3px}
-  .opt b{display:block;font-weight:600;font-size:1rem}
-  .opt .d{font-size:.84rem;color:var(--morado-2)}
-  .opt .tag{margin-left:auto;flex:none;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--amarillo);font-style:normal}
-  .empuja{margin-top:.9rem;padding:1rem;border-radius:1.1rem;background:var(--lila);font-size:.97rem}
-  .empuja b{font-weight:700}
+  .opt{display:flex;align-items:center;gap:.8rem;cursor:pointer;padding:.85rem 1rem;border-radius:1rem;background:rgba(251,248,241,.08);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s var(--ease-out),background .2s}
+  .opt input{accent-color:var(--lima);width:1.2rem;height:1.2rem;flex:none}
+  .opt:has(input:checked){background:rgba(216,255,62,.14);box-shadow:inset 0 0 0 2px var(--lima)}
+  .opt:has(input:focus-visible){outline:3px solid var(--lima);outline-offset:3px}
+  .opt b{display:block;font-weight:700;font-size:1rem}
+  .opt .d{font-size:.84rem;color:#CFC8BB}
+  .opt .tg{margin-left:auto;flex:none;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--lima);color:var(--tinta);font-style:normal}
+  .empuja{margin-top:.9rem;padding:1rem;border-radius:1rem;background:rgba(251,248,241,.1);font-size:.97rem}
+  .empuja b{font-weight:800;color:var(--lima)}
   .empuja .ir{display:grid;gap:.5rem;margin-top:.8rem}
   .empuja .btn{font-size:1rem;padding:.8rem 1rem}
-  label.l{display:block;margin:1.1rem 0 .4rem;font-weight:600;font-size:.98rem}
-  label.l .o{font-weight:500;color:var(--morado-2)}
+  .empuja .btn.borde{color:var(--nube);box-shadow:inset 0 0 0 2px var(--nube)}
+  label.l{display:block;margin:1.2rem 0 .45rem;font-weight:700;font-size:.98rem}
+  label.l .o{font-weight:450;color:var(--tinta-2)}
   .vista-m+label.l{margin-top:0}
-  input[type=text]{width:100%;font:inherit;font-weight:500;font-size:1.0625rem;color:var(--morado);background:#fff;border:0;border-radius:1.1rem;padding:1rem 1.1rem;box-shadow:inset 0 0 0 2px var(--lila-200);outline:0;transition:box-shadow .2s var(--ease-out)}
-  input[type=text]::placeholder{color:#9a86b3;text-transform:none;font-weight:500;letter-spacing:0}
-  input[type=text]:focus{box-shadow:inset 0 0 0 3px var(--magenta)}
-  input#nom-esp{font-weight:700;font-size:1.4rem;letter-spacing:.02em;text-transform:uppercase}
+  input[type=text],input[type=tel]{width:100%;font:inherit;font-weight:500;font-size:1.0625rem;color:var(--tinta);background:var(--nube);border:0;border-radius:1rem;padding:1rem 1.1rem;box-shadow:inset 0 0 0 2px rgba(20,17,15,.18);outline:0;transition:box-shadow .2s var(--ease-out)}
+  input::placeholder{color:#9A9286;text-transform:none;font-weight:450;letter-spacing:0}
+  input[type=text]:focus,input[type=tel]:focus{box-shadow:inset 0 0 0 3px var(--ultra)}
+  input#nom-esp{font-family:var(--voz);font-weight:700;font-size:1.7rem;letter-spacing:.02em;text-transform:uppercase}
   .tallas{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
-  .tallas button{aspect-ratio:1.1;font:inherit;font-weight:700;font-size:1.1rem;color:var(--morado);cursor:pointer;border:0;border-radius:1.1rem;background:#fff;box-shadow:inset 0 0 0 2px var(--lila-200);transition:transform .16s var(--ease-out),background .2s,color .2s}
+  .tallas button{aspect-ratio:1.1;font:inherit;font-family:var(--voz);font-weight:700;font-size:1.25rem;color:var(--tinta);cursor:pointer;border:0;border-radius:1rem;background:var(--nube);box-shadow:inset 0 0 0 2px rgba(20,17,15,.18);transition:transform .16s var(--ease-out),background .2s,color .2s}
   .tallas button:active{transform:scale(.93)}
-  .tallas button[aria-pressed="true"]{background:var(--morado);color:#fff;box-shadow:none}
-  .nota-t{margin:.6rem 0 0;font-size:.88rem;color:var(--morado-2)}
-  .nota-t a{color:var(--magenta);font-weight:600}
+  .tallas button[aria-pressed="true"]{background:var(--ultra);color:#fff;box-shadow:none}
+  .nota-t{margin:.6rem 0 0;font-size:.88rem;color:var(--tinta-2)}
+  .nota-t a{font-weight:700;color:var(--ultra)}
+  .check{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.2rem;font-size:.9rem;color:var(--tinta-2);cursor:pointer}
+  .check input{accent-color:var(--ultra);width:1.2rem;height:1.2rem;flex:none;margin-top:.15rem}
+  .check a{font-weight:700;color:var(--ultra)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-  /* ticket de resumen */
-  .ticket{position:relative;padding:1.4rem 1.3rem 1.2rem;background:#fff;border-radius:1.4rem;box-shadow:0 22px 40px -24px rgba(59,34,88,.4)}
-  .ticket::before,.ticket::after{content:"";position:absolute;top:4.1rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--lila-50)}
-  .ticket::before{left:-.55rem}.ticket::after{right:-.55rem}
-  .ticket h4{margin:0 0 .8rem;font-family:var(--mano);font-size:1.7rem;color:var(--magenta);line-height:1;padding-bottom:.8rem;border-bottom:2px dashed var(--lila-300)}
-  .fila{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;color:var(--morado-2);font-size:.98rem}
-  .fila b{color:var(--morado);font-weight:600;text-align:right}
-  .fila.dto b{color:#12874b}
-  .fila.tot{margin-top:.6rem;padding-top:.9rem;border-top:2px dashed var(--lila-300);align-items:baseline;color:var(--morado);font-weight:600}
-  .fila.tot b{font-size:2.2rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-  .err{margin:1rem 0 0;padding:.8rem 1rem;border-radius:1rem;background:#fde7ee;color:#a1103f;font-weight:600;font-size:.95rem}
+  /* ticket */
+  .ticket{position:relative;padding:1.5rem 1.4rem 1.3rem;background:var(--nube);border-radius:1.4rem;box-shadow:0 0 0 2px var(--tinta),0 22px 40px -26px rgba(20,17,15,.6)}
+  .ticket h4{margin:0 0 .9rem;font-family:var(--voz);font-style:italic;font-size:1.8rem;font-weight:600;letter-spacing:-.03em;line-height:1;padding-bottom:.9rem;border-bottom:2px dashed var(--tinta)}
+  .fila{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;color:var(--tinta-2);font-size:.98rem}
+  .fila b{color:var(--tinta);font-weight:700;text-align:right}
+  .fila.dto b{color:#0B7A3B}
+  .fila.tot{margin-top:.6rem;padding-top:.9rem;border-top:2px dashed var(--tinta);align-items:baseline;color:var(--tinta);font-weight:700}
+  .fila.tot b{font-family:var(--voz);font-size:2.6rem;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+  .err{margin:1rem 0 0;padding:.8rem 1rem;border-radius:1rem;background:#FFE0DA;color:#8C1D0C;font-weight:700;font-size:.95rem}
   .ticket .btn{margin-top:1.2rem}
-  .seguro{margin:.9rem 0 0;font-size:.85rem;color:var(--morado-2);text-align:center}
-  .listo{margin-top:1.4rem;padding:1.3rem;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 3px #2fbf71,0 20px 40px -26px rgba(47,191,113,.7)}
-  .listo h4{margin:0 0 .8rem;font-size:1.4rem;font-weight:700}
-  .listo ol{margin:0;padding-left:1.3rem;display:grid;gap:1.1rem;color:var(--morado-2);font-size:.98rem}
-  .listo ol b{color:var(--morado)}
-  .listo dl{margin:.6rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-size:.95rem}
-  .listo dt{color:var(--morado-2)}.listo dd{margin:0;font-weight:700;color:var(--morado);word-break:break-all}
-  .listo .copia{margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap}
-  .listo .copia button{font:inherit;font-weight:600;font-size:.88rem;color:var(--morado);cursor:pointer;padding:.55rem .9rem;border-radius:999px;border:0;background:var(--lila);transition:transform .16s var(--ease-out)}
-  .listo .copia button:active{transform:scale(.95)}
-  .listo .btn{margin-top:.8rem;font-size:1rem;padding:.85rem 1rem}
-  .listo>p{margin:1rem 0 0;font-size:.92rem;color:var(--morado-2)}
+  .seguro{margin:.9rem 0 0;font-size:.85rem;color:var(--tinta-2);text-align:center}
 
-  /* ═════════ pasos ═════════ */
-  .pasos{padding:5rem 0 2rem}
-  .pasos ol{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.2rem}
-  .pasos li{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;align-items:start}
-  .pasos .big{font-size:4.6rem;line-height:.85;font-weight:700;color:transparent;-webkit-text-stroke:2.5px var(--magenta);letter-spacing:-.04em}
-  .pasos b{display:block;font-size:1.35rem;font-weight:700;letter-spacing:-.015em}
-  .pasos span.t{color:var(--morado-2)}
+  /* ═════════ pago en la página ═════════ */
+  .pago{margin-top:1.4rem;padding:1.5rem 1.3rem;border-radius:1.6rem;background:var(--ultra);color:#fff;scroll-margin-top:1rem}
+  .pago .tag{color:var(--lima);margin-bottom:.6rem}
+  .pago h4{margin:0;font-family:var(--voz);font-size:2.1rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+  .pago .monto{margin:.8rem 0 1.2rem;font-family:var(--voz);font-size:3.6rem;font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--lima);font-variant-numeric:tabular-nums}
+  .pago .monto small{display:block;font-family:var(--ui);font-size:.85rem;font-weight:600;letter-spacing:0;color:#fff;opacity:.8;margin-top:.4rem}
+  .pago dl{margin:0;padding:1rem 1.1rem;border-radius:1.1rem;background:rgba(0,0,0,.22);display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;font-size:.97rem}
+  .pago dt{opacity:.75}.pago dd{margin:0;font-weight:700;word-break:break-all}
+  .pago .copia{margin:.9rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap}
+  .pago .copia button{font:inherit;font-weight:700;font-size:.88rem;color:var(--tinta);cursor:pointer;padding:.6rem 1rem;border-radius:999px;border:0;background:var(--lima);transition:transform .16s var(--ease-out)}
+  .pago .copia button:active{transform:scale(.95)}
+  .pago .btn{margin-top:1.2rem}
+  .pago .ayuda{margin:1rem 0 0;font-size:.9rem;opacity:.9}
+  .pago .ayuda a{font-weight:700;color:var(--lima)}
+  .pago .esp{display:flex;align-items:center;gap:.9rem;margin-top:1.2rem;padding:1rem 1.1rem;border-radius:1.1rem;background:rgba(0,0,0,.22);font-weight:600}
+  .pago .esp i{width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:var(--lima);animation:gira .9s linear infinite;flex:none}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .pago.ok{background:var(--lima);color:var(--tinta);animation:pop .6s var(--ease-out)}
+  .pago.ok .tag,.pago.ok .monto{color:var(--tinta)}
+  .pago.ok .btn{background:var(--tinta);color:var(--lima)}
+  .pago .cod{display:inline-block;margin-top:.9rem;padding:.4rem .9rem;border-radius:999px;font-weight:800;letter-spacing:.1em;background:rgba(0,0,0,.25)}
+  .pago.ok .cod{background:var(--tinta);color:var(--lima)}
+  @keyframes pop{from{transform:scale(.96)}}
 
-  /* ═════════ dudas ═════════ */
-  .dudas{padding:3rem 0 5rem}
-  .faq{margin-top:1.6rem;max-width:42rem}
-  details{border-top:2px solid rgba(59,34,88,.14)}
-  details:last-of-type{border-bottom:2px solid rgba(59,34,88,.14)}
-  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;font-weight:600;font-size:1.15rem}
+  /* ═════════ pasos · lima ═════════ */
+  .pasos{background:var(--lima);padding:5rem 0 5rem;border-radius:2.4rem;margin:0 .5rem}
+  .pasos ol{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:1.4rem}
+  .pasos li{display:grid;grid-template-columns:4.4rem 1fr;gap:1rem;align-items:start;padding-top:1.2rem;border-top:2px solid var(--tinta)}
+  .pasos .big{font-family:var(--voz);font-size:5.2rem;line-height:.78;font-weight:800;letter-spacing:-.06em;color:var(--ultra);font-style:italic}
+  .pasos b{display:block;font-family:var(--voz);font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:.2rem}
+  .pasos span.t{color:#2C2A1C}
+
+  /* ═════════ dudas · papel ═════════ */
+  .dudas{padding:5rem 0 5rem}
+  .faq{margin-top:1.8rem;max-width:44rem}
+  details{border-top:2px solid var(--tinta)}
+  details:last-of-type{border-bottom:2px solid var(--tinta)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;font-family:var(--voz);font-weight:600;font-size:1.35rem;letter-spacing:-.02em}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"";flex:none;width:1.3rem;height:1.3rem;background:linear-gradient(var(--magenta),var(--magenta)) center/100% 3px no-repeat,linear-gradient(var(--magenta),var(--magenta)) center/3px 100% no-repeat;transition:transform .3s var(--ease-out)}
+  summary::after{content:"";flex:none;width:1.3rem;height:1.3rem;background:linear-gradient(var(--ultra),var(--ultra)) center/100% 3px no-repeat,linear-gradient(var(--ultra),var(--ultra)) center/3px 100% no-repeat;transition:transform .3s var(--ease-out)}
   details[open] summary::after{transform:rotate(45deg)}
-  details p{margin:0;padding:0 2.2rem 1.2rem 0;color:var(--morado-2);animation:abre .35s var(--ease-out)}
+  details p{margin:0;padding:0 2.2rem 1.3rem 0;color:var(--tinta-2);animation:abre .35s var(--ease-out)}
   @keyframes abre{from{opacity:0;transform:translateY(-6px)}}
-  .wa-l{display:inline-block;margin-top:1.4rem;font-weight:600;color:var(--magenta)}
+  .wa-l{display:inline-block;margin-top:1.6rem;font-weight:700;color:var(--ultra)}
 
-  /* ═════════ cierre ═════════ */
-  .cierre{margin:0 .75rem;border-radius:2.5rem;padding:3.2rem 1.4rem;text-align:center;color:#fff;position:relative;overflow:hidden;isolation:isolate;
-    background:radial-gradient(80% 90% at 100% 0%,rgba(238,107,49,.7),transparent 60%),radial-gradient(90% 90% at 0% 100%,rgba(232,34,106,.8),transparent 60%),var(--morado)}
-  .cierre .mano{font-size:2rem;color:var(--amarillo);transform:rotate(-2deg);display:block}
-  .cierre h2{font-size:clamp(2.4rem,9vw,4.4rem);margin:.4rem 0 0}
-  .cierre h2 em{font-style:normal;color:var(--amarillo)}
-  .cierre p{margin:1rem auto 1.8rem;max-width:26rem;font-size:1.15rem;color:var(--lila)}
+  /* ═════════ cierre · ultramar ═════════ */
+  .cierre{margin:0 .5rem;border-radius:2.4rem;padding:4.5rem 1.4rem;text-align:center;color:var(--nube);position:relative;overflow:hidden;isolation:isolate;background:var(--ultra)}
+  .cierre::before{content:"2027";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--voz);font-weight:800;font-size:clamp(12rem,58vw,34rem);line-height:.8;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px rgba(216,255,62,.3)}
+  .cierre .tag{color:var(--lima)}
+  .cierre h2{font-size:clamp(2.6rem,10vw,5.2rem)}
+  .cierre h2 em{color:var(--lima)}
+  .cierre p{margin:1.2rem auto 2rem;max-width:26rem;font-size:1.15rem;color:#DCE0FF}
   .cierre .btn{max-width:22rem}
-  .pie{padding:3rem 1.25rem calc(8rem + env(safe-area-inset-bottom));text-align:center;color:var(--morado-2);font-size:.95rem}
-  .pie img{width:5rem;margin:0 auto}
-  .pie p{margin:.7rem 0 0}.pie a{font-weight:600}
+  .pie{padding:3rem 1.25rem calc(8rem + env(safe-area-inset-bottom));text-align:center;color:var(--tinta-2);font-size:.95rem}
+  .pie img{width:5rem;margin:0 auto;filter:grayscale(1) contrast(1.4)}
+  .pie p{margin:.7rem 0 0}.pie a{font-weight:700}
 
-  /* barra flotante: material translúcido con borde de luz */
-  .barra{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:60;max-width:36rem;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.6rem .6rem .6rem 1.1rem;border-radius:999px;
-    background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px -16px rgba(59,34,88,.5);
+  /* barra flotante */
+  .barra{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:60;max-width:36rem;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.55rem .55rem .55rem 1.2rem;border-radius:999px;
+    background:rgba(20,17,15,.82);color:var(--nube);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);
     transform:translateY(160%);transition:transform .45s var(--ease-drawer)}
   .barra.on{transform:none}
-  .barra .t{flex:1;min-width:0;font-weight:700;line-height:1.1;font-size:1rem}
-  .barra .t small{display:block;font-weight:500;color:var(--morado-2);font-size:.8rem}
-  .barra .btn{width:auto;font-size:1rem;padding:.8rem 1.3rem;white-space:nowrap}
+  .barra .t{flex:1;min-width:0;font-family:var(--voz);font-weight:700;line-height:1.05;font-size:1.1rem;letter-spacing:-.02em}
+  .barra .t small{display:block;font-family:var(--ui);font-weight:500;color:#BDB6AA;font-size:.78rem;letter-spacing:0;margin-top:.15rem}
+  .barra .btn{width:auto;font-size:1rem;padding:.8rem 1.3rem;white-space:nowrap;background:var(--lima);color:var(--tinta);box-shadow:none}
 
-  /* aparecer al llegar (con escalonado corto) */
-  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
   .rv.on{opacity:1;transform:none}
 
   @media (min-width:860px){
     body{font-size:1.125rem}
-    .hero-g{grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem;padding-top:2.4rem}
+    .hero-g{grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;padding-top:2.6rem}
     .stage-c{margin-top:0}
-    .que-g{grid-template-columns:.9fr 1.1fr;gap:4rem}
+    .que-g{grid-template-columns:.85fr 1.15fr;gap:5rem}
     .conf{grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:start}
     .conf>.vista{position:sticky;top:2rem;max-width:none}
     .vista-m{display:none}
-    .pasos ol{grid-template-columns:repeat(3,1fr);gap:2rem}
-    .pasos li{grid-template-columns:1fr;gap:.4rem}
+    .pasos ol{grid-template-columns:repeat(3,1fr);gap:2.4rem}
+    .pasos li{grid-template-columns:1fr;gap:.6rem}
     .escena{border-radius:4rem 4rem 0 0}
   }
   @media (max-width:859px){
     .conf>.vista{display:none}
-    .vista-m{display:block;margin:0 auto 1.4rem;max-width:20rem}
+    .vista-m{display:block;margin:0 auto 1.4rem;max-width:19rem}
     .datos b{flex-basis:7.5rem}
   }
   @media (prefers-reduced-motion:reduce){
@@ -330,42 +348,43 @@
     .esc-cta{position:static;opacity:1;pointer-events:auto;transform:none}
     .banda .carril{animation:none;flex-wrap:wrap;width:auto}
     .decl .sanar,.entra,.rv{opacity:1;transform:none}
-    h1 .me .subr path{stroke-dashoffset:0}.decl .mk{background-size:100% .42em}
+    h1 .l>span{transform:none}h1 .me::after{transform:none}.decl .mk{background-size:100% .4em}
   }
 </style>
 </head>
 <body>
 
-<!-- gradientes y dibujos compartidos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="gTela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#533077"/><stop offset=".55" stop-color="#3B2258"/><stop offset="1" stop-color="#2B1742"/></linearGradient>
-    <linearGradient id="gPrint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7B731"/><stop offset=".5" stop-color="#EE6B31"/><stop offset="1" stop-color="#E8226A"/></linearGradient>
-    <linearGradient id="gNom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7DE4A"/><stop offset="1" stop-color="#F29A38"/></linearGradient>
+    <linearGradient id="gTela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1815"/><stop offset="1" stop-color="#0B0A09"/></linearGradient>
     <symbol id="sEstrella" viewBox="0 0 20 20"><path d="M10 0c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10C5.2 9.3 9.3 5.2 10 0z"/></symbol>
-    <symbol id="sToalla" viewBox="0 0 100 130"><rect x="6" y="4" width="88" height="112" rx="10" fill="#fff" stroke="#C7A8EE" stroke-width="3"/><rect x="6" y="74" width="88" height="11" fill="#EE6B31"/><rect x="6" y="90" width="88" height="11" fill="#E8226A"/><path d="M18 116v12M30 116v12M42 116v12M54 116v12M66 116v12M78 116v12" stroke="#C7A8EE" stroke-width="4" stroke-linecap="round"/></symbol>
-    <symbol id="sTermo" viewBox="0 0 50 130"><rect x="14" y="2" width="22" height="14" rx="5" fill="#F7DE4A"/><rect x="5" y="14" width="40" height="112" rx="14" fill="#E8226A"/><rect x="11" y="34" width="9" height="76" rx="4.5" fill="#fff" opacity=".28"/><rect x="5" y="70" width="40" height="10" fill="#F7DE4A"/></symbol>
+    <symbol id="sFlecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="sToalla" viewBox="0 0 100 130"><rect x="6" y="4" width="88" height="112" rx="10" fill="#FBF8F1" stroke="#14110F" stroke-width="3"/><rect x="6" y="74" width="88" height="11" fill="#2A36F5"/><rect x="6" y="90" width="88" height="11" fill="#D8FF3E" stroke="#14110F" stroke-width="1.5"/><path d="M18 116v12M30 116v12M42 116v12M54 116v12M66 116v12M78 116v12" stroke="#14110F" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="sTermo" viewBox="0 0 50 130"><rect x="14" y="2" width="22" height="14" rx="5" fill="#14110F"/><rect x="5" y="14" width="40" height="112" rx="14" fill="#D8FF3E" stroke="#14110F" stroke-width="3"/><rect x="11" y="34" width="9" height="76" rx="4.5" fill="#fff" opacity=".5"/><rect x="5" y="70" width="40" height="10" fill="#2A36F5"/></symbol>
   </defs>
 </svg>
 
 <!-- ══════════════ HERO ══════════════ -->
 <header class="hero" id="hero">
-  <div class="num" aria-hidden="true">2027</div>
+  <div class="grano" aria-hidden="true"></div>
   <div class="in">
     <div class="top entra e1">
       <a href="index.html" aria-label="Volver a Tumbao"><img class="logo" src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" fetchpriority="high"></a>
-      <span class="chip-p"><i></i><span id="chip-t">Preventa abierta</span></span>
+      <div class="top-r"><span class="pt"><i></i><span id="chip-t">Preventa abierta</span></span></div>
     </div>
 
     <div class="hero-g">
       <div class="hero-tx">
         <p class="kick entra e1" id="kicker">Faltan <b id="dias-n">—</b> días para 2027</p>
-        <h1 class="entra e2">Este 2027<br><span class="me grad">me elijo.<svg class="subr" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 55 4, 115 19, 185 9 S 282 11, 296 6"/></svg></span></h1>
+        <h1>
+          <span class="l"><span>Este 2027</span></span>
+          <span class="l"><span><em class="me">me elijo.</em></span></span>
+        </h1>
         <p class="decl entra e3" id="decl">Elijo <span class="mk" style="--d:.9s">bailar</span>, <span class="mk" style="--d:1.2s">disfrutar</span>, <span class="mk" style="--d:1.5s">reír</span>, <span class="mk" style="--d:1.8s">soñar</span>,
-          <span class="sanar mano"><small>pero sobre todo,</small><em class="grad">sanar.</em></span></p>
+          <span class="sanar"><small>pero sobre todo</small>sanar.</span></p>
         <div class="entra e4">
-          <a class="btn" href="#kit" id="cta-hero">Quiero mi camiseta</a>
-          <p class="desde">Desde <b id="desde-p">$65.000</b> · con tu nombre en la espalda<br><span id="cierra">Llega a finales de enero</span></p>
+          <a class="btn ultra" href="#kit" id="cta-hero">Quiero mi camiseta <svg aria-hidden="true"><use href="#sFlecha"/></svg></a>
+          <p class="desde">Desde <b id="desde-p">$65.000</b> · con tu nombre en la espalda · pagas aquí mismo<br><span id="cierra">Llega a finales de enero</span></p>
         </div>
         <div class="ritmo entra e5" id="ritmo">
           <button type="button" class="r-btn" id="r-btn" aria-pressed="false"><span class="ic" aria-hidden="true">▶</span><span id="r-t">Ponle ritmo</span></button>
@@ -373,35 +392,35 @@
         </div>
       </div>
 
-      <figure class="stage-c entra e3" id="camis">
+      <figure class="stage-c entra e3" id="camis" style="margin-inline:auto">
+        <div class="arco" aria-hidden="true"></div>
         <button type="button" class="girar" id="ver-esp" aria-pressed="false">Mírale la espalda ↻</button>
         <div class="tilt" id="tilt"><div class="giro" id="giro">
           <div class="cara frente">
             <!-- Maqueta ilustrativa: cuando haya foto real, se cambia por <img src="img/camiseta-2027.jpg"> -->
             <svg class="camis-svg" viewBox="0 0 400 440" role="img" aria-label="Frente de la camiseta: Baila pa' sanar 2027">
-              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(59,34,88,.25)"/>
+              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(10,12,80,.35)"/>
               <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 92 140 38 Z" fill="url(#gTela)"/>
-              <path d="M80 152 Q150 200 130 418 L102 418 Q80 418 80 396Z" fill="#fff" opacity=".05"/>
-              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".16"/>
-              <path d="M140 38 Q200 92 260 38" fill="none" stroke="#2A1640" stroke-width="10" stroke-linecap="round"/>
-              <path d="M146 44 Q200 90 254 44" fill="none" stroke="#6a4694" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-              <text x="200" y="198" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="64" letter-spacing="-2" fill="url(#gPrint)">BAILA</text>
-              <text x="200" y="246" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" letter-spacing="-1" fill="#EADCFA">PA' SANAR</text>
-              <path d="M138 262 C 170 255, 230 270, 264 259" fill="none" stroke="#F7DE4A" stroke-width="5" stroke-linecap="round"/>
-              <text x="200" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="66" letter-spacing="2" fill="none" stroke="#F7DE4A" stroke-width="2.4">2027</text>
-              <text x="200" y="372" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="13" letter-spacing="6" fill="#B79AD9">TUMBAO</text>
+              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".25"/>
+              <path d="M140 38 Q200 92 260 38" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+              <path d="M146 44 Q200 90 254 44" fill="none" stroke="#3a342d" stroke-width="2" stroke-linecap="round"/>
+              <text x="200" y="196" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="66" letter-spacing="-3" fill="#D8FF3E">BAILA</text>
+              <text x="200" y="248" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-weight="500" font-size="44" letter-spacing="-1" fill="#FBF8F1">pa' sanar</text>
+              <path d="M126 266 C 164 258, 236 274, 274 262" fill="none" stroke="#2A36F5" stroke-width="6" stroke-linecap="round"/>
+              <text x="200" y="338" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="70" letter-spacing="-2" fill="none" stroke="#D8FF3E" stroke-width="2.2">2027</text>
+              <text x="200" y="372" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="700" font-size="12" letter-spacing="7" fill="#9d978c">TUMBAO</text>
             </svg>
           </div>
           <div class="cara espalda">
             <svg class="camis-svg" id="hero-back" viewBox="0 0 400 440" role="img" aria-label="Espalda de la camiseta con tu nombre" style="animation:none">
-              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(59,34,88,.25)"/>
+              <ellipse cx="200" cy="430" rx="130" ry="8" fill="rgba(10,12,80,.35)"/>
               <path d="M140 38 L66 70 L12 142 L68 172 L80 152 L80 396 Q80 418 102 418 L298 418 Q320 418 320 396 L320 152 L332 172 L388 142 L334 70 L260 38 Q200 56 140 38 Z" fill="url(#gTela)"/>
-              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".16"/>
-              <path d="M140 38 Q200 56 260 38" fill="none" stroke="#2A1640" stroke-width="10" stroke-linecap="round"/>
-              <text x="200" y="120" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="12" letter-spacing="5" fill="#B79AD9">BAILA PA' SANAR · 2027</text>
-              <text class="nom-esp" x="200" y="228" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="64" letter-spacing="-1" fill="url(#gNom)">TU NOMBRE</text>
-              <path d="M110 250 C 150 243, 250 258, 290 247" fill="none" stroke="#F7DE4A" stroke-width="5" stroke-linecap="round"/>
-              <text x="200" y="376" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" fill="none" stroke="#F7DE4A" stroke-width="2" opacity=".85">2027</text>
+              <path d="M320 152 Q262 220 282 418 L298 418 Q320 418 320 396Z" fill="#000" opacity=".25"/>
+              <path d="M140 38 Q200 56 260 38" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+              <text x="200" y="120" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="700" font-size="11" letter-spacing="6" fill="#9d978c">BAILA PA' SANAR · 2027</text>
+              <text class="nom-esp" x="200" y="228" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="64" letter-spacing="-1" fill="#D8FF3E">TU NOMBRE</text>
+              <path d="M110 250 C 150 243, 250 258, 290 247" fill="none" stroke="#2A36F5" stroke-width="6" stroke-linecap="round"/>
+              <text x="200" y="376" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="46" fill="none" stroke="#D8FF3E" stroke-width="2" opacity=".8">2027</text>
             </svg>
           </div>
         </div></div>
@@ -424,12 +443,13 @@
 <!-- ══════════════ DECLARACIÓN ══════════════ -->
 <section class="escena" id="escena" aria-label="Declaración de Tumbao">
   <div class="stage" id="stage">
-    <div class="glow" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="num-bg" aria-hidden="true">27</div>
     <div class="in">
-      <span class="eyebrow">la declaración</span>
+      <span class="tag">la declaración</span>
       <div class="frases" id="frases"></div>
       <div class="prog" id="prog" aria-hidden="true"></div>
-      <a class="btn sol esc-cta" id="esc-cta" href="#kit" tabindex="-1">Quiero mi camiseta</a>
+      <a class="btn lima esc-cta" id="esc-cta" href="#kit" tabindex="-1">Quiero mi camiseta <svg aria-hidden="true"><use href="#sFlecha"/></svg></a>
     </div>
   </div>
 </section>
@@ -437,12 +457,12 @@
 <!-- ══════════════ YO ELIJO… ══════════════ -->
 <section class="elijo" id="para" aria-labelledby="t-para">
   <div class="in">
-    <span class="eyebrow" style="transform:none">tu intención del año</span>
+    <span class="tag">tu intención del año</span>
     <h2 id="t-para">En 2027 yo elijo…</h2>
     <div class="palabra" id="palabra" aria-live="polite"><span>sanar</span></div>
     <div class="chips" id="pal" role="group" aria-label="Elige tu intención"></div>
     <p class="para-n" id="para-n">Toca la que más te llame. La anotamos junto a tu pedido.</p>
-    <a class="btn para-cta" id="para-cta" href="#kit" hidden>Quiero mi camiseta</a>
+    <a class="btn para-cta" id="para-cta" href="#kit" hidden>Quiero mi camiseta <svg aria-hidden="true"><use href="#sFlecha"/></svg></a>
   </div>
 </section>
 
@@ -450,42 +470,44 @@
 <section class="que" aria-labelledby="t-que">
   <div class="in que-g">
     <figure class="foto rv" style="margin:0 auto">
-      <img src="img/salon-tumbao.jpg" alt="El salón de Tumbao con banderas, luces rosadas y el mural de baile" width="900" height="1125" loading="lazy">
+      <img src="img/salon-tumbao.jpg" alt="El salón de Tumbao con banderas, luces y el mural de baile" width="900" height="1125" loading="lazy">
       <figcaption class="sello">así se ve por dentro</figcaption>
     </figure>
     <div class="rv" style="--i:1">
-      <span class="eyebrow">para que sepas</span>
-      <h2 id="t-que">Tumbao es tu clase de baile en Barrancabermeja.</h2>
+      <span class="tag">para que sepas</span>
+      <h2 id="t-que">Tumbao es tu clase de baile en <em>Barrancabermeja.</em></h2>
       <p class="que-p">Un lugar seguro donde llegas como estás, sin saber bailar y sin pena, y sales con más ganas, más alegre y con más confianza. Esta camiseta es la declaración de ese lugar.</p>
       <ul class="datos">
         <li><b>Con tu nombre</b><span>En la espalda, hecha para ti.</span></li>
         <li><b id="d-precio">Desde $65.000</b><span>Camiseta sola o en kit.</span></li>
-        <li><b>Pago fácil</b><span>Transferencia: Bancolombia o Bre-B.</span></li>
+        <li><b>Pagas aquí</b><span>Transferencia: Bancolombia o Bre-B. Se confirma sola.</span></li>
         <li><b>Finales de enero</b><span>Te avisamos por WhatsApp cuando llegue.</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ══════════════ CONFIGURADOR ══════════════ -->
+<!-- ══════════════ CONFIGURADOR + PAGO ══════════════ -->
 <section class="compra" id="kit" aria-labelledby="t-kit">
   <div class="in">
     <header>
-      <span class="eyebrow">arma la tuya</span>
-      <h2 id="t-kit">Tu camiseta, con tu nombre.</h2>
-      <p>Elige tu kit, escribe cómo quieres que se lea tu espalda y apártala. Son tres pasos.</p>
+      <span class="tag">arma la tuya</span>
+      <h2 id="t-kit">Tu camiseta, <em>con tu nombre.</em></h2>
+      <p>Elige tu kit, escribe cómo quieres que se lea tu espalda y págala aquí mismo. Son tres pasos.</p>
     </header>
 
     <div class="conf">
       <div class="vista" id="vista-d" aria-hidden="true"></div>
 
       <form id="pedido" novalidate>
+        <div class="hp" aria-hidden="true"><label>Apellido 2 <input type="text" name="apellido2" id="apellido2" tabindex="-1" autocomplete="off"></label></div>
+
         <div class="paso">
           <div class="paso-h"><span class="n">1</span><h3>Elige tu kit</h3></div>
           <div class="kits" id="kits" role="radiogroup" aria-label="Tu kit"></div>
           <div class="plan">
             <h4>¿Ya bailas en Tumbao?</h4>
-            <p>Con mensualidad o tiquetera, tu kit sale <b id="dto-n">15</b> % más barato.</p>
+            <p>Con mensualidad o tiquetera vigente, tu kit sale <b><span id="dto-n">15</span> % más barato</b>.</p>
             <div class="opts" id="opts" role="radiogroup" aria-label="Tu plan"></div>
             <div class="empuja" id="empuja" hidden></div>
           </div>
@@ -504,11 +526,14 @@
 
           <label class="l" for="nombre">¿Quién hace el pedido?</label>
           <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre completo" maxlength="60">
+          <label class="l" for="celular">Tu celular <span class="o">(el de WhatsApp)</span></label>
+          <input type="tel" id="celular" name="celular" inputmode="numeric" autocomplete="tel-national" placeholder="3001234567" maxlength="14">
+          <label class="check"><input type="checkbox" id="habeas"><span>Autorizo el tratamiento de mis datos para gestionar este pedido. <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></span></label>
         </div>
 
         <div class="paso">
-          <div class="paso-h"><span class="n">3</span><h3>Apártala</h3></div>
-          <div class="ticket" aria-live="polite">
+          <div class="paso-h"><span class="n">3</span><h3>Págala</h3></div>
+          <div class="ticket" id="ticket" aria-live="polite">
             <h4>tu pedido</h4>
             <div class="fila"><span>Kit</span><b id="rs-kit">—</b></div>
             <div class="fila"><span>Nombre atrás</span><b id="rs-nom">—</b></div>
@@ -517,23 +542,12 @@
             <div class="fila dto" id="rs-desc-f" hidden><span id="rs-desc-l">Descuento</span><b id="rs-desc">—</b></div>
             <div class="fila tot"><span>Total</span><b id="rs-tot">—</b></div>
             <p class="err" id="err" role="alert" hidden></p>
-            <button class="btn" type="submit" id="enviar">Apartar mi camiseta</button>
-            <p class="seguro">Se abre WhatsApp con tu pedido ya escrito. Queda apartada cuando nos mandas el comprobante.</p>
+            <button class="btn ultra" type="submit" id="enviar">Ir a pagar <svg aria-hidden="true"><use href="#sFlecha"/></svg></button>
+            <p class="seguro">Pagas por transferencia y la página confirma tu pago sola. Sin salir de aquí.</p>
           </div>
 
-          <div class="listo" id="listo" hidden tabindex="-1">
-            <h4>¡Casi lista! Te faltan dos cosas</h4>
-            <ol>
-              <li><b>Transfiere <span id="listo-monto">—</span></b> a:
-                <dl id="pago-dl"></dl>
-                <div class="copia" id="pago-copia"></div>
-              </li>
-              <li><b>Mándanos el comprobante por WhatsApp.</b> Ya abrimos el chat con tu pedido: solo adjunta la foto de la transferencia.
-                <a class="btn" id="listo-wa" target="_blank" rel="noopener" href="#">Abrir WhatsApp otra vez</a>
-              </li>
-            </ol>
-            <p>Cuando lo veamos, te confirmamos y tu camiseta con tu nombre queda apartada.</p>
-          </div>
+          <!-- el panel de pago se pinta aquí -->
+          <div class="pago" id="pago" hidden tabindex="-1"></div>
         </div>
       </form>
     </div>
@@ -543,10 +557,10 @@
 <!-- ══════════════ PASOS ══════════════ -->
 <section class="pasos" aria-labelledby="t-p">
   <div class="in">
-    <span class="eyebrow">así de fácil</span>
-    <h2 id="t-p">Y esto es lo que sigue.</h2>
+    <span class="tag">así de fácil</span>
+    <h2 id="t-p">Esto es lo que <em>sigue.</em></h2>
     <ol>
-      <li class="rv"><span class="big" aria-hidden="true">1</span><div><b>La apartas</b><span class="t">Eliges kit, nombre y talla, y nos mandas el comprobante.</span></div></li>
+      <li class="rv"><span class="big" aria-hidden="true">1</span><div><b>La pagas</b><span class="t">Eliges kit, nombre y talla, y transfieres aquí. Tu pedido queda registrado al instante.</span></div></li>
       <li class="rv" style="--i:1"><span class="big" aria-hidden="true">2</span><div><b>La hacemos</b><span class="t">Al cerrar la preventa se manda a hacer todo junto, cada una con su nombre. Por eso toma su tiempo.</span></div></li>
       <li class="rv" style="--i:2"><span class="big" aria-hidden="true">3</span><div><b>La estrenas</b><span class="t">Te avisamos por WhatsApp apenas llegue, a finales de enero.</span></div></li>
     </ol>
@@ -556,19 +570,19 @@
 <!-- ══════════════ DUDAS ══════════════ -->
 <section class="dudas" aria-labelledby="t-d">
   <div class="in">
-    <span class="eyebrow">por si acaso</span>
-    <h2 id="t-d">¿Algo te frena?</h2>
+    <span class="tag">por si acaso</span>
+    <h2 id="t-d">¿Algo te <em>frena?</em></h2>
     <div class="faq" id="faq"></div>
-    <a class="wa-l" id="wa" target="_blank" rel="noopener" href="#">¿Otra duda? Escríbenos por WhatsApp</a>
+    <a class="wa-l" id="wa" target="_blank" rel="noopener" href="#">¿Otra duda? Escríbenos por WhatsApp →</a>
   </div>
 </section>
 
 <!-- ══════════════ CIERRE ══════════════ -->
 <section class="cierre" id="cierre">
-  <span class="mano">¿lista? ¿listo?</span>
+  <span class="tag">¿lista? ¿listo?</span>
   <h2>Este 2027 me elijo.<br><em>Y sobre todo, sanar.</em></h2>
   <p id="cierre-p">Elijo bailar, disfrutar, reír, soñar. Y lo llevo puesto.</p>
-  <a class="btn sol" href="#kit" id="cierre-cta">Quiero mi camiseta</a>
+  <a class="btn lima" href="#kit" id="cierre-cta">Quiero mi camiseta <svg aria-hidden="true"><use href="#sFlecha"/></svg></a>
 </section>
 
 <footer class="pie">
@@ -585,23 +599,25 @@
 <script>
 (function(){try{
 /* ═══════════════ CONFIGURACIÓN ═══════════════
-   Todo lo que Damián puede mover está aquí. Precios, descuento y fecha son
-   PROVISIONALES hasta que él los confirme: no salen de ningún costo real. */
+   Los precios de aquí son solo para MOSTRAR. El precio que se cobra sale siempre del servidor
+   (ajuste `camiseta_preventa`): la página manda la clave del kit, no el valor. Si el servidor
+   responde con otros números, la página se actualiza a esos. PROVISIONALES hasta que Damián confirme. */
+var API = 'https://tumbao-caja.damian3314.workers.dev';
 var CONFIG = {
   WHATSAPP: '573017833550',
-  CIERRE: '2026-12-31',               // último día de la preventa (hora Bogotá)
+  CIERRE: '2026-12-31',
   ENTREGA: 'finales de enero',
-  DESCUENTO_PLAN: 0.15,               // descuento del kit para quien tiene mensualidad o tiquetera
-  MAX_NOMBRE: 12,                     // letras del nombre en la espalda
+  DESCUENTO_PLAN: 0.15,
+  MAX_NOMBRE: 12,
   TALLAS: ['XS','S','M','L','XL'],
   KITS: [
-    { id: 'camiseta', nombre: 'La camiseta',          incluye: 'Baila pa\' sanar · Edición 2027',                       precio: 65000,  iconos: ['camisa'] },
-    { id: 'sabor',    nombre: 'Kit Sabor',            incluye: 'Camiseta + toalla para sudar con ganas',                precio: 85000,  iconos: ['camisa','toalla'], toalla: true },
-    { id: 'completo', nombre: 'Kit Tumbao Completo',  incluye: 'Camiseta + toalla + termo: llegas lista, llegas listo', precio: 135000, iconos: ['camisa','toalla','termo'], toalla: true, termo: true, sello: 'Más completo' }
+    { id: 'camiseta', nombre: 'La camiseta',         incluye: 'Baila pa\' sanar · Edición 2027',                       precio: 65000,  iconos: ['camisa'] },
+    { id: 'sabor',    nombre: 'Kit Sabor',           incluye: 'Camiseta + toalla para sudar con ganas',                precio: 85000,  iconos: ['camisa','toalla'], toalla: true },
+    { id: 'completo', nombre: 'Kit Tumbao Completo', incluye: 'Camiseta + toalla + termo: llegas lista, llegas listo', precio: 135000, iconos: ['camisa','toalla','termo'], toalla: true, termo: true, sello: 'Más completo' }
   ],
   KIT_INICIAL: 'sabor',
   PLANES_URL: { mensualidad: 'mensualidad.html?pase=mensualidad', tiquetera: 'mensualidad.html?pase=8' },
-  PRECIO_PLAN: { mensualidad: 125000, tiquetera: 96000 }   // se actualizan solos desde el Worker si responde
+  PRECIO_PLAN: { mensualidad: 125000, tiquetera: 96000 }
 };
 
 var $ = function(s){ return document.querySelector(s); };
@@ -613,35 +629,43 @@ var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 var refR = new URLSearchParams(location.search).get('r');
 var enl = function(u){ return /^\d{1,9}$/.test(refR || '') ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + refR : u; };
 var estado = { kit: CONFIG.KIT_INICIAL, plan: 'ninguno', talla: '', palabra: '' };
-var abierta = true;
+var abierta = true, enCurso = false;
+var wa = function(t){ return 'https://wa.me/' + CONFIG.WHATSAPP + (t ? '?text=' + encodeURIComponent(t) : ''); };
+var LS = 'tumbao_camiseta_pedido';
 
 /* ── fechas ── */
 var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
 var dif = function(f){ return Math.round((Date.parse(f + 'T12:00:00-05:00') - Date.parse(hoy + 'T12:00:00-05:00')) / 86400000); };
-var quedan = dif(CONFIG.CIERRE), a2027 = Math.max(0, dif('2027-01-01'));
 var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-var fc = CONFIG.CIERRE.split('-'), cierreTxt = Number(fc[2]) + ' de ' + meses[Number(fc[1]) - 1];
-if (quedan < 0) {
-  abierta = false; $('#chip-t').textContent = 'Preventa cerrada';
-  $('#cierra').textContent = 'La preventa cerró. Escríbenos y te avisamos si abrimos otra tanda.';
-  $('#cierre-p').textContent = 'La preventa ya cerró. Escríbenos y te avisamos cuando abramos la próxima tanda.';
-  $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>Preventa cerrada</small>';
-} else {
-  $('#cierra').innerHTML = (quedan === 0 ? '<b>Hoy</b> cierra la preventa' : quedan === 1 ? 'La preventa cierra <b>mañana</b>' : 'Preventa hasta el <b>' + cierreTxt + '</b> · quedan ' + quedan + ' días') + ' · llega a ' + CONFIG.ENTREGA;
-  $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>' + (quedan === 0 ? 'Último día de preventa' : quedan === 1 ? 'Cierra mañana' : 'Preventa hasta el ' + cierreTxt) + '</small>';
+function fechas(){
+  var quedan = dif(CONFIG.CIERRE), a = Math.max(0, dif('2027-01-01'));
+  var fc = CONFIG.CIERRE.split('-'), cierreTxt = Number(fc[2]) + ' de ' + meses[Number(fc[1]) - 1];
+  abierta = quedan >= 0;
+  if (!abierta) {
+    $('#chip-t').textContent = 'Preventa cerrada';
+    $('#cierra').textContent = 'La preventa cerró. Escríbenos y te avisamos si abrimos otra tanda.';
+    $('#cierre-p').textContent = 'La preventa ya cerró. Escríbenos y te avisamos cuando abramos la próxima tanda.';
+    $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>Preventa cerrada</small>';
+  } else {
+    $('#chip-t').textContent = 'Preventa abierta';
+    $('#cierra').innerHTML = (quedan === 0 ? '<b>Hoy</b> cierra la preventa' : quedan === 1 ? 'La preventa cierra <b>mañana</b>' : 'Preventa hasta el <b>' + cierreTxt + '</b> · quedan ' + quedan + ' días') + ' · llega a ' + CONFIG.ENTREGA;
+    $('#barra-t').innerHTML = 'Camiseta Tumbao 2027<small>' + (quedan === 0 ? 'Último día de preventa' : quedan === 1 ? 'Cierra mañana' : 'Preventa hasta el ' + cierreTxt) + '</small>';
+  }
+  return a;
 }
+var a2027 = fechas();
 (function(){
   var el = $('#dias-n');
   if (a2027 === 0) { $('#kicker').innerHTML = 'Hoy empieza <b>2027</b>'; return; }
   if (a2027 === 1) $('#kicker').innerHTML = 'Falta <b>1</b> día para 2027';
   if (reducir) { if (el) el.textContent = a2027; return; }
   var t0 = performance.now();
-  (function paso(t){ var k = Math.min(1, (t - t0) / 1300); if (el) el.textContent = Math.round(a2027 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); })(t0);
+  (function paso(t){ var k = Math.min(1, (t - t0) / 1300); var e = $('#dias-n'); if (e) e.textContent = Math.round(a2027 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); })(t0);
 })();
 
 /* ── iconos y vista previa ── */
 var ICO = {
-  camisa: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8 L8 15 L2 29 L14 33 L18 27 L18 56 H46 V27 L50 33 L62 29 L56 15 L42 8 Q32 18 22 8Z" fill="#3B2258"/><rect x="24" y="30" width="16" height="4" rx="2" fill="#F7DE4A"/></svg>',
+  camisa: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8 L8 15 L2 29 L14 33 L18 27 L18 56 H46 V27 L50 33 L62 29 L56 15 L42 8 Q32 18 22 8Z" fill="#14110F"/><rect x="24" y="30" width="16" height="4" rx="2" fill="#D8FF3E"/></svg>',
   toalla: '<svg viewBox="0 0 100 130" aria-hidden="true"><use href="#sToalla"/></svg>',
   termo: '<svg viewBox="0 0 50 130" aria-hidden="true"><use href="#sTermo"/></svg>'
 };
@@ -651,28 +675,32 @@ var BACK = $('#hero-back').outerHTML.replace(' id="hero-back"', '').replace(' st
     '<svg class="v-toalla" viewBox="0 0 100 130" aria-hidden="true"><use href="#sToalla"/></svg><svg class="v-termo" viewBox="0 0 50 130" aria-hidden="true"><use href="#sTermo"/></svg>';
 });
 
-/* ── tarjetas de kit ── */
-CONFIG.KITS.forEach(function(k){
-  var l = document.createElement('label'); l.className = 'kitc';
-  l.innerHTML = (k.sello ? '<span class="sello-k">' + k.sello + '</span>' : '') +
-    '<input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
-    '<span class="ico">' + k.iconos.map(function(i){ return ICO[i]; }).join('') + '</span>' +
-    '<span><h4>' + k.nombre + '</h4><p class="inc">' + k.incluye + '</p></span>' +
-    '<span class="pr"><b data-p="' + k.id + '"></b><s data-s="' + k.id + '" hidden></s></span>';
-  l.querySelector('input').addEventListener('change', function(){ estado.kit = k.id; pintar(); });
-  $('#kits').appendChild(l);
-});
+/* ── tarjetas de kit (se repintan si el servidor cambia precios) ── */
+function pintaKits(){
+  $('#kits').innerHTML = '';
+  CONFIG.KITS.forEach(function(k){
+    var l = document.createElement('label'); l.className = 'kitc';
+    l.innerHTML = (k.sello ? '<span class="sello-k">' + k.sello + '</span>' : '') +
+      '<input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
+      '<span class="ico">' + k.iconos.map(function(i){ return ICO[i]; }).join('') + '</span>' +
+      '<span><h4>' + k.nombre + '</h4><p class="inc">' + k.incluye + '</p></span>' +
+      '<span class="pr"><b data-p="' + k.id + '"></b><s data-s="' + k.id + '" hidden></s></span>';
+    l.querySelector('input').addEventListener('change', function(){ estado.kit = k.id; pintar(); });
+    $('#kits').appendChild(l);
+  });
+}
+pintaKits();
 
 /* ── plan ── */
 var PLANES = [
-  { id: 'ninguno',   t: 'Todavía no',            d: 'Pago el precio normal' },
-  { id: 'activo',    t: 'Sí, tengo plan activo', d: 'Mensualidad o tiquetera vigente', tag: true },
-  { id: 'comprando', t: 'Voy a sacar mi plan',   d: 'Mensualidad o tiquetera de 8, ahora', tag: true }
+  { id: 'ninguno',   t: 'Todavía no',             d: 'Pago el precio normal' },
+  { id: 'activo',    t: 'Sí, tengo plan vigente', d: 'Lo comprobamos con tu celular', tag: true },
+  { id: 'comprando', t: 'Voy a sacar mi plan',    d: 'Sácalo primero y vuelve a apartar', tag: true }
 ];
 PLANES.forEach(function(p){
   var l = document.createElement('label'); l.className = 'opt';
   l.innerHTML = '<input type="radio" name="plan" value="' + p.id + '"' + (p.id === estado.plan ? ' checked' : '') + '><span><b>' + p.t + '</b><span class="d">' + p.d + '</span></span>' +
-    (p.tag ? '<em class="tag">−' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' %</em>' : '');
+    (p.tag ? '<em class="tg">−' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' %</em>' : '');
   l.querySelector('input').addEventListener('change', function(){ estado.plan = p.id; pintar(); });
   $('#opts').appendChild(l);
 });
@@ -691,6 +719,7 @@ function pintar(){
   var k = kitActual(), dto = estado.plan !== 'ninguno', total = dto ? conDescuento(k.precio) : k.precio;
   CONFIG.KITS.forEach(function(x){
     var p = $('[data-p="' + x.id + '"]'), s = $('[data-s="' + x.id + '"]');
+    if (!p) return;
     p.textContent = pesos(dto ? conDescuento(x.precio) : x.precio);
     s.hidden = !dto; s.textContent = pesos(x.precio);
   });
@@ -700,14 +729,16 @@ function pintar(){
   $('#rs-tot').textContent = pesos(total);
   ['#vista-d', '#vista-m'].forEach(function(s){ $(s).classList.toggle('t', !!k.toalla); $(s).classList.toggle('m', !!k.termo); });
 
-  var em = $('#empuja'), btns = '<div class="ir"><a class="btn" href="' + enl(CONFIG.PLANES_URL.mensualidad) + '">Mensualidad · ' + pesos(CONFIG.PRECIO_PLAN.mensualidad) + '</a><a class="btn suave" href="' + enl(CONFIG.PLANES_URL.tiquetera) + '">Tiquetera de 8 · ' + pesos(CONFIG.PRECIO_PLAN.tiquetera) + '</a></div>';
+  var em = $('#empuja'), btns = '<div class="ir"><a class="btn lima" href="' + enl(CONFIG.PLANES_URL.mensualidad) + '">Mensualidad · ' + pesos(CONFIG.PRECIO_PLAN.mensualidad) + '</a><a class="btn borde" href="' + enl(CONFIG.PLANES_URL.tiquetera) + '">Tiquetera de 8 · ' + pesos(CONFIG.PRECIO_PLAN.tiquetera) + '</a></div>';
   if (estado.plan === 'ninguno') { em.hidden = false; em.innerHTML = 'Con un plan, este kit te sale <b>' + pesos(conDescuento(k.precio)) + '</b>: ahorras <b>' + pesos(k.precio - conDescuento(k.precio)) + '</b> y empiezas el año bailando.' + btns; }
-  else if (estado.plan === 'comprando') { em.hidden = false; em.innerHTML = 'Primero saca tu plan y luego vuelve aquí a apartar tu camiseta.' + btns; }
+  else if (estado.plan === 'comprando') { em.hidden = false; em.innerHTML = 'Saca tu plan primero y luego vuelve aquí: el descuento se aplica cuando tu plan ya está vigente.' + btns; }
   else em.hidden = true;
 
-  var b = $('#enviar'); b.disabled = !abierta; b.textContent = abierta ? 'Apartar mi camiseta' : 'Preventa cerrada';
+  var b = $('#enviar');
+  b.disabled = !abierta || enCurso;
+  b.firstChild.textContent = enCurso ? 'Preparando tu pago… ' : abierta ? 'Ir a pagar ' : 'Preventa cerrada ';
   $('#barra-ir').textContent = abierta ? 'Apartar' : 'Avísame';
-  if (!abierta) $('#barra-ir').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, quiero que me avisen cuando abran otra tanda de la camiseta 2027.');
+  if (!abierta) $('#barra-ir').href = wa('Hola Tumbao, quiero que me avisen cuando abran otra tanda de la camiseta 2027.');
 }
 
 /* ── nombre en la espalda: se ve en vivo ── */
@@ -721,54 +752,155 @@ function pintaNombre(){
 $('#nom-esp').addEventListener('input', function(){ this.value = limpioNombre(this.value); pintaNombre(); $('#err').hidden = true; });
 function giraA(esp){ $('#giro').style.setProperty('--giro', esp ? '180deg' : '0deg'); $('#ver-esp').setAttribute('aria-pressed', esp ? 'true' : 'false'); $('#ver-esp').textContent = esp ? 'Ver el frente ↻' : 'Mírale la espalda ↻'; }
 $('#ver-esp').addEventListener('click', function(){ giraA(this.getAttribute('aria-pressed') !== 'true'); });
+$('#celular').addEventListener('input', function(){ this.value = this.value.replace(/[^\d +]/g, ''); });
 
-/* ── enviar ── */
+/* ═══════════════ EL COBRO EN LA PÁGINA ═══════════════
+   1) se crea el pedido en el servidor (precio del servidor)  2) se muestran los datos de transferencia
+   3) «Ya pagué» anota la hora  4) la página pregunta sola si el banco ya cruzó el pago
+   5) si no cruza a tiempo, queda por validar y recepción lo ve en el admin («Camisetas»). */
+var pedido = null, poll = 0, intentos = 0, pagoDatos = null;
+var panel = function(){ return $('#pago'); };
+function pideApi(ruta, opt){
+  return fetch(API + ruta, opt).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ d.__http = r.status; return d; }); });
+}
+function falla(msg, el){ var err = $('#err'); err.textContent = msg; err.hidden = false; if (el) el.focus(); }
+
 $('#pedido').addEventListener('submit', function(e){
-  e.preventDefault(); if (!abierta) return;
-  var quien = $('#nombre').value.trim(), nom = limpioNombre($('#nom-esp').value).trim(), err = $('#err');
-  var falla = function(msg, el){ err.textContent = msg; err.hidden = false; if (el) el.focus(); };
+  e.preventDefault(); if (!abierta || enCurso) return;
+  var quien = $('#nombre').value.trim(), nom = limpioNombre($('#nom-esp').value).trim();
+  var cel = $('#celular').value.replace(/\D/g, ''); if (cel.length === 12 && cel.indexOf('57') === 0) cel = cel.slice(2);
+  $('#err').hidden = true;
   if (nom.length < 2) return falla('Escribe el nombre que irá en la espalda (mínimo 2 letras).', $('#nom-esp'));
   if (!estado.talla) return falla('Elige tu talla para poder apartarla.');
   if (quien.length < 2) return falla('Dinos quién hace el pedido para identificar tu pago.', $('#nombre'));
-  err.hidden = true;
-  var k = kitActual(), dto = estado.plan !== 'ninguno', total = dto ? conDescuento(k.precio) : k.precio, pc = Math.round(CONFIG.DESCUENTO_PLAN * 100);
-  var planTxt = estado.plan === 'activo' ? 'Tengo plan activo (descuento ' + pc + ' %)' : estado.plan === 'comprando' ? 'Voy a sacar mi plan (descuento ' + pc + ' %)' : 'Sin plan';
-  var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027 (preventa).\n• Kit: ' + k.nombre + '\n• Nombre en la espalda: ' + nom + (estado.palabra ? '\n• Este 2027 elijo: ' + estado.palabra : '') +
-    '\n• Talla: ' + estado.talla + '\n• Pedido a nombre de: ' + quien + '\n• Plan: ' + planTxt + '\n• Total: ' + pesos(total) + '\nVoy a transferir y les mando el comprobante.';
-  var waUrl = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt);
-  $('#listo-monto').textContent = pesos(total); $('#listo-wa').href = waUrl;
-  mostrarPago(); window.open(waUrl, '_blank', 'noopener');
+  if (cel.length !== 10) return falla('Escribe tu celular con 10 dígitos, sin espacios. Ej.: 3001234567.', $('#celular'));
+  if (!$('#habeas').checked) return falla('Marca la autorización de datos para continuar.', $('#habeas'));
+  if (estado.plan === 'comprando') return falla('Para el descuento, saca primero tu plan y vuelve a apartar. Si prefieres, elige «Todavía no».');
+  var k = kitActual();
+  enCurso = true; pintar();
+  pideApi('/tumbao/camiseta/comprar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombre: quien, celular: cel, habeas: true, apellido2: $('#apellido2').value, nombre_espalda: nom, talla: estado.talla, kit: k.id, palabra: estado.palabra, plan: estado.plan }) })
+  .then(function(d){
+    enCurso = false; pintar();
+    if (d && d.ok && d.codigo) {
+      pedido = { codigo: d.codigo, total: d.total_cop, kit: d.kit || k.nombre, nom: nom, cel: cel, quien: quien, talla: estado.talla, t: Date.now() };
+      try { localStorage.setItem(LS, JSON.stringify(pedido)); } catch (_) {}
+      pintaPago();
+    } else if (d && d.mensaje) {
+      falla(d.mensaje);
+    } else {
+      sinServicio(k, nom, quien, cel);
+    }
+  }).catch(function(){ enCurso = false; pintar(); sinServicio(k, nom, quien, cel); });
 });
-function mostrarPago(){
-  var box = $('#listo');
-  var abre = function(){ box.hidden = false; box.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' }); box.focus({ preventScroll: true }); };
-  if (box.dataset.ok) { abre(); return; }
-  fetch('datos-pago.json').then(function(r){ return r.json(); }).then(function(d){
-    var fila = function(k, v){ return '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>'; };
-    $('#pago-dl').innerHTML = fila('Banco', d.banco) + fila('Cuenta', d.tipo_cuenta + ' ' + d.numero_cuenta) + fila('A nombre de', d.titular) + fila('Llave Bre-B', d.llave_breb + ' (' + d.tipo_llave + ')');
-    var c = $('#pago-copia'); c.innerHTML = '';
-    [['Copiar cuenta', d.numero_cuenta], ['Copiar llave', d.llave_breb]].forEach(function(x){
-      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x[0];
-      bt.addEventListener('click', function(){ (navigator.clipboard ? navigator.clipboard.writeText(x[1]) : Promise.reject()).then(function(){ bt.textContent = 'Copiado'; setTimeout(function(){ bt.textContent = x[0]; }, 1500); }).catch(function(){}); });
-      c.appendChild(bt);
-    });
-    box.dataset.ok = '1'; abre();
-  }).catch(function(){ $('#pago-dl').innerHTML = '<dd>Te enviamos los datos por WhatsApp.</dd>'; box.dataset.ok = '1'; abre(); });
+
+/* si el servidor no responde, la venta no se pierde: se cierra por WhatsApp */
+function sinServicio(k, nom, quien, cel){
+  var total = estado.plan !== 'ninguno' ? conDescuento(k.precio) : k.precio;
+  var txt = 'Hola Tumbao 👋 Quiero apartar mi camiseta 2027.\n• Kit: ' + k.nombre + '\n• Nombre en la espalda: ' + nom + '\n• Talla: ' + estado.talla + '\n• Pedido a nombre de: ' + quien + ' (' + cel + ')\n• Total: ' + pesos(total);
+  var p = panel(); p.className = 'pago'; p.hidden = false;
+  p.innerHTML = '<span class="tag">un momento</span><h4>No pudimos abrir el pago</h4><p class="ayuda" style="margin-top:.8rem;font-size:1rem">Falló tu conexión o nuestro servicio. No pasa nada: escríbenos por WhatsApp con tu pedido ya armado y lo cerramos ahí.</p><a class="btn lima" target="_blank" rel="noopener" href="' + wa(txt) + '">Pedir por WhatsApp</a>';
+  p.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
 }
 
+function cargaDatosPago(){
+  if (pagoDatos) return Promise.resolve(pagoDatos);
+  return fetch('datos-pago.json').then(function(r){ return r.json(); }).then(function(d){ pagoDatos = d; return d; }).catch(function(){ return null; });
+}
+
+function pintaPago(){
+  var p = panel(); p.hidden = false; p.className = 'pago';
+  var fila = function(k, v){ return '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>'; };
+  cargaDatosPago().then(function(d){
+    var datos = d ? fila('Banco', d.banco) + fila('Cuenta', d.tipo_cuenta + ' ' + d.numero_cuenta) + fila('A nombre de', d.titular) + fila('Llave Bre-B', d.llave_breb + ' (' + d.tipo_llave + ')')
+                  : '<dt>Datos</dt><dd>Te los enviamos por WhatsApp</dd>';
+    p.innerHTML = '<span class="tag">paso final</span><h4>Transfiere y listo</h4>' +
+      '<div class="monto">' + pesos(pedido.total) + '<small>Transfiere exactamente este valor. Si puedes, hazlo desde una cuenta a nombre de ' + esc(pedido.quien.split(' ')[0]) + ': así reconocemos tu pago más rápido.</small></div>' +
+      '<dl>' + datos + '</dl>' +
+      (d ? '<div class="copia"><button type="button" data-c="' + esc(d.numero_cuenta) + '">Copiar cuenta</button><button type="button" data-c="' + esc(d.llave_breb) + '">Copiar llave</button><button type="button" data-c="' + pedido.total + '">Copiar valor</button></div>' : '') +
+      '<button class="btn lima" type="button" id="ya-pague">Ya pagué <svg aria-hidden="true"><use href="#sFlecha"/></svg></button>' +
+      '<p class="ayuda">Tienes 30 minutos para pagar. ¿Algo falló? <a target="_blank" rel="noopener" href="' + wa('Hola Tumbao, necesito ayuda con mi pago de la camiseta. Mi código es ' + pedido.codigo) + '">Escríbenos por WhatsApp</a>. Código: <b>' + pedido.codigo + '</b></p>';
+    p.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' }); p.focus({ preventScroll: true });
+  });
+}
+panel().addEventListener('click', function(ev){
+  var c = ev.target.closest('[data-c]');
+  if (c) { var t = c.textContent; (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.c) : Promise.reject()).then(function(){ c.textContent = 'Copiado'; setTimeout(function(){ c.textContent = t; }, 1500); }).catch(function(){}); return; }
+  if (ev.target.closest('#ya-pague')) yaPague();
+});
+
+function yaPague(){
+  var b = $('#ya-pague'); if (b) b.disabled = true;
+  pideApi('/tumbao/camiseta/pague', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: pedido.codigo }) }).catch(function(){});
+  esperaBanco();
+}
+
+function esperaBanco(){
+  var p = panel(); p.hidden = false; p.className = 'pago';
+  p.innerHTML = '<span class="tag">confirmando</span><h4>Buscando tu pago en el banco</h4>' +
+    '<div class="esp"><i></i><span>Esto suele tardar menos de un minuto. No cierres esta página.</span></div>' +
+    '<p class="ayuda">Código: <span class="cod">' + pedido.codigo + '</span></p>';
+  clearInterval(poll); intentos = 0;
+  var cada = function(){
+    intentos++;
+    pideApi('/tumbao/camiseta/estado?codigo=' + encodeURIComponent(pedido.codigo) + (intentos > 40 ? '&vencido=1' : '')).then(function(d){
+      if (d && d.ok && d.estado === 'pagada') { clearInterval(poll); pagoOk(); }
+      else if (d && d.ok && (d.estado === 'pendiente_validacion' || d.estado === 'expirada')) { clearInterval(poll); pagoPorValidar(); }
+      else if (intentos > 41) { clearInterval(poll); pagoPorValidar(); }
+    }).catch(function(){ if (intentos > 41) { clearInterval(poll); pagoPorValidar(); } });
+  };
+  poll = setInterval(cada, 6000); cada();
+}
+
+function pagoOk(){
+  try { localStorage.removeItem(LS); } catch (_) {}
+  var p = panel(); p.hidden = false; p.className = 'pago ok';
+  p.innerHTML = '<span class="tag">pago confirmado</span><h4>¡Listo, ' + esc(pedido.quien.split(' ')[0]) + '! Tu 2027 ya tiene camiseta.</h4>' +
+    '<div class="monto">' + esc(pedido.nom) + '<small>' + esc(pedido.kit) + ' · talla ' + esc(pedido.talla) + ' · ' + pesos(pedido.total) + ' pagados</small></div>' +
+    '<p>La mandamos a hacer con tu nombre. Te avisamos por WhatsApp apenas llegue, a ' + CONFIG.ENTREGA + '.</p><span class="cod">Pedido ' + pedido.codigo + '</span>' +
+    '<a class="btn" style="margin-top:1.2rem" href="index.html">Volver a Tumbao <svg aria-hidden="true"><use href="#sFlecha"/></svg></a>';
+  p.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
+}
+function pagoPorValidar(){
+  var p = panel(); p.hidden = false; p.className = 'pago';
+  p.innerHTML = '<span class="tag">casi</span><h4>Estamos validando tu pago</h4>' +
+    '<p class="ayuda" style="margin-top:.8rem;font-size:1rem">El banco todavía no nos muestra tu transferencia. Tu pedido <b>quedó registrado</b> y una persona del equipo lo revisa. Si ya transferiste, mándanos la foto del comprobante por WhatsApp con tu código y lo activamos.</p>' +
+    '<span class="cod">Pedido ' + pedido.codigo + '</span>' +
+    '<a class="btn lima" target="_blank" rel="noopener" href="' + wa('Hola Tumbao, ya pagué mi camiseta 2027. Mi código es ' + pedido.codigo + ' (' + pedido.nom + ', talla ' + pedido.talla + '). Les envío el comprobante.') + '">Enviar comprobante por WhatsApp</a>' +
+    '<button class="btn borde" type="button" id="reintenta" style="margin-top:.7rem;color:#fff;box-shadow:inset 0 0 0 2px #fff">Volver a buscar mi pago</button>';
+  $('#reintenta').addEventListener('click', esperaBanco);
+}
+
+/* si recarga la página con un pedido a medias, lo retoma (máx. 3 horas) */
+(function(){
+  var g; try { g = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (_) {}
+  if (!g || !g.codigo || Date.now() - g.t > 3 * 3600 * 1000) { try { localStorage.removeItem(LS); } catch (_) {} return; }
+  pideApi('/tumbao/camiseta/estado?codigo=' + encodeURIComponent(g.codigo)).then(function(d){
+    if (!d || !d.ok) return;
+    pedido = g;
+    if (d.estado === 'pagada') pagoOk();
+    else if (d.estado === 'pendiente_pago') pintaPago();
+    else if (d.estado === 'pendiente_validacion') pagoPorValidar();
+  }).catch(function(){});
+})();
+
 /* ── dudas ── */
-var DUDAS = [
-  ['¿Por qué demora?', 'Porque es personalizada: cada camiseta se hace con tu nombre. Cierra la preventa, se manda a hacer todo junto y llega a ' + CONFIG.ENTREGA + '.'],
-  ['¿Qué nombre le pongo?', 'El que quieras: el tuyo, un apodo o tu palabra. Hasta ' + CONFIG.MAX_NOMBRE + ' letras. Una vez se manda a hacer, no se puede cambiar.'],
-  ['¿Cómo pago?', 'Por transferencia. Al apartar te mostramos los datos y nos mandas el comprobante por WhatsApp.'],
-  ['¿Y si no me queda?', 'Escríbenos antes de pagar y te ayudamos a elegir la talla.'],
-  ['¿Cómo funciona el descuento?', 'Si tienes mensualidad o tiquetera vigente, el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % menos. Lo confirmamos al recibir tu pedido.'],
-  ['Todavía no bailo', 'Mejor. En Tumbao se empieza desde cero. Con un plan, la camiseta te sale más barata y ya tienes con qué estrenarla.']
-];
-$('#faq').innerHTML = DUDAS.map(function(d){ return '<details><summary>' + esc(d[0]) + '</summary><p>' + esc(d[1]) + '</p></details>'; }).join('');
-$('#wa').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, tengo una duda sobre la camiseta 2027.');
-$('#wa-pie').href = 'https://wa.me/' + CONFIG.WHATSAPP;
-$('#wa-talla').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hola Tumbao, necesito ayuda para elegir mi talla de la camiseta 2027.');
+function pintaDudas(){
+  var DUDAS = [
+    ['¿Por qué demora?', 'Porque es personalizada: cada camiseta se hace con tu nombre. Cierra la preventa, se manda a hacer todo junto y llega a ' + CONFIG.ENTREGA + '.'],
+    ['¿Qué nombre le pongo?', 'El que quieras: el tuyo, un apodo o tu palabra. Hasta ' + CONFIG.MAX_NOMBRE + ' letras. Una vez se manda a hacer, no se puede cambiar.'],
+    ['¿Cómo pago?', 'Aquí mismo, por transferencia (Bancolombia o Bre-B). Al darle «Ir a pagar» te mostramos los datos y la página confirma tu pago sola, normalmente en menos de un minuto.'],
+    ['¿Y si no me queda?', 'Escríbenos antes de pagar y te ayudamos a elegir la talla.'],
+    ['¿Cómo funciona el descuento?', 'Si tienes mensualidad o tiquetera vigente, el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % menos. Lo comprobamos con tu celular al apartar. Si aún no tienes plan, sácalo primero y vuelve.'],
+    ['¿Y si transferí y no se confirma?', 'Tu pedido queda registrado igual. Mándanos el comprobante por WhatsApp con tu código y lo activamos a mano.'],
+    ['Todavía no bailo', 'Mejor. En Tumbao se empieza desde cero. Con un plan, la camiseta te sale más barata y ya tienes con qué estrenarla.']
+  ];
+  $('#faq').innerHTML = DUDAS.map(function(d){ return '<details><summary>' + esc(d[0]) + '</summary><p>' + esc(d[1]) + '</p></details>'; }).join('');
+}
+pintaDudas();
+$('#wa').href = wa('Hola Tumbao, tengo una duda sobre la camiseta 2027.');
+$('#wa-pie').href = wa('');
+$('#wa-talla').href = wa('Hola Tumbao, necesito ayuda para elegir mi talla de la camiseta 2027.');
 
 /* ── "yo elijo…" ── */
 ['bailar','disfrutar','reír','soñar','sanar'].forEach(function(w){
@@ -783,7 +915,7 @@ $('#wa-talla').href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIC
   $('#pal').appendChild(bt);
 });
 
-/* ── camiseta que sigue al dedo / al mouse (decorativo: se desactiva con movimiento reducido) ── */
+/* ── camiseta que sigue al dedo / al mouse ── */
 if (!reducir) (function(){
   var tilt = $('#tilt'), fig = $('#camis');
   function pon(x, y){ tilt.style.setProperty('--ry', (x * 12).toFixed(1) + 'deg'); tilt.style.setProperty('--rx', (-y * 8).toFixed(1) + 'deg'); }
@@ -794,12 +926,12 @@ if (!reducir) (function(){
 
 /* ── escena de la declaración ── */
 var FRASES = [
-  { t: 'Aquí nadie llega perfecto.', c: '#8f3dff' },
-  { t: 'Se llega como se puede: cansado, con pena, con ganas.', c: '#EE6B31' },
-  { t: 'Y por esa puerta se sale distinto.', c: '#E8226A' },
-  { t: 'Más suelto. Más alegre. <span class="hl">Más tú.</span>', c: '#F7DE4A' },
-  { t: 'Por dentro y por fuera.', c: '#2ec4b6' },
-  { t: 'Este 2027 me elijo. Y sobre todo, <span class="hl">sanar.</span>', c: '#E8226A' }
+  { t: 'Aquí nadie llega perfecto.', c: '#D8FF3E' },
+  { t: 'Se llega como se puede: cansado, con pena, con ganas.', c: '#7A86FF' },
+  { t: 'Y por esa puerta se sale <span class="hl">distinto.</span>', c: '#D8FF3E' },
+  { t: 'Más suelto. Más alegre. <span class="hl">Más tú.</span>', c: '#FF7AD9' },
+  { t: 'Por dentro y por fuera.', c: '#7AF0FF' },
+  { t: 'Este 2027 me elijo. Y sobre todo, <span class="hl">sanar.</span>', c: '#D8FF3E' }
 ];
 var frEl = $('#frases'), pgEl = $('#prog'), esc0 = $('#escena');
 FRASES.forEach(function(f){ var p = document.createElement('p'); p.className = 'frase'; p.innerHTML = f.t; frEl.appendChild(p); pgEl.appendChild(document.createElement('i')); });
@@ -810,7 +942,7 @@ function escena(){
   if (r.top > innerHeight * .5 || r.bottom < innerHeight * .5) i = -1;
   if (i === frAct) return; frAct = i;
   for (var n = 0; n < fr.length; n++) { fr[n].className = 'frase' + (n === i ? ' on' : n < i ? ' va' : ''); pg[n].className = n === i ? 'on' : ''; }
-  if (i >= 0) $('#stage').style.setProperty('--c1', FRASES[i].c);
+  if (i >= 0) { var st = $('#stage'); st.style.setProperty('--hc', FRASES[i].c); st.style.setProperty('--hs', (0.8 + (i % 3) * 0.2).toFixed(2)); }
   var ec = $('#esc-cta'), last = i === FRASES.length - 1; ec.classList.toggle('on', last); ec.tabIndex = last ? 0 : -1;
 }
 if (!reducir) { addEventListener('scroll', function(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; escena(); }); }, { passive: true }); addEventListener('resize', escena); escena(); }
@@ -822,7 +954,7 @@ if ('IntersectionObserver' in window && !reducir) {
   $$('.rv').forEach(function(p){ io.observe(p); });
 } else $$('.rv').forEach(function(p){ p.classList.add('on'); });
 
-/* ── barra flotante: sale pasado el hero; se esconde en la escena y en la compra ── */
+/* ── barra flotante ── */
 if ('IntersectionObserver' in window) {
   var barra = $('#barra'), vH = true, vK = false, vE = false;
   var act = function(){ var ver = !vH && !vK && !vE; barra.classList.toggle('on', ver); barra.setAttribute('aria-hidden', ver ? 'false' : 'true'); $('#barra-ir').tabIndex = ver ? 0 : -1; };
@@ -831,7 +963,7 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(function(es){ vE = es[0].isIntersecting; act(); }, { threshold: .02 }).observe($('#stage'));
 }
 
-/* ── la clave del son 3-2, sintetizada: sin archivos de audio ── */
+/* ── la clave del son 3-2, sintetizada ── */
 (function(){
   var cl = $('#clave'), btn = $('#r-btn'), AC = window.AudioContext || window.webkitAudioContext;
   var PASOS = 16, GOLPES = { 0: 1, 3: 1, 6: 1, 10: 1, 12: 1 }, puntos = [];
@@ -861,13 +993,25 @@ if ('IntersectionObserver' in window) {
 })();
 
 /* ── arranque ── */
-var minimo = Math.min.apply(null, CONFIG.KITS.map(function(k){ return k.precio; }));
-$('#desde-p').textContent = pesos(minimo); $('#d-precio').textContent = 'Desde ' + pesos(minimo); $('#dto-n').textContent = Math.round(CONFIG.DESCUENTO_PLAN * 100);
-pintaNombre(); pintar();
+function textosFijos(){
+  var minimo = Math.min.apply(null, CONFIG.KITS.map(function(k){ return k.precio; }));
+  $('#desde-p').textContent = pesos(minimo); $('#d-precio').textContent = 'Desde ' + pesos(minimo); $('#dto-n').textContent = Math.round(CONFIG.DESCUENTO_PLAN * 100);
+}
+textosFijos(); pintaNombre(); pintar();
 
-/* precios reales de los planes, desde el Worker. Si falla, se quedan los escritos. */
-fetch('https://tumbao-caja.damian3314.workers.dev/tumbao/mensualidad').then(function(r){ return r.json(); }).then(function(d){ var v = d && d.ok ? Number(d.valor_cop) : 0; if (v > 0) { CONFIG.PRECIO_PLAN.mensualidad = v; pintar(); } }).catch(function(){});
-fetch('https://tumbao-caja.damian3314.workers.dev/tumbao/tiquetera/paquetes').then(function(r){ return r.json(); }).then(function(d){
+/* El servidor manda: si sus kits, precios, descuento o fecha de cierre son otros, la página se pone igual. */
+pideApi('/tumbao/camiseta/config').then(function(d){
+  var c = d && d.ok && d.config; if (!c || !c.kits) return;
+  c.kits.forEach(function(sk){ CONFIG.KITS.forEach(function(k){ if (k.id === sk.clave) { k.precio = Number(sk.precio_cop) || k.precio; if (sk.nombre) k.nombre = sk.nombre; } }); });
+  if (c.descuento_pct != null) CONFIG.DESCUENTO_PLAN = Number(c.descuento_pct) / 100;
+  if (c.cierre) CONFIG.CIERRE = c.cierre;
+  if (c.entrega) CONFIG.ENTREGA = c.entrega;
+  if (c.abierta === false) CONFIG.CIERRE = '2000-01-01';
+  fechas(); pintaKits(); pintaDudas(); textosFijos(); pintar();
+}).catch(function(){});
+
+fetch(API + '/tumbao/mensualidad').then(function(r){ return r.json(); }).then(function(d){ var v = d && d.ok ? Number(d.valor_cop) : 0; if (v > 0) { CONFIG.PRECIO_PLAN.mensualidad = v; pintar(); } }).catch(function(){});
+fetch(API + '/tumbao/tiquetera/paquetes').then(function(r){ return r.json(); }).then(function(d){
   if (!d || !d.ok) return; (d.paquetes || []).forEach(function(p){ if (Number(p.clases) === 8 && Number(p.precio_cop) > 0) CONFIG.PRECIO_PLAN.tiquetera = Number(p.precio_cop); }); pintar();
 }).catch(function(){});
 }catch(e){ if (window.console) console.error(e); }})();
