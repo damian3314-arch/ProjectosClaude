@@ -73,7 +73,7 @@ const CONFIG = {
   :root{
     --bg:#0d0b0f; --bg-2:#161219; --bg-3:#1f1a24;
     --line:#312a38; --line-2:#463c4f;
-    --tx:#f4eff6; --tx-2:#b3a7bd; --tx-3:#7d7186;
+    --tx:#f4eff6; --tx-2:#b3a7bd; --tx-3:#9a8fa6;
     --hot:#ff6b35; --hot-2:#ff8f5e; --gold:#ffc14d; --ok:#4ade80; --bad:#ff6b81;
     --r:14px;
     --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
@@ -959,6 +959,10 @@ const CONFIG = {
   .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
   .js .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.eq i,.ticker span,.hero-chip .vivo{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+
+  /* Pulido (Impeccable, dic 2026): zona táctil de 44 px en los enlaces sueltos del pie y de las notas, sin mover el diseño
+     (el padding se compensa con margen negativo). Los enlaces dentro de frases no se tocan. */
+  #wa2, #link-recuperar-2, a[href="/"]{display:inline-block;padding:.7rem .35rem;margin:-.7rem -.35rem}
 </style>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */

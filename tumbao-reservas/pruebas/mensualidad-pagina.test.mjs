@@ -490,7 +490,7 @@ const llenar = async (p, { nombre = 'María Ruiz', celular = '3001234567',
   // Los colores y el radio de las esquinas, exactamente los mismos.
   const TOKENS = ['--bg:#0d0b0f', '--bg-2:#161219', '--bg-3:#1f1a24',
                   '--line:#312a38', '--tx:#f4eff6', '--tx-2:#b3a7bd',
-                  '--tx-3:#7d7186', '--hot:#ff6b35', '--gold:#ffc14d',
+                  '--tx-3:#9a8fa6', '--hot:#ff6b35', '--gold:#ffc14d',
                   '--ok:#4ade80', '--bad:#ff6b81', '--r:14px'];
   const faltan = TOKENS.filter(t => !(men.includes(t) && res.includes(t)));
   ok('la paleta es la misma, token por token', faltan.length === 0,
