@@ -188,7 +188,7 @@
   var pesos = function(n){ return '$' + Math.round(n).toLocaleString('es-CO'); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var precio = { m: 125000, t8: 96000 };
+  var precio = { m: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000), t8: 96000 };
   var dias = 0, veces = 3;
   var refR = new URLSearchParams(location.search).get('r');
   var enl = function(u){ return /^\d{1,9}$/.test(refR || '') ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + refR : u; };

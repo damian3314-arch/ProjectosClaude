@@ -87,6 +87,7 @@ const SUITES = [
   'campana-rescate-mes',
   'salidas-timba',
   'ingresos-timba',
+  'wompi',
   'panel-meta-y-limpieza',
   'ventas-whatsapp',
   'novedades',

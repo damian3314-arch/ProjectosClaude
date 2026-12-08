@@ -210,7 +210,7 @@
       '<li>La mensualidad permite asistir sin límite en el horario que elijas.</li>' +
       '<li>La tiquetera conserva sus clases y se reserva antes en tumbaobaila.com.</li>' +
       '<li>No hay servicio domingos, festivos ni los días de cierre anunciados.</li></ul></details>' +
-      '<p class="fda-cuenta-aviso">Termina el año bailando y empieza el 2027 con Tumbao.</p>');
+      '<p class="fda-cuenta-aviso">Cada año todo sube. Por eso el mejor momento para tu mensualidad es ahora: conservas la tarifa 2026 y tu plan dura más. Nada mejor que empezar el 2027 con el hábito hecho y con el precio del 2026.</p>');
     ancla.parentNode.insertBefore(h, ancla);
     var f = $('#fda-fecha', h), out = $('#fda-vence', h);
     f.addEventListener('input', function () {

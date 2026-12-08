@@ -5085,7 +5085,7 @@ const CONFIG = {
   const CONCEPTOS = [
     { s:'ingreso', c:'clase_suelta',      n:'Clase suelta',      v:15000  },
     { s:'ingreso', c:'media_mensualidad', n:'Media mensualidad', v:null   },
-    { s:'ingreso', c:'mensualidad',       n:'Mensualidad',       v:125000 },
+    { s:'ingreso', c:'mensualidad',       n:'Mensualidad',       v:(Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000) },
     { s:'ingreso', c:'cumpleanos',        n:'Cumpleaños',        v:250000 },
     { s:'ingreso', c:'camiseta',          n:'Camiseta',          v:null   },
     { s:'egreso',  c:'profesores',    n:'Profesores',    v:null   },

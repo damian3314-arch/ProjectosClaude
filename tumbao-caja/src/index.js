@@ -39,6 +39,7 @@ import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUC
 import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
 import { ENLACE_RECEPCION, conRecepcion, enlaceRecepcion } from './recepcion.js';
 import { hoyBogota, conFechas, textoHorarios, traeListaDeHoras } from './horarios.js';
+import { rutaPagina as rutaWompiPagina, recibirEvento as recibirEventoWompi, cobrarSuscripciones as cobrarSuscripcionesWompi } from './wompi.js';
 import { INSTRUCCIONES_INGRESOS, leerRapido, interpretarIngresos, textoPreguntaIngresos, textoIngresosVerificados } from './ingresos.js';
 import { INSTRUCCIONES_SALIDAS, CATEGORIAS_SALIDA, esLuego, esOtraConsulta, pideVerLaSalida, interpretarSalida, textoPreguntaSalida, textoSalidaRegistrada, textoSalidaDescartada, aclaracionesSeguidas } from './salidas.js';
 import { esRedes, INSTRUCCIONES_REDES, PLAN_CONTENIDO, guardarRespuestaRedes, RESPUESTA_REDES_SEGURA } from './redes.js';
@@ -1117,6 +1118,12 @@ async function pagina(request, env, ruta, origen, ctx) {
       }
       await registrarNovedades(env, b, tel, 'mensualidad');
       return json(r, 200, origen);
+    }
+
+    // 8 dic · Wompi (PSE, tarjeta, Nequi y cobro automático). Apagado hasta que Damián lo encienda: ver wompi.js.
+    if (ruta.startsWith('/tumbao/pago/wompi/')) {
+      const rw = await rutaWompiPagina(request, env, ruta, metodo, b, origen, { rpc, json, txt });
+      if (rw) return rw;
     }
 
     // «Ya pagué». No confirma nada por sí solo: dice que la persona
@@ -2405,7 +2412,7 @@ CÓMO TRABAJAS
 
 EL NEGOCIO
 - Horario: lunes a viernes 7:00 am, 6:00 pm y 7:00 pm; sábados 8:00 am y 9:00 am. Desde el 1 de octubre de 2026, Rumba básica martes y jueves 5:00 pm. Cada clase dura 45 minutos. Aforo 35 personas.
-- Clase suelta: $15.000. Mensualidad (plan): $125.000 al mes con horario fijo; también hay media mensualidad. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
+- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. Desde el 1 de enero de 2027 la mensualidad vale $140.000, pero NO lo anuncies ni lo menciones por tu cuenta (a los clientes no se les asusta con una subida). Si te preguntan directamente cuánto vale en enero, di la verdad: desde el 1 de enero de 2027 será $140.000; hasta el 31 de diciembre rige la tarifa 2026 y las compras de fin de año duran 45 días. Si hablas de la promo, puedes decir que cada año todo sube y que ahora es un buen momento para tener la tarifa 2026 y empezar 2027 con el hábito hecho. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
 - La venta de mensualidades de 6 pm y 7 pm está cerrada: quien la pide queda en lista de espera.
 
 LAS TABLAS PRINCIPALES
@@ -4481,6 +4488,14 @@ export default {
       try { return json(await activarRecordatorioTiquetera(env), 200, origen); }
       catch (e) { console.log('recordar tiquetera', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
     }
+    // 8 dic · Wompi: el aviso de cada pago (webhook) y el cobro automático del día (también lo corre el cron del Worker).
+    if (ruta === '/wompi/webhook' && request.method === 'POST') {
+      return recibirEventoWompi(request, env, origen, { rpc, json });
+    }
+    if (ruta === '/wompi/cobrar' && (request.method === 'POST' || request.method === 'GET')) {
+      try { return json(await cobrarSuscripcionesWompi(env, { rpc }), 200, origen); }
+      catch (e) { console.log('wompi cobrar', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
+    }
     if (ruta === '/wa/recordar-comprobante' && (request.method === 'POST' || request.method === 'GET')) {
       try { return json(await activarRecordatorioComprobante(env), 200, origen); }
       catch (e) { console.log('recordar comprobante', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
@@ -5232,6 +5247,7 @@ export default {
       await frenoAutomatico(env).catch((e) => console.log('freno', e && e.message));
       await activarRecordatorioTiquetera(env).catch((e) => console.log('recordar_tiquetera', e && e.message));
       await activarRecordatorioComprobante(env).catch((e) => console.log('recordar_comprobante', e && e.message));
+      await cobrarSuscripcionesWompi(env, { rpc }).catch((e) => console.log('wompi_cobrar', e && e.message));
       // 0199 · Una vez por hora: crea en Meta las plantillas que falten y anota cuáles están aprobadas, para que el calendario de
       // campañas use la principal o la de respaldo.
       if (new Date().getUTCMinutes() < 10) {

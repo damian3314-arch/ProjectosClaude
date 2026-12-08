@@ -963,6 +963,18 @@ const CONFIG = {
   /* Pulido (Impeccable, dic 2026): zona táctil de 44 px en los enlaces sueltos del pie y de las notas, sin mover el diseño
      (el padding se compensa con margen negativo). Los enlaces dentro de frases no se tocan. */
   #wa2, #link-recuperar-2, a[href="/"]{display:inline-block;padding:.7rem .35rem;margin:-.7rem -.35rem}
+
+  /* ── Pago con Wompi (8 dic 2026). Oculto mientras ajustes.wompi_activo esté apagado. ── */
+  .wompi-bloque{margin:1.1rem 0 1.4rem;padding:1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
+  .wompi-bloque h3{margin:0 0 .25rem;font-size:1.05rem}
+  .wompi-bloque .hint{margin:0 0 .8rem}
+  .wompi-auto{display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 .6rem;font-size:.9rem;line-height:1.4;cursor:pointer}
+  .wompi-auto input{margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem}
+  .wompi-auto-detalle{margin:.4rem 0 .8rem;padding:.8rem;border-radius:10px;background:var(--bg-3);font-size:.85rem}
+  .wompi-auto-detalle label{display:block;margin:.2rem 0 .3rem;font-size:.82rem;color:var(--tx-2)}
+  .wompi-auto-detalle input[type=email]{width:100%;min-height:44px}
+  .wompi-sep{display:flex;align-items:center;gap:.6rem;margin:1.1rem 0 .2rem;color:var(--tx-3);font-size:.8rem}
+  .wompi-sep::before,.wompi-sep::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */
@@ -1180,6 +1192,28 @@ const CONFIG = {
     <span class="ojo">Transfiere exactamente este valor</span>
   </div>
 
+  <!-- 8 dic: pago con tarjeta, PSE o Nequi por Wompi, y cobro automático mensual. Oculto hasta que se encienda (wompi.js). -->
+  <div class="wompi-bloque" id="wompi-bloque" hidden>
+    <h3>Paga con tarjeta, PSE o Nequi</h3>
+    <p class="hint">Pago seguro con Wompi (Bancolombia). Tu plan queda en marcha apenas se confirma el pago.</p>
+    <label class="wompi-auto" id="w-auto-fila" hidden>
+      <input type="checkbox" id="w-auto">
+      <span>Quiero el <b>cobro automático</b> cada mes con mi tarjeta, para no quedarme sin clases ni tener que acordarme de renovar.</span>
+    </label>
+    <div class="wompi-auto-detalle" id="w-auto-detalle" hidden>
+      <label for="w-correo">Tu correo (Wompi te manda el comprobante)</label>
+      <input id="w-correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" maxlength="120">
+      <label class="wompi-auto" style="margin-top:.7rem">
+        <input type="checkbox" id="w-terminos">
+        <span>Autorizo a Tumbao a cobrar cada mes, en mi tarjeta, el valor vigente de la mensualidad mientras mi plan siga activo.
+          Puedo cancelar cuando quiera escribiendo por WhatsApp antes de la fecha del siguiente cobro: ese ciclo no se cobra.</span>
+      </label>
+    </div>
+    <button class="btn" type="button" id="w-pagar">Pagar con Wompi</button>
+    <div id="w-err"></div>
+    <div class="wompi-sep">o transfiere con Bre-B</div>
+  </div>
+
   <div class="qr-caja"><img id="qr" alt="Código QR para pagar" width="560" height="560" loading="lazy"></div>
   <!-- El QR es estático: NO lleva el monto dentro. Sin decirlo, la gente
        escanea y envía cualquier valor. -->
@@ -1365,7 +1399,9 @@ const CONFIG = {
   // Lo que se sabe de la persona mientras avanza por los pasos.
   let horas = [];          // los cupos que devolvió el servidor
   let horaElegida = null;  // 'HH:MM'
-  let valorCop = 125000;
+  // Precio de respaldo si el servidor no contesta: el del año que corre (sube el 1 de enero de 2027).
+  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000);
+  let valorCop = VALOR_BASE;
   let solicitud = null;    // { id, estado }
   // 29 oct: «nueva» = primera vez (registro completo) · «renovacion» = ya es alumna (nombre, celular y a pagar).
   let modo = 'nueva';
@@ -1408,7 +1444,7 @@ const CONFIG = {
       const d = await r.json();
       if (!d || !d.ok) throw new Error('sin datos');
       horas = d.horas || [];
-      valorCop = Number(d.valor_cop || 125000);
+      valorCop = Number(d.valor_cop || VALOR_BASE);
       { const e = document.getElementById('plan-por-clase'); if (e) e.textContent = textoPorClasePlan(); }
       $('#precio').textContent = pesos(valorCop);
       $('#monto').textContent = pesos(valorCop);
@@ -1706,6 +1742,7 @@ const CONFIG = {
     $('#d-cuenta').textContent = CONFIG.PAGO.cuenta;
     $('#d-titular').textContent = CONFIG.PAGO.titular;
     $('#qr').src = CONFIG.PAGO.qr;
+    cargarWompi();   // muestra el pago con Wompi solo si el servidor lo tiene encendido
   }
 
   for (const b of document.querySelectorAll('.copiar')) {
@@ -1717,6 +1754,83 @@ const CONFIG = {
       } catch (e) { b.textContent = t; }   // sin permiso, al menos se ve
       setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('listo'); }, 1800);
     });
+  }
+
+  /* ── Wompi (8 dic 2026) ──────────────────────────────────────────
+     Todo esto está oculto mientras el servidor diga que Wompi no está activo (ajustes.wompi_activo).
+     Pago único: Web Checkout de Wompi (PSE, tarjeta, Nequi), con la firma que calcula nuestro servidor.
+     Cobro automático: el servidor ya está listo (/tumbao/pago/wompi/suscribir); falta conectar aquí la tokenización de la
+     tarjeta con el widget de Wompi, que hay que validar en sandbox antes (ver wompi.js). Mientras tanto, esa casilla solo se
+     muestra si el servidor la declara disponible. */
+  const WOMPI = CONFIG.API.replace('/mensualidad', '/pago/wompi');
+  let wompiCfg = null;
+
+  async function cargarWompi() {
+    const bloque = $('#wompi-bloque');
+    if (!bloque) return;
+    try {
+      const r = await fetch(WOMPI + '/config');
+      const d = await r.json();
+      wompiCfg = d && d.ok && d.activo ? d : null;
+    } catch (e) { wompiCfg = null; }
+    bloque.hidden = !wompiCfg;
+    $('#w-auto-fila').hidden = !(wompiCfg && wompiCfg.recurrente && typeof window.tumbaoTokenizarTarjeta === 'function');
+    if ($('#w-auto-fila').hidden) { $('#w-auto').checked = false; $('#w-auto-detalle').hidden = true; }
+  }
+
+  $('#w-auto').addEventListener('change', () => { $('#w-auto-detalle').hidden = !$('#w-auto').checked; });
+
+  $('#w-pagar').addEventListener('click', async () => {
+    if (!solicitud || !wompiCfg) return;
+    const btn = $('#w-pagar');
+    const auto = $('#w-auto').checked;
+    const correo = ($('#w-correo').value || '').trim();
+    if (auto) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { aviso('#w-err', 'Escribe un correo válido para el cobro automático.', 'malo'); return; }
+      if (!$('#w-terminos').checked) { aviso('#w-err', 'Para el cobro automático hay que aceptar la autorización.', 'malo'); return; }
+    }
+    btn.disabled = true; btn.textContent = 'Abriendo Wompi…';
+    try {
+      const r = await fetch(WOMPI + '/iniciar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: solicitud.id, auto }),
+      });
+      const d = await r.json();
+      if (!d || !d.ok) throw new Error((d && d.mensaje) || 'No pudimos iniciar el pago.');
+      if (auto) {
+        // Adaptador de tokenización (pendiente de validar en sandbox): debe devolver el token de la tarjeta.
+        const token = await window.tumbaoTokenizarTarjeta({ publicKey: d.public_key, referencia: d.referencia });
+        const s = await fetch(WOMPI + '/suscribir', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ referencia: d.referencia, token, correo, acepta: true }),
+        });
+        const sd = await s.json();
+        if (!sd || !sd.ok) throw new Error((sd && sd.mensaje) || 'No pudimos completar el cobro automático.');
+        pintarWompiProcesando(); ir(3);
+        return;
+      }
+      const q = new URLSearchParams({
+        'public-key': d.public_key, currency: d.moneda, 'amount-in-cents': String(d.centavos),
+        reference: d.referencia, 'signature:integrity': d.firma,
+        'redirect-url': location.origin + location.pathname + '?wompi=' + encodeURIComponent(d.referencia),
+        'customer-data:full-name': (solicitud.nombre || '').slice(0, 60),
+        'customer-data:phone-number': String(solicitud.celular || '').replace(/\D/g, '').slice(-10),
+      });
+      location.href = 'https://checkout.wompi.co/p/?' + q.toString();
+    } catch (e) {
+      aviso('#w-err', (e && e.message) || 'No pudimos iniciar el pago. Escríbenos por WhatsApp.', 'malo');
+      btn.disabled = false; btn.textContent = 'Pagar con Wompi';
+    }
+  });
+
+  function pintarWompiProcesando() {
+    $('#final').innerHTML =
+      `<div class="tick">${icono('check')}</div>
+       <h2>Estamos confirmando tu pago</h2>
+       <p>Wompi nos avisa en cuanto se aprueba. Te escribimos por WhatsApp para activarte la mensualidad.</p>
+       <p>Si algo no sale bien, no se te cobra: escríbenos y lo resolvemos.</p>`;
+    $('#wa').textContent = 'Escribirnos por WhatsApp';
+    $('#wa').href = waUrl('Hola Tumbao, pagué mi mensualidad con Wompi y quiero confirmar que quedó activa.');
   }
 
   $('#btn-pague').addEventListener('click', async () => {
@@ -2323,6 +2437,10 @@ const CONFIG = {
     let renovar = false;
     try { renovar = /^(1|si|true)$/i.test(new URLSearchParams(location.search).get('renovar') || ''); } catch (e) {}
     if (renovar) entrarRenovacion();
+    // 8 dic: la persona vuelve de pagar en Wompi (?wompi=<referencia>). El aviso real llega al servidor; aquí solo se le dice qué sigue.
+    try {
+      if (/^tum-\d{6}-[0-9a-f]{10}$/.test(new URLSearchParams(location.search).get('wompi') || '')) { pintarWompiProcesando(); ir(3); }
+    } catch (e) {}
   });
 })();
 </script>
