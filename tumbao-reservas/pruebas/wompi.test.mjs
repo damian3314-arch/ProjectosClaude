@@ -227,21 +227,21 @@ titulo('5. La mensualidad sube a $140.000 el 1 de enero de 2027 (0229)');
   const m = leer('../supabase/migrations/0229_mensualidad_140000_desde_2027.sql').replace(/^\s*--.*$/gm, '');
   ok('un cron a las 00:00 de Bogotá (05:00 UTC) del 1 de enero cambia el precio a 140000', /cron\.schedule\('tumbao-precio-mensualidad-2027', '0 5 1 1 \*'/.test(m) && /set valor = '140000'/.test(m) && /clave = 'mensualidad_valor_cop'/.test(m));
   ok('solo actúa el 1 de enero de 2027: si corriera otro año no hace nada', /\(now\(\) at time zone 'America\/Bogota'\)::date = date '2027-01-01'/.test(m));
-  ok('hasta el 31 de diciembre el asistente conoce el valor de 2027 (para que la revisión de cifras no lo marque) pero no lo anuncia', /'mensualidad_desde_2027_cop', 140000/.test(m) && /No lo anuncies por tu cuenta/.test(m) && /< date '2027-01-01'/.test(m));
+  ok('el asistente conoce el valor de 2027 y puede decirlo (0229, ajustado en 0232 por orden de la dueña del 12 dic)', /'mensualidad_desde_2027_cop', 140000/.test(m) && /< date '2027-01-01'/.test(m));
   ok('precios_oficiales no la puede llamar el público', /revoke all on function public\.precios_oficiales\(\) from public, anon, authenticated/.test(m));
   const w = leer('../../tumbao-caja/src/index.js');
-  ok('el asistente no anuncia la subida por su cuenta, pero responde la verdad si le preguntan', /NO lo anuncies ni lo menciones por tu cuenta/.test(w) && /di la verdad: desde el 1 de enero de 2027 será \$140\.000/.test(w));
+  ok('el asistente sí anuncia, con calidez, la tarifa 2026 y los $140.000 de enero, y no inventa precio de la clase suelta', /SÍ díselo a quien consideres comprando/.test(w) && /NO menciones ni insinúes un precio nuevo de la clase suelta/.test(w));
 }
 
-titulo('6. Lo que ve el cliente: sin miedo y sin precio nuevo');
+titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
 {
   const promo = leer('../../docs/promo-fin-de-ano.js');
   const mens = leer('../../docs/mensualidad.html');
   ok('el mensaje es el de Damián: cada año todo sube, mejor momento ahora, tarifa 2026, plan más largo, 2027 con el hábito hecho',
-     /Cada año todo sube/.test(promo) && /mejor momento para tu mensualidad es ahora/.test(promo) && /tarifa 2026/.test(promo) && /tu plan dura más/.test(promo)
+     /Cada año todo sube/.test(promo) && /el mejor momento es ahora/.test(promo) && /tarifa 2026/.test(promo) && /tu plan dura 45 días/.test(promo)
      && /empezar el 2027 con el hábito hecho y con el precio del 2026/.test(promo));
   const visible = (promo + mens).replace(/Date\.parse\([^)]*\)[^;]*;/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-  ok('a los clientes NO se les muestra «$140.000» ni se anuncia una subida', !/140\.000/.test(visible) && !/subida|aumento|alza|sube el 1|incremento/i.test(promo.replace(/Cada año todo sube/, '')));
+  ok('la página dice con calidez la tarifa 2026 ($125.000) y los $140.000 de enero, sin miedo ni urgencias falsas', /\$125\.000/.test(promo) && /\$140\.000/.test(promo) && /Cada año todo sube/.test(promo) && !/últim[oa]s? cupos|solo quedan|te vas a quedar/i.test(promo));
   ok('el precio de respaldo de la página cambia solo el 1 de enero (Bogotá)', /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(mens)
      && /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(leer('../../docs/2027.html')));
   ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor', /id="wompi-bloque" hidden/.test(mens) && /bloque\.hidden = !wompiCfg/.test(mens));

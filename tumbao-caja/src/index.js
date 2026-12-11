@@ -1439,6 +1439,56 @@ const PLANTILLAS_WA = [
     ],
   },
   {
+    // 12 dic (Damián): la prima debe vender. Atrapar la tarifa 2026 ($125.000) antes de que el 1 de enero de 2027 pase a $140.000, con los 45 días
+    // de vigencia como gancho. Sin descuentos ni precios inventados: solo los reales. La clase suelta (hoy $15.000) NO se anuncia con precio de 2027.
+    name: 'prima_tarifa_2026',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      { type: 'HEADER', format: 'IMAGE', _url: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg' },
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 💛 Llegó la prima, y no hay mejor regalo que dedicarte este tiempo a ti.\n\n' +
+          'Atrapa hoy la tarifa 2026 de tu mensualidad: $125.000. Desde el 1 de enero de 2027 la mensualidad pasa a $140.000.\n\n' +
+          'Y si la compras hasta el 31 de diciembre te dura 45 días: arrancas 2027 con el hábito ya hecho y con el precio de este año. ¿Probamos una clase suelta primero? Son $15.000 y aquí la vas a gozar 💃',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Atrapar mi tarifa', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // 29 dic: últimos días de la tarifa 2026 y de la vigencia de 45 días. A quien sigue sin plan.
+    name: 'ultimos_dias_tarifa_2026',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      { type: 'HEADER', format: 'IMAGE', _url: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg' },
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} ⏳ Se acaba el año y con él tu última oportunidad de tener la tarifa 2026: $125.000 hasta el 31 de diciembre. Desde el 1 de enero, la mensualidad vale $140.000.\n\n' +
+          'Si la compras ahora te dura 45 días, y nada mejor que empezar 2027 con el hábito hecho 💃 Elige tu plan 👇',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Atrapar mi tarifa', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
     // 2 nov: versión con imagen de tiquetera_frecuentes para comparar (A/B) cuál convierte más. Sin descuentos: «premiamos tu constancia».
     name: 'tiquetera_premio_imagen',
     language: 'es',
@@ -2321,6 +2371,8 @@ const IMAGEN_PLANTILLA = {
   rumbo_2027_imagen: 'https://tumbaobaila.com/img/campana/feed-1-no-empieces-en-enero.jpg',
   tiquetera_premio_imagen: 'https://tumbaobaila.com/img/campana/feed-3-premiamos-tu-constancia.jpg',
   navidad_45_dias: 'https://tumbaobaila.com/img/campana/navidad-45-dias-historia.jpg',
+  prima_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
+  ultimos_dias_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
 };
 /* 2 nov · cuando alguien RESPONDE a una venta, Timba le comparte (una sola vez, dentro de la ventana gratis de 24 h) la imagen de la campaña
  * que va con su interés: así ve los pases sin tener que leer. */
@@ -2412,7 +2464,7 @@ CÓMO TRABAJAS
 
 EL NEGOCIO
 - Horario: lunes a viernes 7:00 am, 6:00 pm y 7:00 pm; sábados 8:00 am y 9:00 am. Desde el 1 de octubre de 2026, Rumba básica martes y jueves 5:00 pm. Cada clase dura 45 minutos. Aforo 35 personas.
-- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. Desde el 1 de enero de 2027 la mensualidad vale $140.000, pero NO lo anuncies ni lo menciones por tu cuenta (a los clientes no se les asusta con una subida). Si te preguntan directamente cuánto vale en enero, di la verdad: desde el 1 de enero de 2027 será $140.000; hasta el 31 de diciembre rige la tarifa 2026 y las compras de fin de año duran 45 días. Si hablas de la promo, puedes decir que cada año todo sube y que ahora es un buen momento para tener la tarifa 2026 y empezar 2027 con el hábito hecho. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
+- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. Desde el 1 de enero de 2027 la mensualidad vale $140.000 (decisión de la dueña, 12 dic): SÍ díselo a quien consideres comprando, con calidez y sin asustar: «cada año todo sube; hasta el 31 de diciembre puedes atrapar la tarifa 2026 de $125.000, y si la compras hoy te dura 45 días: empiezas 2027 con el hábito hecho y con el precio de este año». La clase suelta hoy vale $15.000 (úsala para invitar a probar); NO menciones ni insinúes un precio nuevo de la clase suelta: no está decidido. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
 - La venta de mensualidades de 6 pm y 7 pm está cerrada: quien la pide queda en lista de espera.
 
 LAS TABLAS PRINCIPALES
