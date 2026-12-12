@@ -140,7 +140,8 @@ export async function cobrarConFuente(env, base, { referencia, valorCop, correo,
   return { id: d.id, estado: d.status };
 }
 
-const TERMINOS = 'v1-2026-12';
+// v2 (12 dic 2026): tarifa especial de $125.000 por 3 meses de permanencia mínima; después, la mensualidad vigente. Cambia si cambia el texto de la página.
+const TERMINOS = 'v2-2026-12-perm3';
 export const VERSION_TERMINOS = TERMINOS;
 
 /**
