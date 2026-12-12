@@ -166,7 +166,7 @@
           <label><input type="radio" name="mp-ciclo" value="auto"><span class="tx">${promo ? '<span class="mp-reco">Recomendado</span>' : ''}<b>Cobro automático cada mes</b>
             <small>${promo ? 'Pagas <b>$125.000 al mes durante 3 meses</b> y después sigue solo a $140.000. No tienes que acordarte de renovar.' : 'Tu mensualidad se paga sola cada mes con tu tarjeta. No tienes que acordarte de renovar.'}</small></span></label>
         </div></div>
-        <label class="mp-terminos" id="mp-term" hidden><input type="checkbox" id="mp-acepto"><span id="mp-term-txt"></span></label>` : '';
+`  : '';
       raiz.innerHTML = `<div class="mp">${atras}<div class="mp-titulo"><span class="ico">💳</span>Tarjeta</div>
         ${cicloHtml}
         <div id="mp-form" ${auto ? 'hidden' : ''}>
@@ -177,6 +177,7 @@
             <div class="mp-campo"><label for="mp-cvc">Código de atrás</label><input id="mp-cvc" type="tel" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></div>
           </div>
           <div class="mp-campo"><label for="mp-cor">Tu correo</label><input id="mp-cor" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="tucorreo@ejemplo.com" value="${esc(o.correo || '')}"><p class="mp-nota">Ahí te llega el comprobante.</p></div>
+          ${auto ? '<label class="mp-terminos" id="mp-term" hidden><input type="checkbox" id="mp-acepto"><span id="mp-term-txt"></span></label>' : ''}
           <button type="button" class="mp-btn" id="mp-pagar">Pagar ${pesos(o.valor)}</button>
           <div class="mp-err" id="mp-err" role="alert"></div>
           <p class="mp-seguro">🔒 Pago seguro con Wompi. Tu tarjeta va directo a Wompi: Tumbao no la ve ni la guarda. Solo Visa y Mastercard.</p>
