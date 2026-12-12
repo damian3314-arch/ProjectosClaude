@@ -1791,10 +1791,10 @@ const CONFIG = {
       dlg.innerHTML =
         '<form method="dialog" id="wt-form" autocomplete="on" novalidate>' +
         '<h3>Tu tarjeta</h3><p class="hint">Se envía directo a Wompi, cifrada. Tumbao no ve ni guarda el número.</p>' +
-        '<label for="wt-num">Número de la tarjeta</label><input id="wt-num" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000">' +
-        '<label for="wt-nom">Nombre como aparece en la tarjeta</label><input id="wt-nom" autocomplete="cc-name" maxlength="60">' +
-        '<div class="wt-fila"><div><label for="wt-exp">Vence (MM/AA)</label><input id="wt-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div>' +
-        '<div><label for="wt-cvc">Código (CVV)</label><input id="wt-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></div></div>' +
+        '<label for="wt-num">Número de la tarjeta</label><input id="wt-num" type="tel" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000">' +
+        '<label for="wt-nom">Nombre como aparece en la tarjeta</label><input id="wt-nom" type="text" autocomplete="cc-name" maxlength="60">' +
+        '<div class="wt-fila"><div><label for="wt-exp">Vence (MM/AA)</label><input id="wt-exp" type="tel" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div>' +
+        '<div><label for="wt-cvc">Código (CVV)</label><input id="wt-cvc" type="tel" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></div></div>' +
         '<p class="wt-err" id="wt-err" role="alert"></p>' +
         '<div class="wt-botones"><button type="button" class="btn sec" id="wt-cancelar">Cancelar</button><button type="submit" class="btn" id="wt-ok">Continuar</button></div>' +
         '<p class="hint">Solo tarjetas Visa y Mastercard.</p></form>';
