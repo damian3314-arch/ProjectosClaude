@@ -973,6 +973,16 @@ const CONFIG = {
   .wompi-auto-detalle{margin:.4rem 0 .8rem;padding:.8rem;border-radius:10px;background:var(--bg-3);font-size:.85rem}
   .wompi-auto-detalle label{display:block;margin:.2rem 0 .3rem;font-size:.82rem;color:var(--tx-2)}
   .wompi-auto-detalle input[type=email]{width:100%;min-height:44px}
+  /* 12 dic: formulario de tarjeta (cobro automático) */
+  dialog.wompi-tarjeta{width:min(92vw,420px);padding:1.2rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);color:var(--tx)}
+  dialog.wompi-tarjeta::backdrop{background:rgba(0,0,0,.6)}
+  dialog.wompi-tarjeta h3{margin:0 0 .2rem}
+  dialog.wompi-tarjeta label{display:block;margin:.7rem 0 .25rem;font-size:.85rem;color:var(--tx-2)}
+  dialog.wompi-tarjeta input{width:100%;min-height:44px;font-size:16px}
+  dialog.wompi-tarjeta .wt-fila{display:flex;gap:.7rem}.wt-fila>div{flex:1}
+  dialog.wompi-tarjeta .wt-err{min-height:1.2em;margin:.6rem 0 0;color:#ff6b8b;font-size:.88rem}
+  dialog.wompi-tarjeta .btn.sec{background:transparent;border:1px solid var(--line);color:var(--tx)}
+  dialog.wompi-tarjeta .wt-botones{display:flex;gap:.6rem;margin-top:.6rem}.wt-botones .btn{flex:1}
   .wompi-sep{display:flex;align-items:center;gap:.6rem;margin:1.1rem 0 .2rem;color:var(--tx-3);font-size:.8rem}
   .wompi-sep::before,.wompi-sep::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
@@ -1759,11 +1769,66 @@ const CONFIG = {
   /* ── Wompi (8 dic 2026) ──────────────────────────────────────────
      Todo esto está oculto mientras el servidor diga que Wompi no está activo (ajustes.wompi_activo).
      Pago único: Web Checkout de Wompi (PSE, tarjeta, Nequi), con la firma que calcula nuestro servidor.
-     Cobro automático: el servidor ya está listo (/tumbao/pago/wompi/suscribir); falta conectar aquí la tokenización de la
-     tarjeta con el widget de Wompi, que hay que validar en sandbox antes (ver wompi.js). Mientras tanto, esa casilla solo se
-     muestra si el servidor la declara disponible. */
+     Cobro automático: el servidor ya está listo (/tumbao/pago/wompi/suscribir); la tokenización de la tarjeta está en
+     window.tumbaoTokenizarTarjeta (formulario propio → Wompi directo). La casilla solo se muestra si el servidor la declara disponible. */
   const WOMPI = CONFIG.API.replace('/mensualidad', '/pago/wompi');
   let wompiCfg = null;
+
+  /* 12 dic: formulario de tarjeta para el cobro automático. El número va DIRECTO del navegador a Wompi (POST /tokens/cards con la
+     llave pública) y vuelve un token de un solo uso: ni el número ni el código de seguridad pasan por nuestro servidor ni se guardan. */
+  window.tumbaoTokenizarTarjeta = function (op) {
+    return new Promise((resolve, reject) => {
+      const base = String(op.publicKey || '').startsWith('pub_prod_') ? 'https://production.wompi.co/v1' : 'https://sandbox.wompi.co/v1';
+      const dlg = document.createElement('dialog');
+      dlg.className = 'wompi-tarjeta';
+      dlg.innerHTML =
+        '<form method="dialog" id="wt-form" autocomplete="on" novalidate>' +
+        '<h3>Tu tarjeta</h3><p class="hint">Se envía directo a Wompi, cifrada. Tumbao no ve ni guarda el número.</p>' +
+        '<label for="wt-num">Número de la tarjeta</label><input id="wt-num" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000">' +
+        '<label for="wt-nom">Nombre como aparece en la tarjeta</label><input id="wt-nom" autocomplete="cc-name" maxlength="60">' +
+        '<div class="wt-fila"><div><label for="wt-exp">Vence (MM/AA)</label><input id="wt-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div>' +
+        '<div><label for="wt-cvc">Código (CVV)</label><input id="wt-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></div></div>' +
+        '<p class="wt-err" id="wt-err" role="alert"></p>' +
+        '<div class="wt-botones"><button type="button" class="btn sec" id="wt-cancelar">Cancelar</button><button type="submit" class="btn" id="wt-ok">Continuar</button></div>' +
+        '<p class="hint">Solo tarjetas Visa y Mastercard.</p></form>';
+      document.body.appendChild(dlg);
+      const $d = (q) => dlg.querySelector(q);
+      const cerrar = () => { try { dlg.close(); } catch (e) {} dlg.remove(); };
+      const luhn = (n) => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; };
+      $d('#wt-num').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 19).replace(/(.{4})/g, '$1 ').trim(); });
+      $d('#wt-exp').addEventListener('input', (e) => { let v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); e.target.value = v; });
+      $d('#wt-cancelar').addEventListener('click', () => { cerrar(); reject(new Error('Cancelaste el registro de la tarjeta.')); });
+      dlg.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); reject(new Error('Cancelaste el registro de la tarjeta.')); });
+      $d('#wt-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $d('#wt-err'); err.textContent = '';
+        const num = $d('#wt-num').value.replace(/\D/g, ''), nom = $d('#wt-nom').value.trim(), cvc = $d('#wt-cvc').value.replace(/\D/g, '');
+        const m = /^(\d{2})\/(\d{2})$/.exec($d('#wt-exp').value);
+        const hoy = new Date(), aa = hoy.getFullYear() % 100, mm = hoy.getMonth() + 1;
+        if (num.length < 13 || !luhn(num)) { err.textContent = 'Revisa el número de la tarjeta.'; return; }
+        if (!/^[45]/.test(num)) { err.textContent = 'El cobro automático solo funciona con tarjetas Visa y Mastercard.'; return; }
+        if (nom.length < 3) { err.textContent = 'Escribe el nombre como aparece en la tarjeta.'; return; }
+        if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] < aa || (+m[2] === aa && +m[1] < mm)) { err.textContent = 'Revisa la fecha de vencimiento.'; return; }
+        if (cvc.length < 3) { err.textContent = 'Escribe el código de seguridad (3 o 4 números).'; return; }
+        const ok = $d('#wt-ok'); ok.disabled = true; ok.textContent = 'Verificando…';
+        try {
+          const r = await fetch(base + '/tokens/cards', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + op.publicKey },
+            body: JSON.stringify({ number: num, cvc: cvc, exp_month: m[1], exp_year: m[2], card_holder: nom }),
+          });
+          const d = await r.json();
+          const t = d && d.data && d.data.id;
+          if (!r.ok || !t) throw new Error('No pudimos validar la tarjeta. Revisa los datos o prueba con otra.');
+          cerrar(); resolve(t);
+        } catch (x) {
+          err.textContent = (x && x.message) || 'No pudimos validar la tarjeta.';
+          ok.disabled = false; ok.textContent = 'Continuar';
+        }
+      });
+      dlg.showModal();
+      $d('#wt-num').focus();
+    });
+  };
 
   async function cargarWompi() {
     const bloque = $('#wompi-bloque');

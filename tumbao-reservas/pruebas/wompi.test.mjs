@@ -253,4 +253,14 @@ titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
 }
 
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
+titulo('7. El formulario de tarjeta (cobro automático)');
+{
+  const mens = leer('../../docs/mensualidad.html');
+  ok('existe el adaptador window.tumbaoTokenizarTarjeta y la casilla de cobro automático depende de él', /window\.tumbaoTokenizarTarjeta = function/.test(mens) && /typeof window\.tumbaoTokenizarTarjeta === 'function'/.test(mens));
+  ok('la tarjeta va directo a Wompi (tokens/cards, llave pública) y NUNCA a nuestro servidor', /base \+ '\/tokens\/cards'/.test(mens) && /Authorization: 'Bearer ' \+ op\.publicKey/.test(mens) && !/WOMPI \+ '\/[a-z-]*',[\s\S]{0,120}(number|cvc)/.test(mens));
+  ok('valida Luhn, vencimiento, CVV y solo Visa/Mastercard antes de llamar', /luhn\(num\)/.test(mens) && /\^\[45\]/.test(mens) && /Revisa la fecha de vencimiento/.test(mens) && /cvc\.length < 3/.test(mens));
+  ok('el número no se guarda en ningún lado de la página (ni storage ni consola)', !/(localStorage|sessionStorage)[^;]{0,80}(num|cvc|tarjeta)/i.test(mens) && !/console\.log\([^)]*(num|cvc)/.test(mens));
+  ok('es un diálogo accesible: autocomplete de tarjeta, tamaño 16px, Esc cancela', /autocomplete="cc-number"/.test(mens) && /autocomplete="cc-csc"/.test(mens) && /font-size:16px/.test(mens) && /addEventListener\('cancel'/.test(mens));
+}
+
 process.exit(fallos ? 1 : 0);
