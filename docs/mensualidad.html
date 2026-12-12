@@ -1746,6 +1746,13 @@ const CONFIG = {
       cuerpoIniciar: (auto) => ({ id: solicitud.id, auto }),
       retorno: (ref) => location.origin + location.pathname + '?wompi=' + encodeURIComponent(ref),
       transferencia: $('#transf-bloque'),
+      // Con Wompi activo la pantalla no dice «transfiere»: dice «elige cómo pagar»; lo de transferir sale solo si elige transferencia.
+      alActivo: () => {
+        const h = laHora();
+        $('#sub2').innerHTML = `Te guardamos el cupo de las <b>${esc(h ? h.etiqueta : '')}</b> por <b>24 horas</b>. Elige cómo quieres pagar.`;
+        $('#s2 .monto .ojo').hidden = true;
+      },
+      alElegir: (m) => { $('#s2 .monto .ojo').hidden = m !== 'transferencia'; },
       alExito: (ref, estado) => { pintarWompiProcesando(estado === 'aprobado'); ir(3); },
     });
   }
@@ -2215,6 +2222,11 @@ const CONFIG = {
       cuerpoIniciar: () => ({ codigo: tiqCompra.codigo }),
       retorno: (ref) => location.origin + location.pathname + '?wompi=' + encodeURIComponent(ref) + '&tq=' + encodeURIComponent(tiqCompra.codigo),
       transferencia: $('#tiq-transf-bloque'),
+      alActivo: () => {
+        $('#tiq-sub2').innerHTML = `Tu tiquetera de <b>${esc(String(tiqCompra.clases))} clases</b> te espera. Elige cómo quieres pagar.`;
+        $('#st2 .monto .ojo').hidden = true;
+      },
+      alElegir: (m) => { $('#st2 .monto .ojo').hidden = m !== 'transferencia'; },
       alExito: () => { irTiq(3); arrancarEsperaTiq(); },
     });
   }

@@ -46,11 +46,13 @@
   .mp-btn[disabled]{opacity:.6;cursor:wait}
   .mp-err{min-height:1.4em;margin:.5rem 0 0;color:#ff8aa5;font-size:1.05rem;font-weight:600}
   .mp-ciclo{display:grid;gap:.7rem;margin:.2rem 0 .6rem}
-  .mp-ciclo label{display:block;padding:.85rem 1rem;border:2px solid var(--line,#4a3d57);border-radius:16px;cursor:pointer;background:var(--bg-2,#1d1526)}
-  .mp-ciclo label:has(input:checked){border-color:var(--neon-2,#ff2e8f);background:linear-gradient(135deg,rgba(255,46,143,.16),rgba(255,138,0,.10))}
-  .mp-ciclo input{width:1.3rem;height:1.3rem;margin-right:.6rem;vertical-align:middle;accent-color:var(--neon-2,#ff2e8f)}
-  .mp-ciclo b{font-size:1.15rem}.mp-ciclo small{display:block;margin:.25rem 0 0 1.9rem;font-size:.98rem;color:var(--tx-2,#c9bdd6)}
-  .mp-reco{display:inline-block;margin-left:.4rem;padding:.05rem .55rem;border-radius:99px;font-size:.78rem;font-weight:800;background:#ff2e8f;color:#fff}
+  .mp .mp-ciclo label{display:grid;grid-template-columns:auto 1fr;gap:0 .8rem;align-items:start;margin:0;padding:.9rem 1rem;border:2px solid var(--line,#4a3d57);border-radius:16px;cursor:pointer;background:var(--bg-2,#1d1526);font-weight:400}
+  .mp .mp-ciclo label:has(input:checked){border-color:var(--neon-2,#ff2e8f);background:linear-gradient(135deg,rgba(255,46,143,.16),rgba(255,138,0,.10))}
+  .mp .mp-ciclo input{width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--neon-2,#ff2e8f)}
+  .mp .mp-ciclo .tx{display:block;line-height:1.35}
+  .mp .mp-ciclo b{display:block;font-size:1.15rem}
+  .mp .mp-ciclo small{display:block;margin:.3rem 0 0;font-size:.98rem;color:var(--tx-2,#c9bdd6);line-height:1.4}
+  .mp-reco{display:inline-block;margin:0 0 .3rem;padding:.05rem .6rem;border-radius:99px;font-size:.78rem;font-weight:800;background:#ff2e8f;color:#fff}
   .mp-terminos{display:flex;gap:.7rem;align-items:flex-start;margin:.7rem 0;padding:.8rem;border-radius:14px;background:var(--bg-3,#241a2e);font-size:.98rem;line-height:1.45;cursor:pointer}
   .mp-terminos input{width:1.4rem;height:1.4rem;flex:none;margin-top:.15rem;accent-color:var(--neon-2,#ff2e8f)}
   .mp-seguro{margin:.6rem 0 0;font-size:.92rem;color:var(--tx-2,#c9bdd6);text-align:center}
@@ -93,6 +95,8 @@
    *   o.cuerpoIniciar  (auto) => cuerpo para /iniciar  ({id, auto} o {codigo})
    *   o.retorno        (referencia) => URL a la que vuelve la persona desde Wompi
    *   o.transferencia  elemento con el QR y los datos de siempre (se muestra solo con «Transferencia»)
+   *   o.alActivo       () => Wompi está activo: la página cambia sus textos de «transfiere…» a «elige cómo pagar»
+   *   o.alElegir       (metodo|null) => la persona eligió (o volvió a elegir) una forma de pago
    *   o.alExito        (referencia, estado) => la página muestra «listo / confirmando»
    */
   async function montar(raiz, o) {
@@ -102,11 +106,13 @@
     if (!cfg) { raiz.hidden = true; if (o.transferencia) o.transferencia.hidden = false; return; }
     raiz.hidden = false;
     if (o.transferencia) o.transferencia.hidden = true;
+    if (o.alActivo) o.alActivo();
     const auto = o.tipo === 'mensualidad' && !!cfg.recurrente;
     let ocupado = false;
 
     const elegir = () => {
       if (o.transferencia) o.transferencia.hidden = true;
+      if (o.alElegir) o.alElegir(null);
       raiz.innerHTML = `<div class="mp">
         <h3>¿Cómo quieres pagar?</h3>
         <div class="mp-ops">
@@ -114,7 +120,7 @@
           <button type="button" class="mp-op" data-m="otros"><span class="ico">📲</span><span><b>Nequi, PSE o Bancolombia</b><small>Desde tu celular o tu banco</small></span><span class="fl">›</span></button>
           <button type="button" class="mp-op" data-m="transferencia"><span class="ico">🏦</span><span><b>Transferencia</b><small>Con el QR o la llave Bre-B</small></span><span class="fl">›</span></button>
         </div></div>`;
-      for (const b of raiz.querySelectorAll('.mp-op')) b.addEventListener('click', () => ({ tarjeta, otros, transferencia })[b.dataset.m]());
+      for (const b of raiz.querySelectorAll('.mp-op')) b.addEventListener('click', () => { if (o.alElegir) o.alElegir(b.dataset.m); ({ tarjeta, otros, transferencia })[b.dataset.m](); });
     };
 
     const atras = '<button type="button" class="mp-atras" data-atras>← Cambiar forma de pago</button>';
@@ -156,9 +162,9 @@
       const cicloHtml = auto ? `
         <div class="mp-campo"><label>¿Cómo quieres pagar?</label>
         <div class="mp-ciclo" role="radiogroup">
-          <label><input type="radio" name="mp-ciclo" value="unico"><b>Solo este mes</b><small>Pagas ${pesos(o.valor)} una vez.</small></label>
-          <label><input type="radio" name="mp-ciclo" value="auto"><b>Cobro automático cada mes</b>${promo ? '<span class="mp-reco">Recomendado</span>' : ''}
-            <small>${promo ? 'Pagas <b>$125.000 al mes durante 3 meses</b> y después sigue solo a $140.000. No tienes que acordarte de renovar.' : 'Tu mensualidad se paga sola cada mes con tu tarjeta. No tienes que acordarte de renovar.'}</small></label>
+          <label><input type="radio" name="mp-ciclo" value="unico"><span class="tx"><b>Solo este mes</b><small>Pagas ${pesos(o.valor)} una vez.</small></span></label>
+          <label><input type="radio" name="mp-ciclo" value="auto"><span class="tx">${promo ? '<span class="mp-reco">Recomendado</span>' : ''}<b>Cobro automático cada mes</b>
+            <small>${promo ? 'Pagas <b>$125.000 al mes durante 3 meses</b> y después sigue solo a $140.000. No tienes que acordarte de renovar.' : 'Tu mensualidad se paga sola cada mes con tu tarjeta. No tienes que acordarte de renovar.'}</small></span></label>
         </div></div>
         <label class="mp-terminos" id="mp-term" hidden><input type="checkbox" id="mp-acepto"><span id="mp-term-txt"></span></label>` : '';
       raiz.innerHTML = `<div class="mp">${atras}<div class="mp-titulo"><span class="ico">💳</span>Tarjeta</div>
