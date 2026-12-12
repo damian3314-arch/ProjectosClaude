@@ -79,7 +79,13 @@ export function ambienteCoherente(env, ambiente) {
 export function disponible(env, cfg) {
   const c = cfg || {};
   const listo = !!c.activo && llavesListas(env) && ambienteCoherente(env, c.ambiente);
-  return { activo: listo, recurrente: listo && !!c.recurrente, ambiente: c.ambiente || 'sandbox' };
+  const r = { activo: listo, recurrente: listo && !!c.recurrente, ambiente: c.ambiente || 'sandbox' };
+  // Solo cuando la base la tiene encendida y algo falla: dice QUÉ falta (nombres, nunca valores) para poder corregirlo.
+  if (c.activo && !listo) {
+    r.faltan = ['WOMPI_PUBLIC_KEY', 'WOMPI_PRIVATE_KEY', 'WOMPI_INTEGRITY_SECRET', 'WOMPI_EVENTS_SECRET'].filter((k) => !env[k]);
+    if (!r.faltan.length) r.ambiente_incoherente = true;
+  }
+  return r;
 }
 
 async function api(base, ruta, { metodo = 'GET', llave, cuerpo, cabeceras = {} } = {}) {
