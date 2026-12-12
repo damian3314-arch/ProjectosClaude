@@ -281,4 +281,17 @@ titulo('8. Cobro automático: $125.000 por 3 meses de permanencia (compras hasta
   ok('el cobro automático solo con tarjeta Visa/Mastercard y a quien aceptó los términos', /acepta/.test(w) && /\^\[45\]/.test(mens));
 }
 
+titulo('9. Admin: ver y cancelar el cobro automático (0235)');
+{
+  const m = leer('../supabase/migrations/0235_admin_wompi_suscripciones_y_cancelar.sql').replace(/^\s*--.*$/gm, '');
+  const adm = leer('../../docs/admin.html');
+  const w = leer('../../tumbao-caja/src/index.js');
+  ok('solo con token de admin; las funciones no las llama el público', /verificar_token_admin\(p_token\) is null then return jsonb_build_object\('ok', false, 'error', 'NO_AUTORIZADO'\)/.test(m) && !/grant execute[^;]*(anon|authenticated)/.test(m)
+     && /revoke all on function public\.admin_wompi_cancelar\(text, uuid\) from public, anon, authenticated/.test(m));
+  ok('respeta la permanencia: si faltan cobros, la cancelación queda solicitada y no se cancela ya', /v_pendientes := case when v_s\.permanencia_hasta is null then 0 else greatest\(v_min - v_pagados, 0\) end/.test(m) && /if v_pendientes = 0 then/.test(m));
+  ok('queda auditada (quién y cuándo)', /auditar\(v_admin, 'wompi_cancelar'/.test(m));
+  ok('el Worker expone las dos rutas detrás del token de admin', /'\/api\/wompi\/suscripciones'/.test(w) && /'\/api\/wompi\/cancelar'/.test(w) && /admin_wompi_cancelar', \{ p_token: token, p_id: id \}/.test(w));
+  ok('el panel de mensualidad lista las suscripciones, pide confirmar antes de cancelar y explica la permanencia', /id="mens-wompi"/.test(adm) && /alWorker\('wompi\/suscripciones'\)/.test(adm) && /alWorker\('wompi\/cancelar'/.test(adm) && /confirm\(`¿Cancelar el cobro automático/.test(adm) && /completarla y después se detiene/.test(adm));
+}
+
 process.exit(fallos ? 1 : 0);

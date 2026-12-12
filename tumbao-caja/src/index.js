@@ -4957,6 +4957,13 @@ export default {
       /* Cuántas mensualidades caben en cada hora. Sin `topes` lee; con
          `topes` valida y guarda. El mando ya existía desde la 0074 pero
          solo se podía mover entrando a la base de datos a mano. */
+      // 12 dic: suscripciones con cobro automático (Wompi) y su cancelación. La permanencia la hace cumplir la base (0234 y 0235).
+      } else if (ruta === '/api/wompi/suscripciones') {
+        r = await rpc(env, 'admin_wompi_suscripciones', { p_token: token });
+      } else if (ruta === '/api/wompi/cancelar') {
+        const id = UUID(b.id);
+        if (!id) return json({ ok: false, error: 'FALTA_ID', mensaje: 'No se dijo cuál suscripción.' }, 400, origen);
+        r = await rpc(env, 'admin_wompi_cancelar', { p_token: token, p_id: id });
       } else if (ruta === '/api/mensualidad/topes') {
         // null (no viene) es LEER. Cadena vacía es «quita el tope por
         // hora», que es una orden distinta y tiene que poder darse.

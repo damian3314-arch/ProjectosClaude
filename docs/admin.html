@@ -1329,6 +1329,12 @@ const CONFIG = {
   /* El tope por hora, plegado. Se mueve cada varios meses: abierto todo
      el tiempo sería un formulario estorbando en la pantalla que se mira
      todos los días. */
+  .wompi-admin .susc{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line, #3333)}
+  .wompi-admin .susc:first-child{border-top:0}
+  .wompi-admin .susc .quien{flex:1 1 220px}
+  .wompi-admin .susc .quien b{display:block}
+  .wompi-admin .susc small{color:var(--suave, #888)}
+  .wompi-admin .etq{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.78rem;background:#8883}
   #mens-topes{margin-bottom:1rem}
   #mens-topes summary{cursor:pointer; font-size:.78rem; font-weight:700;
     letter-spacing:.04em; text-transform:uppercase; color:var(--tx-3)}
@@ -2236,6 +2242,12 @@ const CONFIG = {
            mitad del trabajo y esa mitad la hace una persona. -->
       <div id="mens-abierto" hidden></div>
       <!-- Cuántas mensualidades caben por hora. Solo el propietario. -->
+      <!-- 12 dic: cobro automático con tarjeta (Wompi). Quién está inscrito y el botón para cancelarle el cobro cuando la persona lo pide.
+           Si aún no completa su permanencia (3 cobros), la cancelación queda solicitada y se cumple sola al completarla. -->
+      <details id="mens-wompi">
+        <summary>Cobro automático (tarjeta)</summary>
+        <div id="wompi-admin" class="wompi-admin"><p class="suave">Cargando…</p></div>
+      </details>
       <details id="mens-topes" hidden>
         <summary>Cuántas caben por hora</summary>
         <div class="topes-cuerpo">
@@ -5578,8 +5590,45 @@ const CONFIG = {
   });
 
   $('#tab-mensualidad').addEventListener('click',
-    () => { verPanel('mensualidad'); cargarMensualidad(); cargarTopes(); cargarCambiosTope(); });
+    () => { verPanel('mensualidad'); cargarMensualidad(); cargarTopes(); cargarCambiosTope(); cargarWompiAdmin(); });
   $('#mens-recargar').addEventListener('click', () => cargarMensualidad());
+  /* 12 dic · Cobro automático con tarjeta (Wompi): lista y cancelación solicitada por la persona. */
+  async function cargarWompiAdmin() {
+    const caja = $('#wompi-admin');
+    if (!caja) return;
+    try {
+      const d = await alWorker('wompi/suscripciones');
+      const lista = d.suscripciones || [];
+      if (!lista.length) { caja.innerHTML = '<p class="suave">Todavía no hay nadie con cobro automático.</p>'; return; }
+      const f = (x) => x ? new Date(x + (String(x).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+      caja.innerHTML = lista.map((s) => {
+        const act = s.estado === 'activa' || s.estado === 'fallida' || s.estado === 'pausada';
+        const perm = s.permanencia_hasta ? `${Math.min(s.cobros_pagados, d.permanencia_meses)} de ${d.permanencia_meses} cobros de la permanencia` : 'sin permanencia';
+        const etq = s.estado === 'cancelada' ? 'Cancelada' : s.cancelacion_solicitada_at ? 'Cancelación solicitada' : s.estado === 'fallida' ? 'Cobro fallido' : 'Activa';
+        return `<div class="susc" data-id="${esc(s.id)}">
+          <div class="quien"><b>${esc(s.nombre)}</b><small>${esc(s.celular)} · ${esc(s.hora || '')} · ${esc(perm)} · próximo cobro ${esc(f(s.proximo_cobro))}</small></div>
+          <span class="etq">${esc(etq)}</span>
+          ${act && !s.cancelacion_solicitada_at ? '<button class="btn chico" data-cancelar-wompi type="button">Cancelar cobro</button>' : ''}
+        </div>`;
+      }).join('');
+    } catch (e) {
+      caja.innerHTML = `<p class="suave">No se pudo cargar: ${esc(e.message || 'error')}</p>`;
+    }
+  }
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-cancelar-wompi]');
+    if (!b) return;
+    const fila = b.closest('.susc');
+    const nombre = fila.querySelector('b').textContent;
+    if (!confirm(`¿Cancelar el cobro automático de ${nombre}?\n\nSi aún no completó su permanencia, el cobro sigue hasta completarla y después se detiene. Hazlo solo si la persona lo pidió.`)) return;
+    b.disabled = true;
+    try {
+      const r = await alWorker('wompi/cancelar', { id: fila.dataset.id });
+      alert(r.mensaje || 'Listo.');
+    } catch (e) { alert(e.message || 'No se pudo cancelar.'); }
+    cargarWompiAdmin();
+  });
+
   $('#caja-recargar').addEventListener('click', () => cargarCaja(true));
 
   async function cargarCaja(forzar) {
