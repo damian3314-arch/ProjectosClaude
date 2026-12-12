@@ -244,30 +244,36 @@ titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
   ok('la página dice con calidez la tarifa 2026 ($125.000) y los $140.000 de enero, sin miedo ni urgencias falsas', /\$125\.000/.test(promo) && /\$140\.000/.test(promo) && /Cada año todo sube/.test(promo) && !/últim[oa]s? cupos|solo quedan|te vas a quedar/i.test(promo));
   ok('el precio de respaldo de la página cambia solo el 1 de enero (Bogotá)', /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(mens)
      && /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(leer('../../docs/2027.html')));
-  ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor', /id="wompi-bloque" hidden/.test(mens) && /bloque\.hidden = !wompiCfg/.test(mens));
-  ok('la casilla del cobro automático solo aparece si el servidor lo declara y el adaptador de tarjeta existe', /\$\('#w-auto-fila'\)\.hidden = !\(wompiCfg && wompiCfg\.recurrente && typeof window\.tumbaoTokenizarTarjeta === 'function'\)/.test(mens));
-  ok('el cobro automático exige correo válido y la autorización marcada, y el texto dice cómo se cancela (la persona lo solicita)', /w-terminos/.test(mens) && /hasta que yo solicite cancelar escribiendo a Tumbao/.test(mens) && /Para el cobro automático hay que aceptar la autorización/.test(mens));
-  ok('el pago único va al Web Checkout de Wompi con la firma del servidor, y el navegador solo manda el id de la solicitud', /checkout\.wompi\.co\/p\//.test(mens) && /'signature:integrity': d\.firma/.test(mens) && /JSON\.stringify\(\{ id: solicitud\.id, auto \}\)/.test(mens));
-  ok('al volver de Wompi se explica qué sigue sin dar el pago por hecho', /pintarWompiProcesando\(\)/.test(mens) && /Estamos confirmando tu pago/.test(mens));
+  ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor; si Wompi está apagado queda solo la transferencia', /id="pago-wompi" hidden/.test(mens) && /id="tiq-pago-wompi" hidden/.test(mens) && /if \(!cfg\) \{ raiz\.hidden = true; if \(o\.transferencia\) o\.transferencia\.hidden = false; return; \}/.test(leer('../../docs/pago-wompi.js')));
+  ok('el cobro automático solo se ofrece si el servidor lo declara (cfg.recurrente) y solo en mensualidad', /const auto = o\.tipo === 'mensualidad' && !!cfg\.recurrente/.test(leer('../../docs/pago-wompi.js')));
+  ok('el cobro automático exige elegirlo, correo válido y la autorización marcada, y el texto dice cómo se cancela', /Marca la casilla para autorizar el cobro automático/.test(leer('../../docs/pago-wompi.js')) && /hasta que yo solicite cancelar escribiendo a Tumbao/.test(leer('../../docs/pago-wompi.js')) && /Escribe un correo válido/.test(leer('../../docs/pago-wompi.js')));
+  ok('Nequi, PSE y Bancolombia van al checkout de Wompi con la firma del servidor; el navegador solo manda el id o el código', /checkout\.wompi\.co\/p\//.test(leer('../../docs/pago-wompi.js')) && /'signature:integrity': d\.firma/.test(leer('../../docs/pago-wompi.js')) && /cuerpoIniciar: \(auto\) => \(\{ id: solicitud\.id, auto \}\)/.test(mens) && /cuerpoIniciar: \(\) => \(\{ codigo: tiqCompra\.codigo \}\)/.test(mens));
+  ok('al volver de Wompi se explica qué sigue sin dar el pago por hecho (mensualidad y tiquetera)', /pintarWompiProcesando\(false\)/.test(mens) && /Estamos confirmando tu pago/.test(mens) && /qs\.get\('tq'\)/.test(mens));
   ok('el pago por transferencia de siempre sigue intacto', /id="btn-pague"/.test(mens) && /Transfiere exactamente este valor/.test(mens));
 }
 
-console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
-titulo('7. El formulario de tarjeta (cobro automático)');
+
+titulo('7. El flujo sencillo: elegir cómo pagar y avanzar (pago-wompi.js)');
 {
   const mens = leer('../../docs/mensualidad.html');
-  ok('existe el adaptador window.tumbaoTokenizarTarjeta y la casilla de cobro automático depende de él', /window\.tumbaoTokenizarTarjeta = function/.test(mens) && /typeof window\.tumbaoTokenizarTarjeta === 'function'/.test(mens));
-  ok('la tarjeta va directo a Wompi (tokens/cards, llave pública) y NUNCA a nuestro servidor', /base \+ '\/tokens\/cards'/.test(mens) && /Authorization: 'Bearer ' \+ op\.publicKey/.test(mens) && !/WOMPI \+ '\/[a-z-]*',[\s\S]{0,120}(number|cvc)/.test(mens));
-  ok('valida Luhn, vencimiento, CVV y solo Visa/Mastercard antes de llamar', /luhn\(num\)/.test(mens) && /\^\[45\]/.test(mens) && /Revisa la fecha de vencimiento/.test(mens) && /cvc\.length < 3/.test(mens));
-  ok('el número no se guarda en ningún lado de la página (ni storage ni consola)', !/(localStorage|sessionStorage)[^;]{0,80}(num|cvc|tarjeta)/i.test(mens) && !/console\.log\([^)]*(num|cvc)/.test(mens));
-  ok('es un diálogo accesible: autocomplete de tarjeta, tamaño 16px, Esc cancela', /autocomplete="cc-number"/.test(mens) && /autocomplete="cc-csc"/.test(mens) && /font-size:16px/.test(mens) && /addEventListener\('cancel'/.test(mens));
+  const mod = leer('../../docs/pago-wompi.js');
+  ok('tres botones grandes: Tarjeta, Nequi/PSE/Bancolombia y Transferencia', /data-m="tarjeta"/.test(mod) && /data-m="otros"/.test(mod) && /data-m="transferencia"/.test(mod) && /¿Cómo quieres pagar\?/.test(mod));
+  ok('sirve para mensualidad Y tiquetera (la misma pieza se monta en las dos pantallas de pago)', /TumbaoPago\.montar\(\$\('#pago-wompi'\)/.test(mens) && /TumbaoPago\.montar\(\$\('#tiq-pago-wompi'\)/.test(mens) && /<script src="pago-wompi\.js">/.test(mens));
+  ok('la transferencia de siempre solo se ve al elegirla (o si Wompi está apagado)', /id="transf-bloque"/.test(mens) && /id="tiq-transf-bloque"/.test(mens) && /o\.transferencia\.hidden = false/.test(mod));
+  ok('la tarjeta va directo a Wompi (tokens/cards, llave pública) y NUNCA a nuestro servidor', /base \+ '\/tokens\/cards'/.test(mod) && /Authorization: 'Bearer ' \+ llavePublica/.test(mod) && !/post\(o\.api, '\/[a-z]+', \{[^}]*(numero|cvc|number)/.test(mod));
+  ok('valida Luhn, vencimiento, CVV, correo y solo Visa/Mastercard antes de llamar', /luhn\(n\)/.test(mod) && /\^\[45\]/.test(mod) && /Revisa la fecha de vencimiento/.test(mod) && /cvc\.length < 3/.test(mod) && /Escribe un correo válido/.test(mod));
+  ok('el número no se guarda en ningún lado (ni storage ni consola)', !/(localStorage|sessionStorage)/.test(mod) && !/console\.log/.test(mod));
+  ok('pensado para personas mayores: letra grande, campos de 56px y botón de 62px', /\.mp-campo input\{[^}]*min-height:56px/.test(mod) && /\.mp-btn\{[^}]*min-height:62px/.test(mod) && /\.mp\{[^}]*font-size:1\.08rem/.test(mod));
+  ok('una tarjeta rechazada se dice claro y se ofrece otra forma de pago', /Tu banco no aprobó el pago/.test(mod) && /elige otra forma de pago/.test(mod));
+  ok('si el banco tarda, la página espera y luego dice «estamos confirmando» (no da el pago por hecho)', /esperarResultado/.test(mod) && /'procesando'/.test(mod));
+  ok('la mensualidad pregunta «solo este mes» o «cobro automático» y exige autorización escrita para el automático', /value="unico"/.test(mod) && /value="auto"/.test(mod) && /mp-acepto/.test(mod));
 }
 
 titulo('8. Cobro automático: $125.000 por 3 meses de permanencia (compras hasta el 31 dic) y luego el valor vigente (0233 y 0234)');
 {
   const m3 = leer('../supabase/migrations/0233_wompi_tarifa_cobro_automatico_3_meses.sql').replace(/^\s*--.*$/gm, '');
   const m4 = leer('../supabase/migrations/0234_wompi_tarifa_solo_hasta_31_dic_y_cancelacion_con_permanencia.sql').replace(/^\s*--.*$/gm, '');
-  const mens = leer('../../docs/mensualidad.html');
+  const mod = leer('../../docs/pago-wompi.js');
   const w = leer('../../tumbao-caja/src/wompi.js');
   ok('hay dos ajustes: la tarifa especial (125000) y la permanencia (3 cobros)', /'wompi_tarifa_auto_cop', '125000'/.test(m3) && /'wompi_permanencia_meses', '3'/.test(m3));
   ok('el primer cobro es el MENOR entre la solicitud y la tarifa especial, y solo hasta el 31 de diciembre de 2026', /least\(v_s\.valor_cop/.test(m3) && /<= date ''2026-12-31''/.test(m4));
@@ -275,11 +281,41 @@ titulo('8. Cobro automático: $125.000 por 3 meses de permanencia (compras hasta
   ok('la permanencia solo se guarda si se compró hasta el 31 de diciembre', /permanencia_hasta = case when \(now\(\) at time zone ''America\/Bogota''\)::date <= date ''2026-12-31''/.test(m4));
   ok('la persona debe pagar los 3 cobros: una cancelación solicitada solo se cumple al completar la permanencia', /cancelacion_solicitada_at is not null and \(v_s\.permanencia_hasta is null or v_pagados >= v_min\)/.test(m4) && /wompi_solicitar_cancelacion/.test(m4));
   ok('conserva los permisos (solo el servicio)', !/grant execute[^;]*(anon|authenticated)/.test(m3 + m4) && /revoke all on function public\.wompi_solicitar_cancelacion\(text\) from public, anon, authenticated/.test(m4));
-  ok('la página explica: compra antes del 31 de diciembre, $125.000 por 3 meses de permanencia y luego $140.000 automático', /Compra antes del 31 de diciembre y activa/.test(mens) && /\$125\.000 al mes durante 3 meses/.test(mens) && /Después sigue automáticamente a <b>\$140\.000/.test(mens) && /Acepto una permanencia de 3 meses/.test(mens));
-  ok('la página NO promete avisos por WhatsApp de renovación ni cancelación', !/te avisamos|te escribimos|antes de la fecha del siguiente cobro|renovar o cancelar/i.test(mens.slice(mens.indexOf('id="wompi-bloque"'), mens.indexOf('id="w-pagar"') + 200)));
+  ok('el flujo dice: $125.000 al mes durante 3 meses de permanencia y luego $140.000 automático', /Pagas <b>\$125\.000 al mes durante 3 meses<\/b> y después sigue solo a \$140\.000/.test(mod) && /Acepto una permanencia de 3 meses/.test(mod) && /Recomendado/.test(mod));
+  ok('el flujo NO promete avisos por WhatsApp de renovación ni cancelación', !/te avisamos|te escribimos|antes de la fecha del siguiente cobro|renovar o cancelar/i.test(mod));
   ok('la versión de los términos depende de la fecha (promo hasta el 31 dic) y se guarda', /TERMINOS_PROMO = 'v3-2026-12-perm3-125'/.test(w) && /terminosHoy\(\)/.test(w));
-  ok('el cobro automático solo con tarjeta Visa/Mastercard y a quien aceptó los términos', /acepta/.test(w) && /\^\[45\]/.test(mens));
+  ok('el cobro automático solo con tarjeta Visa/Mastercard y a quien aceptó los términos', /acepta/.test(w) && /\^\[45\]/.test(mod));
 }
+
+titulo('8b. Tiqueteras y cobro único con tarjeta (0236)');
+{
+  const m = leer('../supabase/migrations/0236_wompi_tiqueteras_y_cobro_con_tarjeta.sql').replace(/^\s*--.*$/gm, '');
+  ok('un cobro puede ser de una tiquetera y su valor sale de la tiquetera, nunca del navegador', /tiquetera_id bigint references public\.tiqueteras\(id\)/.test(m) && /v_t\.precio_cop/.test(m) && !/p_valor/.test(m));
+  ok('al aprobarse queda confirmada (si estaba pendiente) y si ya no lo estaba se avisa a recepción', /update tiqueteras set estado = ''confirmada''/.test(m) && /and estado = ''pendiente_pago''/.test(m) && /Pago Wompi de una tiquetera que no estaba esperando pago/.test(m));
+  ok('conserva los permisos (solo el servicio)', !/grant execute[^;]*(anon|authenticated)/.test(m) && /revoke all on function public\.wompi_iniciar_tiquetera\(text\) from public, anon, authenticated/.test(m));
+  const REF = 'tum-261212-aaaaaaaaaa', TOK = 'tok_test_1234abcd';
+  const w = { '/merchants/info': { cuerpo: { data: { presigned_acceptance: { acceptance_token: 'acc_1' }, presigned_personal_data_auth: { acceptance_token: 'per_1' } } } },
+              '/transactions': { cuerpo: { data: { id: 'tx-9', status: 'APPROVED' } } } };
+  const t = await llamar({ ruta: '/tumbao/pago/wompi/iniciar', cuerpo: { codigo: 'ABC123', valor_cop: 1 }, rpcs: { wompi_iniciar_tiquetera: { ok: true, referencia: REF, valor_cop: 52000, nombre: 'Ana' } } });
+  ok('iniciar con el código de una tiquetera llama a la función de tiqueteras y firma el valor de la base', t.llamadas.some(x => x.fn === 'wompi_iniciar_tiquetera' && x.b.p_codigo === 'ABC123') && !t.llamadas.some(x => x.fn === 'wompi_iniciar') && t.d.centavos === 5200000);
+  const c = await llamar({ ruta: '/tumbao/pago/wompi/tarjeta', cuerpo: { referencia: REF, token: TOK, correo: 'Ana@Ejemplo.com', valor_cop: 1, amount_in_cents: 1 }, wompi: w,
+    rpcs: { wompi_cobro_info: { ok: true, valor_cop: 52000, estado: 'creado', tipo: 'unico' } } });
+  const tx = c.llamadas.find(x => x.ruta === '/transactions');
+  ok('el cobro con tarjeta usa el valor de la base (no el del navegador), va firmado y no es recurrente', tx && tx.b.amount_in_cents === 5200000 && tx.b.currency === 'COP' && !('recurrent' in tx.b)
+     && tx.b.signature === await firmaIntegridad(REF, 5200000, 'COP', 'test_integrity_abc') && tx.b.payment_method.type === 'CARD' && tx.b.payment_method.token === TOK && tx.b.customer_email === 'ana@ejemplo.com');
+  ok('responde el estado que dijo Wompi', c.st === 200 && c.d.estado === 'APPROVED');
+  const ya = await llamar({ ruta: '/tumbao/pago/wompi/tarjeta', cuerpo: { referencia: REF, token: TOK, correo: 'a@b.co' }, wompi: w, rpcs: { wompi_cobro_info: { ok: true, valor_cop: 52000, estado: 'aprobado', tipo: 'unico' } } });
+  ok('un cobro que ya no está «creado» no se vuelve a cobrar', ya.st === 400 && !ya.llamadas.some(x => x.ruta === '/transactions'));
+  const rec = await llamar({ ruta: '/tumbao/pago/wompi/tarjeta', cuerpo: { referencia: REF, token: TOK, correo: 'a@b.co' }, wompi: w, rpcs: { wompi_cobro_info: { ok: true, valor_cop: 125000, estado: 'creado', tipo: 'primero' } } });
+  ok('el cobro único con tarjeta no sirve para abrir una suscripción por la puerta de atrás', rec.st === 400 && !rec.llamadas.some(x => x.ruta === '/transactions'));
+  const malo = await llamar({ ruta: '/tumbao/pago/wompi/tarjeta', cuerpo: { referencia: REF, token: 'no es un token', correo: 'a@b.co' }, wompi: w });
+  ok('datos con forma rara se rechazan antes de llamar a Wompi', malo.st === 400 && !malo.llamadas.some(x => x.tipo === 'wompi'));
+  const off = await llamar({ ruta: '/tumbao/pago/wompi/tarjeta', cuerpo: { referencia: REF, token: TOK, correo: 'a@b.co' }, cfg: { activo: false } });
+  ok('con Wompi apagado: 503', off.st === 503);
+  const e = await llamar({ ruta: '/tumbao/pago/wompi/estado?ref=' + REF, metodo: 'GET', rpcs: { wompi_cobro_info: { ok: true, valor_cop: 52000, estado: 'aprobado', tipo: 'unico', solicitud_id: 'x', tiquetera_id: 7 } } });
+  ok('el estado de un pago solo dice «aprobado/pendiente…», nada más', e.d.ok === true && e.d.estado === 'aprobado' && Object.keys(e.d).sort().join() === 'estado,ok');
+}
+
 
 titulo('9. Admin: ver y cancelar el cobro automático (0235)');
 {
@@ -294,4 +330,5 @@ titulo('9. Admin: ver y cancelar el cobro automático (0235)');
   ok('el panel de mensualidad lista las suscripciones, pide confirmar antes de cancelar y explica la permanencia', /id="mens-wompi"/.test(adm) && /alWorker\('wompi\/suscripciones'\)/.test(adm) && /alWorker\('wompi\/cancelar'/.test(adm) && /confirm\(`¿Cancelar el cobro automático/.test(adm) && /completarla y después se detiene/.test(adm));
 }
 
+console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
 process.exit(fallos ? 1 : 0);

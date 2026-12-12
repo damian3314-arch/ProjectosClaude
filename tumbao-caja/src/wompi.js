@@ -140,6 +140,24 @@ export async function cobrarConFuente(env, base, { referencia, valorCop, correo,
   return { id: d.id, estado: d.status };
 }
 
+/** Cobro único con una tarjeta tokenizada en el navegador (sin guardar la tarjeta ni cobrar de nuevo después). */
+export async function cobrarConTarjeta(env, base, { referencia, valorCop, correo, token }) {
+  const centavos = Math.round(valorCop * 100);
+  const acc = await tokensDeAceptacion(env, base);
+  const r = await api(base, '/transactions', {
+    metodo: 'POST', llave: env.WOMPI_PRIVATE_KEY,
+    cuerpo: {
+      ...acc,
+      amount_in_cents: centavos, currency: 'COP', customer_email: correo, reference: referencia,
+      signature: await firmaIntegridad(referencia, centavos, 'COP', env.WOMPI_INTEGRITY_SECRET),
+      payment_method: { type: 'CARD', token, installments: 1 },
+    },
+  });
+  const d = r.json && r.json.data;
+  if (!(r.status >= 200 && r.status < 300) || !d) throw new Error(`wompi tarjeta ${r.status}`);
+  return { id: d.id, estado: d.status };
+}
+
 // v3 (12 dic 2026): hasta el 31 de diciembre de 2026, tarifa especial de $125.000 por 3 cobros de permanencia obligatoria y después el valor vigente
 // automático; desde el 1 de enero de 2027, cobro automático al valor vigente. Cambia si cambia el texto de la página.
 const TERMINOS_PROMO = 'v3-2026-12-perm3-125';
@@ -162,11 +180,14 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
     const cfg = await rpc(env, 'wompi_config', {}).catch(() => null);
     const disp = disponible(env, cfg);
     if (!disp.activo) return json({ ok: false, error: 'WOMPI_APAGADO', mensaje: 'El pago con tarjeta, PSE o Nequi todavía no está disponible.' }, 503, origen);
+    const codigoTiq = txt(b.codigo, 20);
     const id = txt(b.id, 40);
-    if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, error: 'ID_INVALIDO' }, 400, origen);
-    const auto = b.auto === true || b.auto === 'true';
+    if (!codigoTiq && !/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, error: 'ID_INVALIDO' }, 400, origen);
+    const auto = !codigoTiq && (b.auto === true || b.auto === 'true');
     if (auto && !disp.recurrente) return json({ ok: false, error: 'RECURRENTE_APAGADO', mensaje: 'El cobro automático todavía no está disponible.' }, 503, origen);
-    const r = await rpc(env, 'wompi_iniciar', { p_solicitud: id, p_tipo: auto ? 'primero' : 'unico' });
+    const r = codigoTiq
+      ? await rpc(env, 'wompi_iniciar_tiquetera', { p_codigo: codigoTiq })
+      : await rpc(env, 'wompi_iniciar', { p_solicitud: id, p_tipo: auto ? 'primero' : 'unico' });
     if (!r || !r.ok) return json({ ok: false, error: (r && r.error) || 'desconocido', mensaje: (r && r.mensaje) || 'No pudimos iniciar el pago.' }, 400, origen);
     const centavos = Math.round(r.valor_cop * 100);
     return json({
@@ -174,6 +195,36 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
       firma: await firmaIntegridad(r.referencia, centavos, 'COP', env.WOMPI_INTEGRITY_SECRET),
       public_key: env.WOMPI_PUBLIC_KEY, auto, terminos: terminosHoy(),
     }, 200, origen);
+  }
+
+  // Cobro único con tarjeta desde la página (mensualidad o tiquetera): el navegador manda el token de la tarjeta; el valor sale de la base.
+  if (ruta === '/tumbao/pago/wompi/tarjeta' && metodo === 'POST') {
+    const cfg = await rpc(env, 'wompi_config', {}).catch(() => null);
+    const disp = disponible(env, cfg);
+    if (!disp.activo) return json({ ok: false, error: 'WOMPI_APAGADO', mensaje: 'El pago con tarjeta todavía no está disponible.' }, 503, origen);
+    const referencia = txt(b.referencia, 60), token = txt(b.token, 120), correo = txt(b.correo, 120).toLowerCase();
+    if (!/^tum-[0-9]{6}-[0-9a-f]{10}$/.test(referencia) || !/^tok_(test|prod)_[A-Za-z0-9_]+$/.test(token) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) {
+      return json({ ok: false, error: 'DATOS_INVALIDOS', mensaje: 'Revisa tu correo y los datos de la tarjeta.' }, 400, origen);
+    }
+    const info = await rpc(env, 'wompi_cobro_info', { p_referencia: referencia }).catch(() => null);
+    if (!info || !info.ok || info.tipo !== 'unico' || info.estado !== 'creado') {
+      return json({ ok: false, error: 'COBRO_INVALIDO', mensaje: 'Este pago ya no se puede hacer. Vuelve a empezar.' }, 400, origen);
+    }
+    try {
+      const tx = await cobrarConTarjeta(env, urlBase(disp.ambiente), { referencia, valorCop: info.valor_cop, correo, token });
+      return json({ ok: true, estado: tx.estado, transaccion: tx.id }, 200, origen);
+    } catch (e) {
+      console.log('wompi tarjeta', e && e.message);
+      return json({ ok: false, error: 'FALLA', mensaje: 'No pudimos completar el pago. No se te cobró nada; inténtalo de nuevo o elige otra forma de pago.' }, 502, origen);
+    }
+  }
+
+  // Cómo va un pago (para que la página muestre «aprobado» sin recargar). Solo dice el estado de esa referencia.
+  if (ruta === '/tumbao/pago/wompi/estado' && metodo === 'GET') {
+    const referencia = txt(new URL(request.url).searchParams.get('ref') || '', 60);
+    if (!/^tum-[0-9]{6}-[0-9a-f]{10}$/.test(referencia)) return json({ ok: false, error: 'DATOS_INVALIDOS' }, 400, origen);
+    const info = await rpc(env, 'wompi_cobro_info', { p_referencia: referencia }).catch(() => null);
+    return json({ ok: !!(info && info.ok), estado: info && info.estado }, 200, origen);
   }
 
   // La persona autorizó el cobro automático y el widget de Wompi devolvió el token de su tarjeta.
