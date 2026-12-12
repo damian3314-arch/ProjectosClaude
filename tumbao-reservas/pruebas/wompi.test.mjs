@@ -139,7 +139,7 @@ async function llamar({ ruta, metodo = 'POST', cuerpo, cabeceras = {}, cfg = { a
      fuente && fuente.cab.Authorization === 'Bearer prv_test_abc' && fuente.b.type === 'CARD' && fuente.b.token === TOK
      && fuente.b.acceptance_token === 'acc_1' && fuente.b.accept_personal_auth === 'per_1' && fuente.b.customer_email === 'laura@ejemplo.com');
   ok('guarda la suscripción con la fuente que devolvió Wompi, la IP y la versión de los términos (no lo que mande el navegador)',
-     sus && sus.b.p_payment_source_id === 3891 && sus.b.p_ip === '203.0.113.5' && /^v2-/.test(sus.b.p_terminos) && sus.b.p_metodo === 'CARD');
+     sus && sus.b.p_payment_source_id === 3891 && sus.b.p_ip === '203.0.113.5' && /^v3-/.test(sus.b.p_terminos) && sus.b.p_metodo === 'CARD');
   ok('el primer cobro usa la fuente, es recurrente, va firmado y el monto sale de la base (12.500.000 centavos)',
      tx && tx.b.payment_source_id === 3891 && tx.b.recurrent === true && tx.b.amount_in_cents === 12500000 && tx.b.currency === 'COP'
      && tx.b.reference === REF && tx.b.signature === await firmaIntegridad(REF, 12500000, 'COP', 'test_integrity_abc') && tx.cab.Authorization === 'Bearer prv_test_abc');
@@ -246,7 +246,7 @@ titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
      && /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(leer('../../docs/2027.html')));
   ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor', /id="wompi-bloque" hidden/.test(mens) && /bloque\.hidden = !wompiCfg/.test(mens));
   ok('la casilla del cobro automático solo aparece si el servidor lo declara y el adaptador de tarjeta existe', /\$\('#w-auto-fila'\)\.hidden = !\(wompiCfg && wompiCfg\.recurrente && typeof window\.tumbaoTokenizarTarjeta === 'function'\)/.test(mens));
-  ok('el cobro automático exige correo válido y la autorización marcada, y el texto dice cómo cancelar', /w-terminos/.test(mens) && /puedo cancelar cuando quiera/ && /Para cancelar escribo por WhatsApp/.test(mens) && /Para el cobro automático hay que aceptar la autorización/.test(mens));
+  ok('el cobro automático exige correo válido y la autorización marcada, y el texto dice cómo se cancela (la persona lo solicita)', /w-terminos/.test(mens) && /hasta que yo solicite cancelar escribiendo a Tumbao/.test(mens) && /Para el cobro automático hay que aceptar la autorización/.test(mens));
   ok('el pago único va al Web Checkout de Wompi con la firma del servidor, y el navegador solo manda el id de la solicitud', /checkout\.wompi\.co\/p\//.test(mens) && /'signature:integrity': d\.firma/.test(mens) && /JSON\.stringify\(\{ id: solicitud\.id, auto \}\)/.test(mens));
   ok('al volver de Wompi se explica qué sigue sin dar el pago por hecho', /pintarWompiProcesando\(\)/.test(mens) && /Estamos confirmando tu pago/.test(mens));
   ok('el pago por transferencia de siempre sigue intacto', /id="btn-pague"/.test(mens) && /Transfiere exactamente este valor/.test(mens));
@@ -263,20 +263,22 @@ titulo('7. El formulario de tarjeta (cobro automático)');
   ok('es un diálogo accesible: autocomplete de tarjeta, tamaño 16px, Esc cancela', /autocomplete="cc-number"/.test(mens) && /autocomplete="cc-csc"/.test(mens) && /font-size:16px/.test(mens) && /addEventListener\('cancel'/.test(mens));
 }
 
-titulo('8. Cobro automático con tarifa especial de $125.000 por 3 meses (0233)');
+titulo('8. Cobro automático: $125.000 por 3 meses de permanencia (compras hasta el 31 dic) y luego el valor vigente (0233 y 0234)');
 {
-  const m = leer('../supabase/migrations/0233_wompi_tarifa_cobro_automatico_3_meses.sql').replace(/^\s*--.*$/gm, '');
+  const m3 = leer('../supabase/migrations/0233_wompi_tarifa_cobro_automatico_3_meses.sql').replace(/^\s*--.*$/gm, '');
+  const m4 = leer('../supabase/migrations/0234_wompi_tarifa_solo_hasta_31_dic_y_cancelacion_con_permanencia.sql').replace(/^\s*--.*$/gm, '');
   const mens = leer('../../docs/mensualidad.html');
   const w = leer('../../tumbao-caja/src/wompi.js');
-  ok('hay dos ajustes: la tarifa especial (125000) y la permanencia (3 cobros)', /'wompi_tarifa_auto_cop', '125000'/.test(m) && /'wompi_permanencia_meses', '3'/.test(m));
-  ok('el primer cobro de la suscripción es el MENOR entre la solicitud y la tarifa especial (nunca sube el valor)', /least\(v_s\.valor_cop, coalesce\(nullif\(\(select valor from ajustes where clave = ''wompi_tarifa_auto_cop''\)/.test(m));
-  ok('mientras lleve menos de 3 cobros aprobados cobra la tarifa especial; después, la mensualidad vigente', /v_pagados < v_min then v_valor := v_tarifa/.test(m) && /mensualidad_valor_cop/.test(m) && /estado = 'aprobado'/.test(m));
-  ok('al aprobarse el primer cobro la solicitud queda con ese valor y la suscripción guarda hasta cuándo dura la permanencia', /update mensualidad_solicitudes set valor_cop = v_c\.valor_cop/.test(m) && /permanencia_hasta = /.test(m));
-  ok('conserva los permisos (solo el servicio): no se vuelve a abrir al público', !/grant execute[^;]*(anon|authenticated)/.test(m));
-  ok('la página dice con todas las letras: $125.000, 3 meses de permanencia mínima, qué pasa después ($140.000 vigente) y que cancelar antes pierde la tarifa',
-     /\$125\.000 al mes durante 3 meses/.test(mens) && /permanencia mínima de\s+3 meses/.test(mens) && /desde el 1 de enero de 2027, \$140\.000/.test(mens) && /pierdo la tarifa especial/.test(mens));
-  ok('la versión de los términos que se guarda cambió con el texto (v2)', /TERMINOS = 'v2-2026-12-perm3'/.test(w));
-  ok('el cobro automático solo con tarjeta (Visa/Mastercard) y a quien aceptó los términos', /accept|acepta/.test(w) && /\^\[45\]/.test(mens));
+  ok('hay dos ajustes: la tarifa especial (125000) y la permanencia (3 cobros)', /'wompi_tarifa_auto_cop', '125000'/.test(m3) && /'wompi_permanencia_meses', '3'/.test(m3));
+  ok('el primer cobro es el MENOR entre la solicitud y la tarifa especial, y solo hasta el 31 de diciembre de 2026', /least\(v_s\.valor_cop/.test(m3) && /<= date ''2026-12-31''/.test(m4));
+  ok('mientras lleve menos de 3 cobros aprobados (y tenga permanencia) cobra la tarifa especial; después, la mensualidad vigente', /v_s\.permanencia_hasta is not null and v_pagados < v_min then v_valor := v_tarifa/.test(m4) && /mensualidad_valor_cop/.test(m3));
+  ok('la permanencia solo se guarda si se compró hasta el 31 de diciembre', /permanencia_hasta = case when \(now\(\) at time zone ''America\/Bogota''\)::date <= date ''2026-12-31''/.test(m4));
+  ok('la persona debe pagar los 3 cobros: una cancelación solicitada solo se cumple al completar la permanencia', /cancelacion_solicitada_at is not null and \(v_s\.permanencia_hasta is null or v_pagados >= v_min\)/.test(m4) && /wompi_solicitar_cancelacion/.test(m4));
+  ok('conserva los permisos (solo el servicio)', !/grant execute[^;]*(anon|authenticated)/.test(m3 + m4) && /revoke all on function public\.wompi_solicitar_cancelacion\(text\) from public, anon, authenticated/.test(m4));
+  ok('la página explica: compra antes del 31 de diciembre, $125.000 por 3 meses de permanencia y luego $140.000 automático', /Compra antes del 31 de diciembre y activa/.test(mens) && /\$125\.000 al mes durante 3 meses/.test(mens) && /Después sigue automáticamente a <b>\$140\.000/.test(mens) && /Acepto una permanencia de 3 meses/.test(mens));
+  ok('la página NO promete avisos por WhatsApp de renovación ni cancelación', !/te avisamos|te escribimos|antes de la fecha del siguiente cobro|renovar o cancelar/i.test(mens.slice(mens.indexOf('id="wompi-bloque"'), mens.indexOf('id="w-pagar"') + 200)));
+  ok('la versión de los términos depende de la fecha (promo hasta el 31 dic) y se guarda', /TERMINOS_PROMO = 'v3-2026-12-perm3-125'/.test(w) && /terminosHoy\(\)/.test(w));
+  ok('el cobro automático solo con tarjeta Visa/Mastercard y a quien aceptó los términos', /acepta/.test(w) && /\^\[45\]/.test(mens));
 }
 
 process.exit(fallos ? 1 : 0);

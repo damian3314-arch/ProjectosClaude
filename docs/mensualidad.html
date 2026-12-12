@@ -1210,22 +1210,19 @@ const CONFIG = {
     <h3>Paga con tarjeta, PSE o Nequi</h3>
     <p class="hint">Pago seguro con Wompi (Bancolombia). Tu plan queda en marcha apenas se confirma el pago.</p>
     <div class="wompi-oferta" id="w-oferta" hidden>
-      <p class="wompi-oferta-t">Olvídate de pagar cada mes 💳</p>
-      <p class="wompi-oferta-d">Activa el <b>cobro automático</b> con tu tarjeta y paga <b>$125.000 al mes durante 3 meses</b><span id="w-oferta-2027"></span>. Es la tarifa especial del cobro automático: permanencia mínima de 3 meses.</p>
+      <p class="wompi-oferta-t">Pon tu tarjeta y olvídate de pagar cada mes 💳</p>
+      <p class="wompi-oferta-d" id="w-oferta-d"></p>
     </div>
     <label class="wompi-auto" id="w-auto-fila" hidden>
       <input type="checkbox" id="w-auto">
-      <span>Quiero el <b>cobro automático</b>: <b>$125.000 al mes por 3 meses</b> (permanencia mínima de 3 meses), sin acordarme de renovar.</span>
+      <span id="w-auto-txt">Quiero el <b>cobro automático</b> con mi tarjeta.</span>
     </label>
     <div class="wompi-auto-detalle" id="w-auto-detalle" hidden>
       <label for="w-correo">Tu correo (Wompi te manda el comprobante)</label>
       <input id="w-correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" maxlength="120">
       <label class="wompi-auto" style="margin-top:.7rem">
         <input type="checkbox" id="w-terminos">
-        <span>Autorizo a Tumbao a cobrar cada mes, en mi tarjeta Visa o Mastercard, la mensualidad mientras mi plan siga activo. Durante una permanencia mínima de
-          3 meses (3 cobros) el valor es de <b>$125.000</b> al mes. Después de los 3 meses el cobro pasa al valor vigente de la mensualidad
-          (desde el 1 de enero de 2027, $140.000) y puedo cancelar cuando quiera. Si cancelo antes de completar los 3 meses, pierdo la tarifa especial.
-          Para cancelar escribo por WhatsApp antes de la fecha del siguiente cobro: ese ciclo no se cobra.</span>
+        <span id="w-terminos-txt"></span>
       </label>
     </div>
     <button class="btn" type="button" id="w-pagar">Pagar con Wompi</button>
@@ -1850,7 +1847,18 @@ const CONFIG = {
     bloque.hidden = !wompiCfg;
     $('#w-auto-fila').hidden = !(wompiCfg && wompiCfg.recurrente && typeof window.tumbaoTokenizarTarjeta === 'function');
     $('#w-oferta').hidden = $('#w-auto-fila').hidden;
-    if (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00')) $('#w-oferta-2027').textContent = ' (en vez de $140.000)';
+    // Hasta el 31 de diciembre de 2026: tarifa especial de $125.000 por 3 meses de permanencia (y luego el valor vigente, solo). Después: cobro
+    // automático al valor vigente, sin permanencia.
+    const promo = Date.now() < Date.parse('2027-01-01T00:00:00-05:00');
+    $('#w-oferta-d').innerHTML = promo
+      ? 'Compra antes del 31 de diciembre y activa el <b>cobro automático</b>: pagas <b>$125.000 al mes durante 3 meses</b> (permanencia de 3 meses). Después sigue automáticamente a <b>$140.000</b> al mes.'
+      : 'Activa el <b>cobro automático</b> y tu mensualidad se paga sola cada mes con tu tarjeta.';
+    $('#w-auto-txt').innerHTML = promo
+      ? 'Quiero el <b>cobro automático</b>: <b>$125.000 al mes por 3 meses</b> (permanencia de 3 meses) y luego $140.000 al mes.'
+      : 'Quiero el <b>cobro automático</b> de mi mensualidad con mi tarjeta.';
+    $('#w-terminos-txt').textContent = promo
+      ? 'Autorizo a Tumbao a cobrar cada mes en mi tarjeta Visa o Mastercard. Acepto una permanencia de 3 meses, en los que pago $125.000 al mes. Después de los 3 meses el cobro sigue automáticamente al valor vigente de la mensualidad ($140.000) cada mes, hasta que yo solicite cancelar escribiendo a Tumbao; la cancelación aplica al terminar el periodo ya pagado.'
+      : 'Autorizo a Tumbao a cobrar cada mes en mi tarjeta Visa o Mastercard el valor vigente de la mensualidad. El cobro sigue automáticamente hasta que yo solicite cancelar escribiendo a Tumbao; la cancelación aplica al terminar el periodo ya pagado.';
     if ($('#w-auto-fila').hidden) { $('#w-auto').checked = false; $('#w-auto-detalle').hidden = true; }
   }
 
@@ -1903,7 +1911,7 @@ const CONFIG = {
     $('#final').innerHTML =
       `<div class="tick">${icono('check')}</div>
        <h2>Estamos confirmando tu pago</h2>
-       <p>Wompi nos avisa en cuanto se aprueba. Te escribimos por WhatsApp para activarte la mensualidad.</p>
+       <p>Wompi nos avisa en cuanto se aprueba y tu mensualidad queda activa.</p>
        <p>Si algo no sale bien, no se te cobra: escríbenos y lo resolvemos.</p>`;
     $('#wa').textContent = 'Escribirnos por WhatsApp';
     $('#wa').href = waUrl('Hola Tumbao, pagué mi mensualidad con Wompi y quiero confirmar que quedó activa.');

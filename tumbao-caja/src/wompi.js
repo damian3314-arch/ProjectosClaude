@@ -140,9 +140,11 @@ export async function cobrarConFuente(env, base, { referencia, valorCop, correo,
   return { id: d.id, estado: d.status };
 }
 
-// v2 (12 dic 2026): tarifa especial de $125.000 por 3 meses de permanencia mínima; después, la mensualidad vigente. Cambia si cambia el texto de la página.
-const TERMINOS = 'v2-2026-12-perm3';
-export const VERSION_TERMINOS = TERMINOS;
+// v3 (12 dic 2026): hasta el 31 de diciembre de 2026, tarifa especial de $125.000 por 3 cobros de permanencia obligatoria y después el valor vigente
+// automático; desde el 1 de enero de 2027, cobro automático al valor vigente. Cambia si cambia el texto de la página.
+const TERMINOS_PROMO = 'v3-2026-12-perm3-125';
+const terminosHoy = () => (Date.now() < Date.parse('2027-01-01T00:00:00-05:00') ? TERMINOS_PROMO : 'v3-auto-vigente');
+export const VERSION_TERMINOS = TERMINOS_PROMO;
 
 /**
  * Las rutas de Wompi que cuelgan de /tumbao/pago/wompi/*. Devuelve null si la ruta no es de aquí.
@@ -153,7 +155,7 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
   if (ruta === '/tumbao/pago/wompi/config' && metodo === 'GET') {
     const cfg = await rpc(env, 'wompi_config', {}).catch(() => null);
     const disp = disponible(env, cfg);
-    return json({ ok: true, ...disp, ...(disp.activo ? { public_key: env.WOMPI_PUBLIC_KEY, terminos: TERMINOS } : {}) }, 200, origen);
+    return json({ ok: true, ...disp, ...(disp.activo ? { public_key: env.WOMPI_PUBLIC_KEY, terminos: terminosHoy() } : {}) }, 200, origen);
   }
 
   if (ruta === '/tumbao/pago/wompi/iniciar' && metodo === 'POST') {
@@ -170,7 +172,7 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
     return json({
       ok: true, referencia: r.referencia, valor_cop: r.valor_cop, centavos, moneda: 'COP',
       firma: await firmaIntegridad(r.referencia, centavos, 'COP', env.WOMPI_INTEGRITY_SECRET),
-      public_key: env.WOMPI_PUBLIC_KEY, auto, terminos: TERMINOS,
+      public_key: env.WOMPI_PUBLIC_KEY, auto, terminos: terminosHoy(),
     }, 200, origen);
   }
 
@@ -189,7 +191,7 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
       const f = await crearFuente(env, base, { token, correo });
       const s = await rpc(env, 'wompi_suscribir', {
         p_referencia: referencia, p_payment_source_id: f.id, p_metodo: 'CARD', p_correo: correo,
-        p_ip: request.headers.get('CF-Connecting-IP') || '', p_terminos: TERMINOS,
+        p_ip: request.headers.get('CF-Connecting-IP') || '', p_terminos: terminosHoy(),
       });
       if (!s || !s.ok) return json({ ok: false, error: (s && s.error) || 'desconocido', mensaje: 'No pudimos guardar tu autorización. Escríbenos por WhatsApp.' }, 400, origen);
       const tx = await cobrarConFuente(env, base, { referencia, valorCop: s.valor_cop, correo, fuenteId: f.id, acc: f.acc });
