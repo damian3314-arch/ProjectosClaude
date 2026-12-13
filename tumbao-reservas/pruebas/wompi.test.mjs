@@ -317,6 +317,16 @@ titulo('8b. Tiqueteras y cobro único con tarjeta (0236)');
 }
 
 
+titulo('8c. Camiseta con Wompi: el Worker (0237)');
+{
+  const REF = 'tum-261213-cccccccccc';
+  const r = await llamar({ ruta: '/tumbao/pago/wompi/iniciar', cuerpo: { camiseta: 'CAM123', valor_cop: 1, total: 1 }, rpcs: { wompi_iniciar_camiseta: { ok: true, referencia: REF, valor_cop: 65000, nombre: 'Ana' } } });
+  ok('iniciar con el código de un pedido de camiseta llama a su función y firma el valor de la base (nunca el del navegador)', r.llamadas.some(x => x.fn === 'wompi_iniciar_camiseta' && x.b.p_codigo === 'CAM123')
+     && !r.llamadas.some(x => x.fn === 'wompi_iniciar' || x.fn === 'wompi_iniciar_tiquetera') && r.d.centavos === 6500000 && r.d.firma === await firmaIntegridad(REF, 6500000, 'COP', 'test_integrity_abc'));
+  const auto = await llamar({ ruta: '/tumbao/pago/wompi/iniciar', cuerpo: { camiseta: 'CAM123', auto: true }, rpcs: { wompi_iniciar_camiseta: { ok: true, referencia: REF, valor_cop: 65000 } } });
+  ok('una camiseta nunca se abre como cobro automático', auto.llamadas.some(x => x.fn === 'wompi_iniciar_camiseta') && !auto.llamadas.some(x => x.fn === 'wompi_iniciar'));
+}
+
 titulo('9. Admin: ver y cancelar el cobro automático (0235)');
 {
   const m = leer('../supabase/migrations/0235_admin_wompi_suscripciones_y_cancelar.sql').replace(/^\s*--.*$/gm, '');
