@@ -180,14 +180,17 @@ export async function rutaPagina(request, env, ruta, metodo, b, origen, d) {
     const cfg = await rpc(env, 'wompi_config', {}).catch(() => null);
     const disp = disponible(env, cfg);
     if (!disp.activo) return json({ ok: false, error: 'WOMPI_APAGADO', mensaje: 'El pago con tarjeta, PSE o Nequi todavía no está disponible.' }, 503, origen);
-    const codigoTiq = txt(b.codigo, 20);
+    const codigoTiq = txt(b.codigo, 20);       // tiquetera
+    const codigoCam = txt(b.camiseta, 20);     // pedido de la camiseta (0237)
     const id = txt(b.id, 40);
-    if (!codigoTiq && !/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, error: 'ID_INVALIDO' }, 400, origen);
-    const auto = !codigoTiq && (b.auto === true || b.auto === 'true');
+    if (!codigoTiq && !codigoCam && !/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, error: 'ID_INVALIDO' }, 400, origen);
+    const auto = !codigoTiq && !codigoCam && (b.auto === true || b.auto === 'true');
     if (auto && !disp.recurrente) return json({ ok: false, error: 'RECURRENTE_APAGADO', mensaje: 'El cobro automático todavía no está disponible.' }, 503, origen);
-    const r = codigoTiq
-      ? await rpc(env, 'wompi_iniciar_tiquetera', { p_codigo: codigoTiq })
-      : await rpc(env, 'wompi_iniciar', { p_solicitud: id, p_tipo: auto ? 'primero' : 'unico' });
+    const r = codigoCam
+      ? await rpc(env, 'wompi_iniciar_camiseta', { p_codigo: codigoCam })
+      : codigoTiq
+        ? await rpc(env, 'wompi_iniciar_tiquetera', { p_codigo: codigoTiq })
+        : await rpc(env, 'wompi_iniciar', { p_solicitud: id, p_tipo: auto ? 'primero' : 'unico' });
     if (!r || !r.ok) return json({ ok: false, error: (r && r.error) || 'desconocido', mensaje: (r && r.mensaje) || 'No pudimos iniciar el pago.' }, 400, origen);
     const centavos = Math.round(r.valor_cop * 100);
     return json({
