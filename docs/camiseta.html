@@ -526,7 +526,7 @@
           <div class="pills"><span>Nombre incluido</span><span>Pagas aquí</span><span>Llega a finales de enero</span></div>
           <div class="plan">
             <h4>¿Ya bailas en Tumbao?</h4>
-            <p>Con mensualidad o tiquetera vigente, tu kit sale <b><span id="dto-n">15</span> % más barato</b>.</p>
+            <p>Con mensualidad vigente, tu kit sale <b><span id="dto-n">15</span> % más barato</b>.</p>
             <div class="opts" id="opts" role="radiogroup" aria-label="Tu plan"></div>
             <div class="empuja" id="empuja" hidden></div>
           </div>
@@ -700,7 +700,7 @@ function pintaKits(){
   CONFIG.KITS.forEach(function(k){
     var l = document.createElement('label'); l.className = 'kitc';
     l.innerHTML = (k.sello ? '<span class="sello-k">' + k.sello + '</span>' : '') +
-      '<em class="dtag">−' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % con plan</em><input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
+      '<em class="dtag">−' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % con mensualidad</em><input type="radio" name="kit" value="' + k.id + '"' + (k.id === estado.kit ? ' checked' : '') + '>' +
       '<span class="ico">' + k.iconos.map(function(i){ return ICO[i]; }).join('') + '</span>' +
       '<span><h4>' + k.nombre + '</h4><p class="inc">' + k.incluye + '</p></span>' +
       '<span class="pr"><b data-p="' + k.id + '"></b><s data-s="' + k.id + '" hidden></s></span>';
@@ -719,8 +719,8 @@ pintaKits();
 /* ── plan ── */
 var PLANES = [
   { id: 'ninguno',   t: 'Todavía no',             d: 'Pago el precio normal' },
-  { id: 'activo',    t: 'Sí, tengo plan vigente', d: 'Lo comprobamos con tu celular', tag: true },
-  { id: 'comprando', t: 'Voy a sacar mi plan',    d: 'Sácalo primero y vuelve a apartar', tag: true }
+  { id: 'activo',    t: 'Sí, tengo mensualidad', d: 'Lo comprobamos con tu celular', tag: true },
+  { id: 'comprando', t: 'Voy a sacar mi mensualidad', d: 'Sácala primero y vuelve a apartar', tag: true }
 ];
 PLANES.forEach(function(p){
   var l = document.createElement('label'); l.className = 'opt';
@@ -754,9 +754,9 @@ function pintar(){
   $('#rs-tot').textContent = pesos(total);
   ['#vista-d', '#vista-m'].forEach(function(s){ $(s).classList.toggle('t', !!k.toalla); $(s).classList.toggle('m', !!k.termo); });
 
-  var em = $('#empuja'), btns = '<div class="ir"><a class="btn lima" href="' + enl(CONFIG.PLANES_URL.mensualidad) + '">Mensualidad · ' + pesos(CONFIG.PRECIO_PLAN.mensualidad) + '</a><a class="btn borde" href="' + enl(CONFIG.PLANES_URL.tiquetera) + '">Tiquetera de 8 · ' + pesos(CONFIG.PRECIO_PLAN.tiquetera) + '</a></div>';
-  if (estado.plan === 'ninguno') { em.hidden = false; em.innerHTML = 'Con un plan, este kit te sale <b>' + pesos(conDescuento(k.precio)) + '</b>: ahorras <b>' + pesos(k.precio - conDescuento(k.precio)) + '</b> y empiezas el año bailando.' + btns; }
-  else if (estado.plan === 'comprando') { em.hidden = false; em.innerHTML = 'Saca tu plan primero y luego vuelve aquí: el descuento se aplica cuando tu plan ya está vigente.' + btns; }
+  var em = $('#empuja'), btns = '<div class="ir"><a class="btn lima" href="' + enl(CONFIG.PLANES_URL.mensualidad) + '">Mensualidad · ' + pesos(CONFIG.PRECIO_PLAN.mensualidad) + '</a></div>';
+  if (estado.plan === 'ninguno') { em.hidden = false; em.innerHTML = 'Con mensualidad, este kit te sale <b>' + pesos(conDescuento(k.precio)) + '</b>: ahorras <b>' + pesos(k.precio - conDescuento(k.precio)) + '</b> y empiezas el año bailando.' + btns; }
+  else if (estado.plan === 'comprando') { em.hidden = false; em.innerHTML = 'Saca tu mensualidad primero y luego vuelve aquí: el descuento se aplica cuando tu mensualidad ya está vigente.' + btns; }
   else em.hidden = true;
 
   document.body.classList.toggle('dto', estado.plan !== 'ninguno'); // pestaña -15 % se ve cuando aún no eligió plan
@@ -833,7 +833,7 @@ $('#pedido').addEventListener('submit', function(e){
   if (quien.length < 2) return falla('Dinos quién hace el pedido para identificar tu pago.', $('#nombre'));
   if (cel.length !== 10) return falla('Escribe tu celular con 10 dígitos, sin espacios. Ej.: 3001234567.', $('#celular'));
   if (!$('#habeas').checked) return falla('Marca la autorización de datos para continuar.', $('#habeas'));
-  if (estado.plan === 'comprando') return falla('Para el descuento, saca primero tu plan y vuelve a apartar. Si prefieres, elige «Todavía no».');
+  if (estado.plan === 'comprando') return falla('Para el descuento, saca primero tu mensualidad y vuelve a apartar. Si prefieres, elige «Todavía no».');
   var k = kitActual();
   enCurso = true; pintar();
   pideApi('/tumbao/camiseta/comprar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -967,9 +967,9 @@ function pintaDudas(){
     ['¿Qué nombre le pongo?', 'El que quieras: el tuyo, un apodo o tu palabra. Hasta ' + CONFIG.MAX_NOMBRE + ' letras. Una vez se manda a hacer, no se puede cambiar.'],
     ['¿Cómo pago?', 'Aquí mismo: con tarjeta, con Nequi, PSE o Bancolombia, o por transferencia (Bre-B). Al darle «Ir a pagar» eliges cómo y la página confirma tu pago sola, normalmente en menos de un minuto.'],
     ['¿Y si no me queda?', 'Escríbenos antes de pagar y te ayudamos a elegir la talla.'],
-    ['¿Cómo funciona el descuento?', 'Si tienes mensualidad o tiquetera vigente, el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % menos. Lo comprobamos con tu celular al apartar. Si aún no tienes plan, sácalo primero y vuelve.'],
+    ['¿Cómo funciona el descuento?', 'El descuento es solo para clientes con mensualidad vigente: el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % menos. Lo comprobamos con tu celular al apartar. Si aún no tienes mensualidad, sácala primero y vuelve.'],
     ['¿Y si transferí y no se confirma?', 'Tu pedido queda registrado igual. Mándanos el comprobante por WhatsApp con tu código y lo activamos a mano.'],
-    ['Todavía no bailo', 'Mejor. En Tumbao se empieza desde cero. Con un plan, la camiseta te sale más barata y ya tienes con qué estrenarla.']
+    ['Todavía no bailo', 'Mejor. En Tumbao se empieza desde cero. Con mensualidad, la camiseta te sale más barata y ya tienes con qué estrenarla.']
   ];
   $('#faq').innerHTML = DUDAS.map(function(d){ return '<details><summary>' + esc(d[0]) + '</summary><p>' + esc(d[1]) + '</p></details>'; }).join('');
 }

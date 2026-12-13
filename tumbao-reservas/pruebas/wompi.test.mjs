@@ -340,6 +340,14 @@ titulo('8d. Camiseta: Wompi y colores de la marca (0237)');
   ok('la página usa una paleta corta: papel, tinta, violeta noche, un rosado y la lavanda de la estampa (sin azules ni naranja)', /--ultra:#C4177A/.test(css) && /--noche:#2A1145/.test(css) && !/#2B6CC4|#4796E3|#1D54A6|#5AA7EA|#FF8A3D|#FF6FB0|#E8409A/i.test(pag));
 }
 
+titulo('8e. Camiseta: el descuento es solo para clientes con mensualidad (0239)');
+{
+  const pag = leer('../../docs/camiseta.html');
+  const m = leer('../supabase/migrations/0239_descuento_camiseta_solo_con_mensualidad.sql').replace(/^\s*--.*$/gm, '');
+  ok('la base solo mira membresías vigentes o mensualidades pagadas (ya no tiqueteras)', /from membresias m/.test(m) && /from mensualidad_solicitudes s/.test(m) && !/tiqueteras/.test(m));
+  ok('la página lo dice: «con mensualidad», sin ofrecer tiquetera para el descuento', /Con mensualidad vigente, tu kit sale/.test(pag) && /Sí, tengo mensualidad/.test(pag) && /solo para clientes con mensualidad vigente/.test(pag) && !/Tiquetera de 8/.test(pag) && !/mensualidad o tiquetera/i.test(pag));
+}
+
 titulo('9. Admin: ver y cancelar el cobro automático (0235)');
 {
   const m = leer('../supabase/migrations/0235_admin_wompi_suscripciones_y_cancelar.sql').replace(/^\s*--.*$/gm, '');
