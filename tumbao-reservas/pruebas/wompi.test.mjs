@@ -337,7 +337,7 @@ titulo('8d. Camiseta: Wompi y colores de la marca (0237)');
   ok('el pedido de camiseta se cobra con el valor de la base y queda pagada al aprobarse (o avisa a recepción si ya no estaba pendiente)', /v_p\.total_cop/.test(m) && /update camisetas_pedidos set estado = ''pagada''/.test(m) && /Pago Wompi de una camiseta que no estaba esperando pago/.test(m) && !/p_valor/.test(m));
   ok('solo el servicio llama las funciones nuevas', !/grant execute[^;]*(anon|authenticated)/.test(m) && /revoke all on function public\.wompi_iniciar_camiseta\(text\) from public, anon, authenticated/.test(m));
   const css = pag.slice(0, pag.indexOf('</style>'));
-  ok('la página lleva los colores de Tumbao (rosado, violeta, naranja) y ya no los azules', /--ultra:#C4177A/.test(css) && /#FF8A3D,#FF2E8F/.test(css) && !/#2B6CC4|#4796E3|#1D54A6|#5AA7EA/i.test(pag));
+  ok('la página usa una paleta corta: papel, tinta, violeta noche, un rosado y la lavanda de la estampa (sin azules ni naranja)', /--ultra:#C4177A/.test(css) && /--noche:#2A1145/.test(css) && !/#2B6CC4|#4796E3|#1D54A6|#5AA7EA|#FF8A3D|#FF6FB0|#E8409A/i.test(pag));
 }
 
 titulo('9. Admin: ver y cancelar el cobro automático (0235)');
