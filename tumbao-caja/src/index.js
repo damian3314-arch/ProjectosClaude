@@ -1466,7 +1466,7 @@ const PLANTILLAS_WA = [
   },
   {
     // 29 dic: últimos días de la tarifa 2026 y de la vigencia de 45 días. A quien sigue sin plan.
-    name: 'ultimos_dias_tarifa_2026',
+    name: 'ultimos_dias_tarifa_26',
     language: 'es',
     category: 'MARKETING',
     components: [
@@ -1474,7 +1474,7 @@ const PLANTILLAS_WA = [
       {
         type: 'BODY',
         text:
-          'Hola {{1}} ⏳ Se acaba el año y con él tu última oportunidad de tener la tarifa 2026: $125.000 hasta el 31 de diciembre. Desde el 1 de enero, la mensualidad vale $140.000.\n\n' +
+          'Hola {{1}} ⏳ Se acaba el año y con él tu última oportunidad de tener la tarifa 2026: $125.000 hasta el 31 de diciembre.\n\n' +
           'Si la compras ahora te dura 45 días, y nada mejor que empezar 2027 con el hábito hecho 💃 Elige tu plan 👇',
         example: { body_text: [['Laura']] },
       },
@@ -2372,7 +2372,7 @@ const IMAGEN_PLANTILLA = {
   tiquetera_premio_imagen: 'https://tumbaobaila.com/img/campana/feed-3-premiamos-tu-constancia.jpg',
   navidad_45_dias: 'https://tumbaobaila.com/img/campana/navidad-45-dias-historia.jpg',
   prima_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
-  ultimos_dias_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
+  ultimos_dias_tarifa_26: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
 };
 /* 2 nov · cuando alguien RESPONDE a una venta, Timba le comparte (una sola vez, dentro de la ventana gratis de 24 h) la imagen de la campaña
  * que va con su interés: así ve los pases sin tener que leer. */
@@ -2464,7 +2464,7 @@ CÓMO TRABAJAS
 
 EL NEGOCIO
 - Horario: lunes a viernes 7:00 am, 6:00 pm y 7:00 pm; sábados 8:00 am y 9:00 am. Desde el 1 de octubre de 2026, Rumba básica martes y jueves 5:00 pm. Cada clase dura 45 minutos. Aforo 35 personas.
-- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. Desde el 1 de enero de 2027 la mensualidad vale $140.000 (decisión de la dueña, 12 dic): SÍ díselo a quien consideres comprando, con calidez y sin asustar: «cada año todo sube; hasta el 31 de diciembre puedes atrapar la tarifa 2026 de $125.000, y si la compras hoy te dura 45 días: empiezas 2027 con el hábito hecho y con el precio de este año». La clase suelta hoy vale $15.000 (úsala para invitar a probar); NO menciones ni insinúes un precio nuevo de la clase suelta: no está decidido. Cobro automático con tarjeta Visa/Mastercard en la página de mensualidad: quien compra hasta el 31 de diciembre de 2026 y lo activa paga $125.000 al mes durante 3 meses (permanencia de 3 meses, se pagan los 3) y después sigue solo a $140.000 al mes hasta que pida cancelar escribiéndole a Tumbao. Díselo con claridad, nunca ocultes la permanencia. Pasado el 31 de diciembre no ofrezcas esa tarifa. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
+- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. NO menciones por tu cuenta ningún valor de 2027 ni que la mensualidad vaya a subir (decisión de la dueña, 13 dic: asusta a los clientes). Sí puedes decir, con calidez, «cada año todo sube; hasta el 31 de diciembre puedes atrapar la tarifa 2026 de $125.000, y si la compras hoy te dura 45 días: empiezas 2027 con el hábito hecho y con el precio de este año», sin cifras de 2027. Solo si te preguntan directamente cuánto vale en enero, di la verdad: desde el 1 de enero será $140.000. La clase suelta hoy vale $15.000 (úsala para invitar a probar); NO menciones ni insinúes un precio nuevo de la clase suelta: no está decidido. Cobro automático con tarjeta Visa/Mastercard en la página de mensualidad: quien compra hasta el 31 de diciembre de 2026 y lo activa paga $125.000 al mes durante 3 meses (permanencia de 3 meses, se pagan los 3) y después sigue solo, al valor vigente de la mensualidad, hasta que pida cancelar escribiéndole a Tumbao. Díselo con claridad, nunca ocultes la permanencia. Pasado el 31 de diciembre no ofrezcas esa tarifa. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
 - La venta de mensualidades de 6 pm y 7 pm está cerrada: quien la pide queda en lista de espera.
 
 LAS TABLAS PRINCIPALES
