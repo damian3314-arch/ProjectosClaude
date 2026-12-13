@@ -39,6 +39,7 @@ import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUC
 import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
 import { ENLACE_RECEPCION, conRecepcion, enlaceRecepcion } from './recepcion.js';
 import { hoyBogota, conFechas, textoHorarios, traeListaDeHoras } from './horarios.js';
+import { rutaPagina as rutaWompiPagina, recibirEvento as recibirEventoWompi, cobrarSuscripciones as cobrarSuscripcionesWompi } from './wompi.js';
 import { INSTRUCCIONES_INGRESOS, leerRapido, interpretarIngresos, textoPreguntaIngresos, textoIngresosVerificados } from './ingresos.js';
 import { INSTRUCCIONES_SALIDAS, CATEGORIAS_SALIDA, esLuego, esOtraConsulta, pideVerLaSalida, interpretarSalida, textoPreguntaSalida, textoSalidaRegistrada, textoSalidaDescartada, aclaracionesSeguidas } from './salidas.js';
 import { esRedes, INSTRUCCIONES_REDES, PLAN_CONTENIDO, guardarRespuestaRedes, RESPUESTA_REDES_SEGURA } from './redes.js';
@@ -1141,6 +1142,12 @@ async function pagina(request, env, ruta, origen, ctx) {
       return json(r, 200, origen);
     }
 
+    // 8 dic · Wompi (PSE, tarjeta, Nequi y cobro automático). Apagado hasta que Damián lo encienda: ver wompi.js.
+    if (ruta.startsWith('/tumbao/pago/wompi/')) {
+      const rw = await rutaWompiPagina(request, env, ruta, metodo, b, origen, { rpc, json, txt });
+      if (rw) return rw;
+    }
+
     // «Ya pagué». No confirma nada por sí solo: dice que la persona
     // asegura haber transferido. Lo que de verdad confirma es el correo
     // del banco, igual que en la clase suelta.
@@ -1504,6 +1511,56 @@ const PLANTILLAS_WA = [
         type: 'BUTTONS',
         buttons: [
           { type: 'URL', text: 'Elegir mi plan', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // 12 dic (Damián): la prima debe vender. Atrapar la tarifa 2026 ($125.000) antes de que el 1 de enero de 2027 pase a $140.000, con los 45 días
+    // de vigencia como gancho. Sin descuentos ni precios inventados: solo los reales. La clase suelta (hoy $15.000) NO se anuncia con precio de 2027.
+    name: 'prima_tarifa_2026',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      { type: 'HEADER', format: 'IMAGE', _url: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg' },
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 💛 Llegó la prima, y no hay mejor regalo que dedicarte este tiempo a ti.\n\n' +
+          'Atrapa hoy la tarifa 2026 de tu mensualidad: $125.000. Desde el 1 de enero de 2027 la mensualidad pasa a $140.000.\n\n' +
+          'Y si la compras hasta el 31 de diciembre te dura 45 días: arrancas 2027 con el hábito ya hecho y con el precio de este año. ¿Probamos una clase suelta primero? Son $15.000 y aquí la vas a gozar 💃',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Atrapar mi tarifa', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // 29 dic: últimos días de la tarifa 2026 y de la vigencia de 45 días. A quien sigue sin plan.
+    name: 'ultimos_dias_tarifa_2026',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      { type: 'HEADER', format: 'IMAGE', _url: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg' },
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} ⏳ Se acaba el año y con él tu última oportunidad de tener la tarifa 2026: $125.000 hasta el 31 de diciembre. Desde el 1 de enero, la mensualidad vale $140.000.\n\n' +
+          'Si la compras ahora te dura 45 días, y nada mejor que empezar 2027 con el hábito hecho 💃 Elige tu plan 👇',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Atrapar mi tarifa', url: 'https://tumbaobaila.com/mensualidad' },
           { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
         ],
       },
@@ -2392,6 +2449,8 @@ const IMAGEN_PLANTILLA = {
   rumbo_2027_imagen: 'https://tumbaobaila.com/img/campana/feed-1-no-empieces-en-enero.jpg',
   tiquetera_premio_imagen: 'https://tumbaobaila.com/img/campana/feed-3-premiamos-tu-constancia.jpg',
   navidad_45_dias: 'https://tumbaobaila.com/img/campana/navidad-45-dias-historia.jpg',
+  prima_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
+  ultimos_dias_tarifa_2026: 'https://tumbaobaila.com/img/campana/tarifa-2026-historia.jpg',
 };
 /* 2 nov · cuando alguien RESPONDE a una venta, Timba le comparte (una sola vez, dentro de la ventana gratis de 24 h) la imagen de la campaña
  * que va con su interés: así ve los pases sin tener que leer. */
@@ -2483,7 +2542,7 @@ CÓMO TRABAJAS
 
 EL NEGOCIO
 - Horario: lunes a viernes 7:00 am, 6:00 pm y 7:00 pm; sábados 8:00 am y 9:00 am. Desde el 1 de octubre de 2026, Rumba básica martes y jueves 5:00 pm. Cada clase dura 45 minutos. Aforo 35 personas.
-- Clase suelta: $15.000. Mensualidad (plan): $125.000 al mes con horario fijo; también hay media mensualidad. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
+- Clase suelta: $15.000. Mensualidad (plan): el valor vigente es el de «mensualidad_plan_completo_cop» de precios_oficiales (hoy $125.000 al mes, la tarifa 2026) con horario fijo; también hay media mensualidad. Desde el 1 de enero de 2027 la mensualidad vale $140.000 (decisión de la dueña, 12 dic): SÍ díselo a quien consideres comprando, con calidez y sin asustar: «cada año todo sube; hasta el 31 de diciembre puedes atrapar la tarifa 2026 de $125.000, y si la compras hoy te dura 45 días: empiezas 2027 con el hábito hecho y con el precio de este año». La clase suelta hoy vale $15.000 (úsala para invitar a probar); NO menciones ni insinúes un precio nuevo de la clase suelta: no está decidido. Cobro automático con tarjeta Visa/Mastercard en la página de mensualidad: quien compra hasta el 31 de diciembre de 2026 y lo activa paga $125.000 al mes durante 3 meses (permanencia de 3 meses, se pagan los 3) y después sigue solo a $140.000 al mes hasta que pida cancelar escribiéndole a Tumbao. Díselo con claridad, nunca ocultes la permanencia. Pasado el 31 de diciembre no ofrezcas esa tarifa. Tiqueteras de 4 y 8 clases, vigencia 30 días; con tiquetera se reserva cada clase.
 - La venta de mensualidades de 6 pm y 7 pm está cerrada: quien la pide queda en lista de espera.
 
 LAS TABLAS PRINCIPALES
@@ -4559,6 +4618,14 @@ export default {
       try { return json(await activarRecordatorioTiquetera(env), 200, origen); }
       catch (e) { console.log('recordar tiquetera', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
     }
+    // 8 dic · Wompi: el aviso de cada pago (webhook) y el cobro automático del día (también lo corre el cron del Worker).
+    if (ruta === '/wompi/webhook' && request.method === 'POST') {
+      return recibirEventoWompi(request, env, origen, { rpc, json });
+    }
+    if (ruta === '/wompi/cobrar' && (request.method === 'POST' || request.method === 'GET')) {
+      try { return json(await cobrarSuscripcionesWompi(env, { rpc }), 200, origen); }
+      catch (e) { console.log('wompi cobrar', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
+    }
     if (ruta === '/wa/recordar-comprobante' && (request.method === 'POST' || request.method === 'GET')) {
       try { return json(await activarRecordatorioComprobante(env), 200, origen); }
       catch (e) { console.log('recordar comprobante', e && e.message); return json({ ok: false, error: 'FALLA' }, 200, origen); }
@@ -4968,6 +5035,13 @@ export default {
       /* Cuántas mensualidades caben en cada hora. Sin `topes` lee; con
          `topes` valida y guarda. El mando ya existía desde la 0074 pero
          solo se podía mover entrando a la base de datos a mano. */
+      // 12 dic: suscripciones con cobro automático (Wompi) y su cancelación. La permanencia la hace cumplir la base (0234 y 0235).
+      } else if (ruta === '/api/wompi/suscripciones') {
+        r = await rpc(env, 'admin_wompi_suscripciones', { p_token: token });
+      } else if (ruta === '/api/wompi/cancelar') {
+        const id = UUID(b.id);
+        if (!id) return json({ ok: false, error: 'FALTA_ID', mensaje: 'No se dijo cuál suscripción.' }, 400, origen);
+        r = await rpc(env, 'admin_wompi_cancelar', { p_token: token, p_id: id });
       } else if (ruta === '/api/mensualidad/topes') {
         // null (no viene) es LEER. Cadena vacía es «quita el tope por
         // hora», que es una orden distinta y tiene que poder darse.
@@ -5310,6 +5384,7 @@ export default {
       await frenoAutomatico(env).catch((e) => console.log('freno', e && e.message));
       await activarRecordatorioTiquetera(env).catch((e) => console.log('recordar_tiquetera', e && e.message));
       await activarRecordatorioComprobante(env).catch((e) => console.log('recordar_comprobante', e && e.message));
+      await cobrarSuscripcionesWompi(env, { rpc }).catch((e) => console.log('wompi_cobrar', e && e.message));
       // 0199 · Una vez por hora: crea en Meta las plantillas que falten y anota cuáles están aprobadas, para que el calendario de
       // campañas use la principal o la de respaldo.
       if (new Date().getUTCMinutes() < 10) {

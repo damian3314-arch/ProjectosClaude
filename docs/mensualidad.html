@@ -73,7 +73,7 @@ const CONFIG = {
   :root{
     --bg:#0d0b0f; --bg-2:#161219; --bg-3:#1f1a24;
     --line:#312a38; --line-2:#463c4f;
-    --tx:#f4eff6; --tx-2:#b3a7bd; --tx-3:#7d7186;
+    --tx:#f4eff6; --tx-2:#b3a7bd; --tx-3:#9a8fa6;
     --hot:#ff6b35; --hot-2:#ff8f5e; --gold:#ffc14d; --ok:#4ade80; --bad:#ff6b81;
     --r:14px;
     --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
@@ -959,6 +959,11 @@ const CONFIG = {
   .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
   .js .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.eq i,.ticker span,.hero-chip .vivo{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+
+  /* Pulido (Impeccable, dic 2026): zona táctil de 44 px en los enlaces sueltos del pie y de las notas, sin mover el diseño
+     (el padding se compensa con margen negativo). Los enlaces dentro de frases no se tocan. */
+  #wa2, #link-recuperar-2, a[href="/"]{display:inline-block;padding:.7rem .35rem;margin:-.7rem -.35rem}
+
 </style>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */
@@ -1176,6 +1181,10 @@ const CONFIG = {
     <span class="ojo">Transfiere exactamente este valor</span>
   </div>
 
+  <!-- 12 dic: pago sencillo con Wompi (pago-wompi.js). Si Wompi no está activo queda oculto y se ve solo la transferencia. -->
+  <div id="pago-wompi" hidden></div>
+
+  <div id="transf-bloque">
   <div class="qr-caja"><img id="qr" alt="Código QR para pagar" width="560" height="560" loading="lazy"></div>
   <!-- El QR es estático: NO lleva el monto dentro. Sin decirlo, la gente
        escanea y envía cualquier valor. -->
@@ -1212,6 +1221,7 @@ const CONFIG = {
 
   <button class="btn" type="button" id="btn-pague" style="margin-top:1rem">Ya transferí</button>
   <div id="err2"></div>
+  </div>
 </section>
 
 <!-- ═══════ 3 · listo ═══════ -->
@@ -1289,6 +1299,8 @@ const CONFIG = {
       <b id="tiq-monto">$52.000</b>
       <span class="ojo">Transfiere exactamente este valor</span>
     </div>
+    <div id="tiq-pago-wompi" hidden></div>
+    <div id="tiq-transf-bloque">
     <div class="qr-caja"><img id="tiq-qr" alt="Código QR para pagar" width="560" height="560" loading="lazy"></div>
     <p class="hint" style="text-align:center;margin:0 0 1rem">El QR no trae el valor: escríbelo tú al pagar.</p>
     <div class="datos-pago">
@@ -1305,6 +1317,7 @@ const CONFIG = {
     </div>
     <button class="btn" type="button" id="tiq-btn-pague" style="margin-top:1rem">Ya transferí</button>
     <div id="err-t2"></div>
+    </div>
   </section>
 
   <!-- ── st3 · esperando / listo ── -->
@@ -1361,7 +1374,9 @@ const CONFIG = {
   // Lo que se sabe de la persona mientras avanza por los pasos.
   let horas = [];          // los cupos que devolvió el servidor
   let horaElegida = null;  // 'HH:MM'
-  let valorCop = 125000;
+  // Precio de respaldo si el servidor no contesta: el del año que corre (sube el 1 de enero de 2027).
+  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000);
+  let valorCop = VALOR_BASE;
   let solicitud = null;    // { id, estado }
   // 29 oct: «nueva» = primera vez (registro completo) · «renovacion» = ya es alumna (nombre, celular y a pagar).
   let modo = 'nueva';
@@ -1404,7 +1419,7 @@ const CONFIG = {
       const d = await r.json();
       if (!d || !d.ok) throw new Error('sin datos');
       horas = d.horas || [];
-      valorCop = Number(d.valor_cop || 125000);
+      valorCop = Number(d.valor_cop || VALOR_BASE);
       { const e = document.getElementById('plan-por-clase'); if (e) e.textContent = textoPorClasePlan(); }
       $('#precio').textContent = pesos(valorCop);
       $('#monto').textContent = pesos(valorCop);
@@ -1702,6 +1717,7 @@ const CONFIG = {
     $('#d-cuenta').textContent = CONFIG.PAGO.cuenta;
     $('#d-titular').textContent = CONFIG.PAGO.titular;
     $('#qr').src = CONFIG.PAGO.qr;
+    montarPagoMensualidad();   // elegir cómo pagar (tarjeta · Nequi/PSE/Bancolombia · transferencia); si Wompi está apagado solo queda la transferencia
   }
 
   for (const b of document.querySelectorAll('.copiar')) {
@@ -1713,6 +1729,45 @@ const CONFIG = {
       } catch (e) { b.textContent = t; }   // sin permiso, al menos se ve
       setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('listo'); }, 1800);
     });
+  }
+
+  /* ── Wompi (8 dic 2026) ──────────────────────────────────────────
+     Todo esto está oculto mientras el servidor diga que Wompi no está activo (ajustes.wompi_activo).
+     Pago único: Web Checkout de Wompi (PSE, tarjeta, Nequi), con la firma que calcula nuestro servidor.
+     Cobro automático: /tumbao/pago/wompi/suscribir. Todo el flujo vive en pago-wompi.js. */
+  const WOMPI = CONFIG.API.replace('/mensualidad', '/pago/wompi');
+
+  // 12 dic: un solo flujo sencillo para mensualidad y tiquetera (pago-wompi.js): elegir cómo pagar y avanzar.
+  function montarPagoMensualidad() {
+    if (!window.TumbaoPago || !solicitud) return;
+    window.TumbaoPago.montar($('#pago-wompi'), {
+      api: WOMPI, tipo: 'mensualidad', valor: valorCop, correo: $('#correo') ? $('#correo').value.trim() : '',
+      nombre: solicitud.nombre || $('#nombre').value.trim(), celular: solicitud.celular || ($('#celular') ? $('#celular').value : ''),
+      cuerpoIniciar: (auto) => ({ id: solicitud.id, auto }),
+      retorno: (ref) => location.origin + location.pathname + '?wompi=' + encodeURIComponent(ref),
+      transferencia: $('#transf-bloque'),
+      // Con Wompi activo la pantalla no dice «transfiere»: dice «elige cómo pagar»; lo de transferir sale solo si elige transferencia.
+      alActivo: () => {
+        const h = laHora();
+        $('#sub2').innerHTML = `Te guardamos el cupo de las <b>${esc(h ? h.etiqueta : '')}</b> por <b>24 horas</b>. Elige cómo quieres pagar.`;
+        $('#s2 .monto .ojo').hidden = true;
+      },
+      alElegir: (m) => { $('#s2 .monto .ojo').hidden = m !== 'transferencia'; },
+      alExito: (ref, estado) => { pintarWompiProcesando(estado === 'aprobado'); ir(3); },
+    });
+  }
+
+  function pintarWompiProcesando(aprobado) {
+    $('#final').innerHTML = aprobado
+      ? `<div class="tick">${icono('check')}</div>
+         <h2>¡Pago recibido!</h2>
+         <p>Tu mensualidad queda activa. Te llegó el comprobante a tu correo.</p>`
+      : `<div class="tick">${icono('check')}</div>
+         <h2>Estamos confirmando tu pago</h2>
+         <p>En cuanto el banco lo confirme, tu mensualidad queda activa.</p>
+         <p>Si algo no sale bien, no se te cobra: escríbenos y lo resolvemos.</p>`;
+    $('#wa').textContent = 'Escribirnos por WhatsApp';
+    $('#wa').href = waUrl('Hola Tumbao, pagué mi mensualidad con Wompi y quiero confirmar que quedó activa.');
   }
 
   $('#btn-pague').addEventListener('click', async () => {
@@ -2161,6 +2216,19 @@ const CONFIG = {
     $('#tiq-d-cuenta').textContent = CONFIG.PAGO.cuenta;
     $('#tiq-d-titular').textContent = CONFIG.PAGO.titular;
     $('#tiq-qr').src = CONFIG.PAGO.qr;
+    if (window.TumbaoPago) window.TumbaoPago.montar($('#tiq-pago-wompi'), {
+      api: WOMPI, tipo: 'tiquetera', valor: tiqCompra.precio_cop, correo: '',
+      nombre: $('#tiq-nombre').value.trim(), celular: limpiarTel($('#tiq-celular').value),
+      cuerpoIniciar: () => ({ codigo: tiqCompra.codigo }),
+      retorno: (ref) => location.origin + location.pathname + '?wompi=' + encodeURIComponent(ref) + '&tq=' + encodeURIComponent(tiqCompra.codigo),
+      transferencia: $('#tiq-transf-bloque'),
+      alActivo: () => {
+        $('#tiq-sub2').innerHTML = `Tu tiquetera de <b>${esc(String(tiqCompra.clases))} clases</b> te espera. Elige cómo quieres pagar.`;
+        $('#st2 .monto .ojo').hidden = true;
+      },
+      alElegir: (m) => { $('#st2 .monto .ojo').hidden = m !== 'transferencia'; },
+      alExito: () => { irTiq(3); arrancarEsperaTiq(); },
+    });
   }
 
   $('#tiq-btn-pague').addEventListener('click', async () => {
@@ -2230,7 +2298,7 @@ const CONFIG = {
         `<div class="tick">${icono('check')}</div>
          <h2>¡Listo! Tu tiquetera está activa</h2>
          <p>Código: <b style="font-size:1.3em;letter-spacing:.05em">${esc(d.codigo)}</b></p>
-         <p>Tienes <b>${esc(String(tiqCompra.clases))} clases</b>. Resérvalas cuando
+         <p>Tienes <b>${esc(String(d.clases || tiqCompra.clases))} clases</b>. Resérvalas cuando
             quieras en la <a href="/">página de reservas</a>, eligiendo
             "Tengo tiquetera" y escribiendo este código.</p>
          <p><a href="${guardarUrl}" target="_blank" rel="noopener">Guardar el código en WhatsApp</a></p>
@@ -2319,6 +2387,17 @@ const CONFIG = {
     let renovar = false;
     try { renovar = /^(1|si|true)$/i.test(new URLSearchParams(location.search).get('renovar') || ''); } catch (e) {}
     if (renovar) entrarRenovacion();
+    // 8 dic: la persona vuelve de pagar en Wompi (?wompi=<referencia>). El aviso real llega al servidor; aquí solo se le dice qué sigue.
+    try {
+      const qs = new URLSearchParams(location.search);
+      if (/^tum-\d{6}-[0-9a-f]{10}$/.test(qs.get('wompi') || '')) {
+        if (/^[A-Za-z0-9-]{4,20}$/.test(qs.get('tq') || '')) {
+          // Volvió de pagar una TIQUETERA: se muestra su avance y se consulta hasta que quede activa.
+          tiqCompra = { codigo: qs.get('tq'), clases: '' };
+          mostrarTiquetera(true); irTiq(3); arrancarEsperaTiq();
+        } else { pintarWompiProcesando(false); ir(3); }
+      }
+    } catch (e) {}
   });
 })();
 </script>
@@ -2357,6 +2436,7 @@ const CONFIG = {
   [['#hero-ir','#cta-pase'],['#barra-ir','#cta-pase']].forEach(function(p){var a=$(p[0]);if(a)a.addEventListener('click',function(ev){ev.preventDefault();var d=$(p[1]);if(d)d.scrollIntoView({behavior:'smooth',block:'center'});});});
 }catch(e){}})();
 </script>
+<script src="pago-wompi.js"></script>
 <script src="promo-fin-de-ano.js" data-modo="hero" defer></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ const CARACTERES_POR_PERSONA = 900;   // de la conversación que se le pasa al m
 const CONTEXTO = `
 Tumbao es una academia de baile en Barrancabermeja, Colombia («Baila pa' sanar»). Rumba en grupo, para mujeres y hombres, desde cero.
 Lo que existe hoy: clase suelta ($15.000), tiquetera de 4 clases ($52.000) y de 8 ($96.000) con vigencia de 30 días, y mensualidad
-($125.000, ≈ $5.000 por clase) con horario fijo de lunes a viernes a las 7 am, 6 pm o 7 pm y la Rumba terapia de los sábados. Rumba básica
+($125.000 con la tarifa 2026, ≈ $5.000 por clase; desde el 1 de enero de 2027 vale $140.000) con horario fijo de lunes a viernes a las 7 am, 6 pm o 7 pm y la Rumba terapia de los sábados. Rumba básica
 para principiantes los martes y jueves a las 5 pm. Aforo máximo de 34 personas por clase. Las clases rotan de profesor a propósito. Se reserva
 y se paga desde la página tumbaobaila.com (transferencia); recepción registra en el sistema de accesos (huella). Hay un asistente de WhatsApp
 llamado Timba que atiende, vende y avisa. Se premia la constancia: quien completa su tiquetera recibe clases más. Meta del año: subir el nivel

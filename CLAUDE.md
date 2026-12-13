@@ -20,19 +20,22 @@ No aplica a Tumbao/Joyería: ahí no hay frontend que construir, hay flujos.
 
 ---
 
-## 2. Autonomía — tabla explícita (aplica a los 3 proyectos)
+## 2. Autonomía — trabajar sin pedir permiso (aplica a los 3 proyectos)
 
-Nada de "tareas estándar" ambiguo. Lista cerrada:
+**Regla madre (Damián, 3 dic 2026):** Damián NO quiere estar aprobando cosas básicas. Si algo cae en verde o amarillo, se hace y se reporta; **no se pregunta, no se usa AskUserQuestion, no se espera un "dale"**. Preguntar por algo verde/amarillo es un error. Ante la duda entre dos opciones razonables: elegir la más segura, hacerla y decir cuál se eligió. Se pregunta SOLO por lo que está en la lista roja.
 
-| Categoría | Ejemplos | Acción |
+| Categoría | Qué incluye | Acción |
 |---|---|---|
-| **Verde — ejecutar sin preguntar** | linting, tipados, subcarpetas, responsive, refactor de UI sin tocar lógica de negocio, documentación interna | Ejecutar y reportar al final |
-| **Amarillo — ejecutar y avisar de inmediato** | cambios en queries de lectura, nuevos endpoints sin side-effects, ajustes de copy | Ejecutar, notificar en el mismo mensaje qué se cambió |
-| **Rojo — detenerse y pedir autorización explícita** | cualquier migración de esquema en Supabase, `DELETE`/`DROP`, scripts que tocan nómina/PILA/caja reales, envío de mensajes a clientes reales (WhatsApp, email), deploy a producción, cualquier cosa que mueva dinero o data de un cliente real | Nunca ejecutar sin confirmación tuya, sin excepción |
+| **Verde — hacer y reportar al final** | Leer lo que sea (base de datos, Gmail, Drive, banco, logs, código). Lint, tipados, pruebas, `npm run build`. Editar código, páginas (`docs/`), Worker, pruebas, documentación y este archivo. Commit y push a la rama de trabajo (despliega solo; antes correr las pruebas). Migraciones **aditivas** (columnas, tablas, funciones, índices, crons, ajustes) y parches a funciones con `DO` + `replace` y aserciones. Crear/ajustar tareas programadas, rutinas, artefactos, informes, hojas y notas internas. Mensajes internos de Timba al equipo (Tania, recepción, Damián). Conciliaciones y reportes. | Ejecutar y reportar |
+| **Amarillo — hacer y avisar en el mismo mensaje** | Corregir datos de Tumbao ya existentes (`UPDATE`/`INSERT` en `gastos`, `caja_movimientos`, ajustes de conciliación, conceptos, categorías), siempre con nota/motivo y suma de control (aserción antes y después). Anular un movimiento con motivo escrito (queda reversible). Cambios de copy, de horarios de mensajes, de parámetros de ventas dentro de los límites de la rutina, de la lógica de lectura. Generar imágenes y piezas. Activar o apagar interruptores de `ajustes` ya existentes. | Ejecutar, decir qué se cambió y cómo revertirlo |
+| **Rojo — detenerse y pedir autorización explícita** | `DELETE`, `DROP`, `TRUNCATE` o cualquier borrado de datos reales. Mover dinero o pagar (nómina, PILA, transferencias). Cambiar precios, topes de mensualidad o inventar descuentos/promociones. Enviar WhatsApp o email a **clientes** fuera de una campaña ya aprobada por Damián (plantillas nuevas con oferta nueva incluidas). Gastar plata en pauta de Meta (crear/activar campañas o anuncios). Reescribir historia de git (`push --force`, `reset --hard`). | Pedir confirmación, sin excepción |
 
-Regla de oro: lotes largos (ej. refactor de 5 páginas) se procesan completos y se entregan con reporte consolidado — pero solo si están en verde/amarillo. Si algo del lote cae en rojo, se detiene ahí y pregunta.
-
----
+**Reglas de la regla:**
+- Lotes largos (ej. refactor de 5 páginas) se procesan completos y se entregan con reporte consolidado. Si una pieza cae en rojo, se deja esa y se sigue con el resto.
+- Nunca decir "¿quieres que lo haga?" sobre algo verde o amarillo: se hace.
+- Nunca pedir permiso para leer, consultar, probar o corregir lo propio (bugs, pruebas rotas, texto, copy).
+- Un mensaje a Tania, a recepción o a Damián desde Timba no es "envío a clientes": es verde.
+- Si una herramienta pide confirmación por su cuenta (p. ej. Supabase con `DELETE`/`DROP`), no es motivo para preguntar en el chat: se busca otra forma sin borrar (anular en vez de borrar, marcar en vez de eliminar).
 
 ## 3. APIs externas y Skills — no duplicar lo que ya existe
 
