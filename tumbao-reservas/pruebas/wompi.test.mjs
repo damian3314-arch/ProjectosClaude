@@ -327,6 +327,19 @@ titulo('8c. Camiseta con Wompi: el Worker (0237)');
   ok('una camiseta nunca se abre como cobro automático', auto.llamadas.some(x => x.fn === 'wompi_iniciar_camiseta') && !auto.llamadas.some(x => x.fn === 'wompi_iniciar'));
 }
 
+titulo('8d. Camiseta: Wompi y colores de la marca (0237)');
+{
+  const pag = leer('../../docs/camiseta.html');
+  const m = leer('../supabase/migrations/0237_wompi_camisetas.sql').replace(/^\s*--.*$/gm, '');
+  ok('la página de la camiseta usa el mismo selector sencillo (tarjeta · Nequi/PSE/Bancolombia · transferencia) y manda solo el código del pedido', /<script src="pago-wompi\.js"><\/script>/.test(pag) && /tipo: 'camiseta'/.test(pag) && /cuerpoIniciar: function\(\)\{ return \{ camiseta: pedido\.codigo \}; \}/.test(pag) && /transferencia: \$\('#cm-transf'\)/.test(pag));
+  ok('al pagar con tarjeta la página espera la confirmación del banco; al volver de Wompi retoma el pedido (?cm=)', /alExito: function\(\)\{ esperaBanco\(\); \}/.test(pag) && /get\('cm'\)/.test(pag) && /\&cm=/.test(pag));
+  ok('si Wompi está apagado queda solo la transferencia de siempre', /else \$\('#cm-ojo'\)\.hidden = false/.test(pag) && /id="cm-transf"/.test(pag));
+  ok('el pedido de camiseta se cobra con el valor de la base y queda pagada al aprobarse (o avisa a recepción si ya no estaba pendiente)', /v_p\.total_cop/.test(m) && /update camisetas_pedidos set estado = ''pagada''/.test(m) && /Pago Wompi de una camiseta que no estaba esperando pago/.test(m) && !/p_valor/.test(m));
+  ok('solo el servicio llama las funciones nuevas', !/grant execute[^;]*(anon|authenticated)/.test(m) && /revoke all on function public\.wompi_iniciar_camiseta\(text\) from public, anon, authenticated/.test(m));
+  const css = pag.slice(0, pag.indexOf('</style>'));
+  ok('la página lleva los colores de Tumbao (rosado, violeta, naranja) y ya no los azules', /--ultra:#C4177A/.test(css) && /#FF8A3D,#FF2E8F/.test(css) && !/#2B6CC4|#4796E3|#1D54A6|#5AA7EA/i.test(pag));
+}
+
 titulo('9. Admin: ver y cancelar el cobro automático (0235)');
 {
   const m = leer('../supabase/migrations/0235_admin_wompi_suscripciones_y_cancelar.sql').replace(/^\s*--.*$/gm, '');

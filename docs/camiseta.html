@@ -493,7 +493,7 @@
       <ul class="datos">
         <li><b>Con tu nombre</b><span>En la espalda, hecha para ti.</span></li>
         <li><b id="d-precio">Desde $65.000</b><span>Camiseta sola o en kit.</span></li>
-        <li><b>Pagas aquí</b><span>Transferencia: Bancolombia o Bre-B. Se confirma sola.</span></li>
+        <li><b>Pagas aquí</b><span>Tarjeta, Nequi, PSE o transferencia. Se confirma sola.</span></li>
         <li><b>Finales de enero</b><span>Te avisamos por WhatsApp cuando llegue.</span></li>
       </ul>
     </div>
@@ -557,7 +557,7 @@
             <div class="fila tot"><span>Total</span><b id="rs-tot">—</b></div>
             <p class="err" id="err" role="alert" hidden></p>
             <button class="btn ultra" type="submit" id="enviar">Ir a pagar <svg aria-hidden="true"><use href="#sFlecha"/></svg></button>
-            <p class="seguro">Pagas por transferencia y la página confirma tu pago sola. Sin salir de aquí.</p>
+            <p class="seguro">Pagas con tarjeta, Nequi, PSE o transferencia y la página confirma tu pago sola.</p>
           </div>
 
           <!-- el panel de pago se pinta aquí -->
@@ -707,7 +707,7 @@ pintaKits();
 
 /* cinta de datos duros */
 (function(){
-  var it = ['Preventa hasta el ' + CONFIG.CIERRE.split('-').reverse().slice(0,2).join('/'), 'Nombre en la espalda', 'Pagas aquí, sin salir', 'Llega a ' + CONFIG.ENTREGA, 'Baila pa\' sanar'];
+  var it = ['Preventa hasta el ' + CONFIG.CIERRE.split('-').reverse().slice(0,2).join('/'), 'Nombre en la espalda', 'Pagas aquí: tarjeta, Nequi o PSE', 'Llega a ' + CONFIG.ENTREGA, 'Baila pa\' sanar'];
   var un = it.map(function(t){ return '<span>' + t + ' <svg><use href="#sEstrella"/></svg></span>'; }).join('');
   $('#ticker').innerHTML = un + un + un + un;
 })();
@@ -867,13 +867,28 @@ function pintaPago(){
   cargaDatosPago().then(function(d){
     var datos = d ? fila('Banco', d.banco) + fila('Cuenta', d.tipo_cuenta + ' ' + d.numero_cuenta) + fila('A nombre de', d.titular) + fila('Llave Bre-B', d.llave_breb + ' (' + d.tipo_llave + ')')
                   : '<dt>Datos</dt><dd>Te los enviamos por WhatsApp</dd>';
-    p.innerHTML = '<span class="tag">paso final</span><h4>Transfiere y listo</h4>' +
-      '<div class="monto">' + pesos(pedido.total) + '<small>Transfiere exactamente este valor. Si puedes, hazlo desde una cuenta a nombre de ' + esc(pedido.quien.split(' ')[0]) + ': así reconocemos tu pago más rápido.</small></div>' +
+    p.innerHTML = '<span class="tag">paso final</span><h4>Elige cómo pagar</h4>' +
+      '<div class="monto">' + pesos(pedido.total) + '<small id="cm-ojo" hidden>Transfiere exactamente este valor. Si puedes, hazlo desde una cuenta a nombre de ' + esc(pedido.quien.split(' ')[0]) + ': así reconocemos tu pago más rápido.</small></div>' +
+      /* 13 dic: pago sencillo con Wompi (pago-wompi.js): tarjeta · Nequi/PSE/Bancolombia · transferencia. Si Wompi está apagado, solo se ve la transferencia. */
+      '<div id="cm-wompi" hidden></div>' +
+      '<div id="cm-transf">' +
       (d && d.qr ? '<div class="qr-caja"><img src="' + esc(d.qr) + '" alt="Código QR Bre-B de Tumbao" width="560" height="560"><p>Escanea con la app de tu banco (Bre-B). El QR no trae el valor: escribe <b>' + pesos(pedido.total) + '</b> al pagar.</p></div>' : '') +
       '<dl>' + datos + '</dl>' +
       (d ? '<div class="copia"><button type="button" data-c="' + esc(d.numero_cuenta) + '">Copiar cuenta</button><button type="button" data-c="' + esc(d.llave_breb) + '">Copiar llave</button><button type="button" data-c="' + pedido.total + '">Copiar valor</button></div>' : '') +
       '<button class="btn lima" type="button" id="ya-pague">Ya pagué <svg aria-hidden="true"><use href="#sFlecha"/></svg></button>' +
+      '</div>' +
       '<p class="ayuda">Tienes 30 minutos para pagar. ¿Algo falló? <a target="_blank" rel="noopener" href="' + wa('Hola Tumbao, necesito ayuda con mi pago de la camiseta. Mi código es ' + pedido.codigo) + '">Escríbenos por WhatsApp</a>. Código: <b>' + pedido.codigo + '</b></p>';
+    if (window.TumbaoPago) window.TumbaoPago.montar($('#cm-wompi'), {
+      api: API + '/tumbao/pago/wompi', tipo: 'camiseta', valor: pedido.total, correo: '',
+      nombre: pedido.quien, celular: pedido.cel,
+      cuerpoIniciar: function(){ return { camiseta: pedido.codigo }; },
+      retorno: function(ref){ return location.origin + location.pathname + '?wompi=' + encodeURIComponent(ref) + '&cm=' + encodeURIComponent(pedido.codigo); },
+      transferencia: $('#cm-transf'),
+      alActivo: function(){ $('#cm-ojo').hidden = true; },
+      alElegir: function(m){ $('#cm-ojo').hidden = m !== 'transferencia'; },
+      alExito: function(){ esperaBanco(); }
+    });
+    else $('#cm-ojo').hidden = false;
     p.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' }); p.focus({ preventScroll: true });
   });
 }
@@ -932,7 +947,9 @@ function pagoPorValidar(){
   pideApi('/tumbao/camiseta/estado?codigo=' + encodeURIComponent(g.codigo)).then(function(d){
     if (!d || !d.ok) return;
     pedido = g;
+    var vuelve = ''; try { vuelve = new URLSearchParams(location.search).get('cm') || ''; } catch (_) {}
     if (d.estado === 'pagada') pagoOk();
+    else if (d.estado === 'pendiente_pago' && vuelve && vuelve.toUpperCase() === String(g.codigo).toUpperCase()) esperaBanco();
     else if (d.estado === 'pendiente_pago') pintaPago();
     else if (d.estado === 'pendiente_validacion') pagoPorValidar();
   }).catch(function(){});
@@ -943,7 +960,7 @@ function pintaDudas(){
   var DUDAS = [
     ['¿Por qué demora?', 'Porque es personalizada: cada camiseta se hace con tu nombre. Cierra la preventa, se manda a hacer todo junto y llega a ' + CONFIG.ENTREGA + '.'],
     ['¿Qué nombre le pongo?', 'El que quieras: el tuyo, un apodo o tu palabra. Hasta ' + CONFIG.MAX_NOMBRE + ' letras. Una vez se manda a hacer, no se puede cambiar.'],
-    ['¿Cómo pago?', 'Aquí mismo, por transferencia (Bancolombia o Bre-B). Al darle «Ir a pagar» te mostramos los datos y la página confirma tu pago sola, normalmente en menos de un minuto.'],
+    ['¿Cómo pago?', 'Aquí mismo: con tarjeta, con Nequi, PSE o Bancolombia, o por transferencia (Bre-B). Al darle «Ir a pagar» eliges cómo y la página confirma tu pago sola, normalmente en menos de un minuto.'],
     ['¿Y si no me queda?', 'Escríbenos antes de pagar y te ayudamos a elegir la talla.'],
     ['¿Cómo funciona el descuento?', 'Si tienes mensualidad o tiquetera vigente, el kit tiene ' + Math.round(CONFIG.DESCUENTO_PLAN * 100) + ' % menos. Lo comprobamos con tu celular al apartar. Si aún no tienes plan, sácalo primero y vuelve.'],
     ['¿Y si transferí y no se confirma?', 'Tu pedido queda registrado igual. Mándanos el comprobante por WhatsApp con tu código y lo activamos a mano.'],
@@ -1070,5 +1087,6 @@ fetch(API + '/tumbao/tiquetera/paquetes').then(function(r){ return r.json(); }).
 }).catch(function(){});
 }catch(e){ if (window.console) console.error(e); }})();
 </script>
+<script src="pago-wompi.js"></script>
 </body>
 </html>
