@@ -139,7 +139,7 @@
         <div class="mp-ciclo" role="radiogroup">
           <label><input type="radio" name="mp-ciclo" value="unico"><span class="tx"><b>Solo este mes</b><small>Pagas ${pesos(o.valor)} una vez.</small></span></label>
           <label><input type="radio" name="mp-ciclo" value="auto"><span class="tx">${promo ? '<span class="mp-reco">Recomendado</span>' : ''}<b>Cobro automático cada mes</b>
-            <small>${promo ? 'Pagas <b>$125.000 al mes durante 3 meses</b> y después sigue solo. No tienes que acordarte de renovar.' : 'Tu mensualidad se paga sola cada mes con tu tarjeta. No tienes que acordarte de renovar.'}</small></span></label>
+            <small>${promo ? 'Atrapa y sostén tu tarifa de <b>$125.000 al mes durante 3 meses</b>. Después aplica la tarifa vigente en ese momento. No tienes que acordarte de renovar.' : 'Tu mensualidad se paga sola cada mes con tu tarjeta. No tienes que acordarte de renovar.'}</small></span></label>
         </div></div>
 `  : '';
       raiz.innerHTML = `<div class="mp">${atras}<div class="mp-titulo"><span class="ico">💳</span>Tarjeta</div>
@@ -174,7 +174,7 @@
           $('#mp-term').hidden = ciclo !== 'auto';
           if (ciclo === 'auto') {
             $('#mp-term-txt').textContent = promo
-              ? 'Autorizo a Tumbao a cobrar cada mes en mi tarjeta. Acepto una permanencia de 3 meses, en los que pago $125.000 al mes. Después de los 3 meses el cobro sigue automáticamente al valor vigente de la mensualidad cada mes, hasta que yo solicite cancelar escribiendo a Tumbao; la cancelación aplica al terminar el periodo ya pagado.'
+              ? 'Autorizo a Tumbao a cobrar cada mes en mi tarjeta. Acepto una permanencia de 3 meses, en los que pago $125.000 al mes. Después de los 3 meses aplica la tarifa vigente en ese momento y el cobro sigue automáticamente cada mes, hasta que yo solicite cancelar escribiendo a Tumbao; la cancelación aplica al terminar el periodo ya pagado.'
               : 'Autorizo a Tumbao a cobrar cada mes en mi tarjeta el valor vigente de la mensualidad. El cobro sigue automáticamente hasta que yo solicite cancelar escribiendo a Tumbao; la cancelación aplica al terminar el periodo ya pagado.';
           }
           pintarBoton();

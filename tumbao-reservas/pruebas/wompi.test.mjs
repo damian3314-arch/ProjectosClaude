@@ -230,18 +230,18 @@ titulo('5. La mensualidad sube a $140.000 el 1 de enero de 2027 (0229)');
   ok('el asistente conoce el valor de 2027 y puede decirlo (0229, ajustado en 0232 por orden de la dueña del 12 dic)', /'mensualidad_desde_2027_cop', 140000/.test(m) && /< date '2027-01-01'/.test(m));
   ok('precios_oficiales no la puede llamar el público', /revoke all on function public\.precios_oficiales\(\) from public, anon, authenticated/.test(m));
   const w = leer('../../tumbao-caja/src/index.js');
-  ok('el asistente NO anuncia cifras de 2027 ni subidas (asusta); solo dice «atrapa la tarifa 2026» y, si le preguntan directo, la verdad; no inventa precio de la clase suelta', /NO menciones por tu cuenta ningún valor de 2027 ni que la mensualidad vaya a subir/.test(w) && /Solo si te preguntan directamente cuánto vale en enero, di la verdad/.test(w) && /NO menciones ni insinúes un precio nuevo de la clase suelta/.test(w));
+  ok('el asistente NO anuncia cifras de 2027 ni subidas (asusta); solo dice «atrapa la tarifa 2026» y, si le preguntan por enero, no da cifras (dice que rige la tarifa vigente en ese momento); no inventa precio de la clase suelta', /NO menciones por tu cuenta ningún valor de 2027 ni que la mensualidad vaya a subir/.test(w) && /si te preguntan cuánto vale en enero, no des cifras/.test(w) && !/será \$140\.000/.test(w) && /NO menciones ni insinúes un precio nuevo de la clase suelta/.test(w));
 }
 
 titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
 {
   const promo = leer('../../docs/promo-fin-de-ano.js');
   const mens = leer('../../docs/mensualidad.html');
-  ok('el mensaje es el de Damián: cada año todo sube, mejor momento ahora, tarifa 2026, plan más largo, 2027 con el hábito hecho',
-     /Cada año todo sube/.test(promo) && /el mejor momento es ahora/.test(promo) && /tarifa 2026/.test(promo) && /tu plan dura 45 días/.test(promo)
+  ok('el mensaje es el de Damián: sin hablar de subidas, mejor momento ahora, tarifa 2026, plan más largo, 2027 con el hábito hecho',
+     !/todo sube/i.test(promo) && /El mejor momento es ahora/.test(promo) && /tarifa 2026/.test(promo) && /tu plan dura 45 días/.test(promo)
      && /empezar el 2027 con el hábito hecho y con el precio del 2026/.test(promo));
   const visible = (promo + mens).replace(/Date\.parse\([^)]*\)[^;]*;/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-  ok('la página dice «atrapa la tarifa 2026» ($125.000) con calidez y NO muestra ninguna cifra de 2027 ni habla de subida', /\$125\.000/.test(promo) && /Cada año todo sube/.test(promo) && !/140\.000/.test(promo) && !/140\.000/.test(leer('../../docs/pago-wompi.js')) && !/será de|pasa a|subirá|sube a/i.test(promo));
+  ok('la página dice «atrapa la tarifa 2026» ($125.000) con calidez y NO muestra ninguna cifra de 2027 ni habla de subida', /\$125\.000/.test(promo) && !/todo sube/i.test(promo) && !/140\.000/.test(promo) && !/140\.000/.test(leer('../../docs/pago-wompi.js')) && !/será de|pasa a|subirá|sube a/i.test(promo));
   ok('el precio de respaldo de la página cambia solo el 1 de enero (Bogotá)', /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(mens)
      && /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(leer('../../docs/2027.html')));
   ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor; si Wompi está apagado queda solo la transferencia', /id="pago-wompi" hidden/.test(mens) && /id="tiq-pago-wompi" hidden/.test(mens) && /if \(!cfg\) \{ raiz\.hidden = true; if \(o\.transferencia\) o\.transferencia\.hidden = false; return; \}/.test(leer('../../docs/pago-wompi.js')));
@@ -281,7 +281,7 @@ titulo('8. Cobro automático: $125.000 por 3 meses de permanencia (compras hasta
   ok('la permanencia solo se guarda si se compró hasta el 31 de diciembre', /permanencia_hasta = case when \(now\(\) at time zone ''America\/Bogota''\)::date <= date ''2026-12-31''/.test(m4));
   ok('la persona debe pagar los 3 cobros: una cancelación solicitada solo se cumple al completar la permanencia', /cancelacion_solicitada_at is not null and \(v_s\.permanencia_hasta is null or v_pagados >= v_min\)/.test(m4) && /wompi_solicitar_cancelacion/.test(m4));
   ok('conserva los permisos (solo el servicio)', !/grant execute[^;]*(anon|authenticated)/.test(m3 + m4) && /revoke all on function public\.wompi_solicitar_cancelacion\(text\) from public, anon, authenticated/.test(m4));
-  ok('el flujo dice: $125.000 al mes durante 3 meses de permanencia y luego sigue solo al valor vigente, SIN cifra de 2027', /Pagas <b>\$125\.000 al mes durante 3 meses<\/b> y después sigue solo\./.test(mod) && /Acepto una permanencia de 3 meses/.test(mod) && /al valor vigente de la mensualidad cada mes/.test(mod) && !/140/.test(mod) && /Recomendado/.test(mod));
+  ok('el flujo dice: $125.000 al mes durante 3 meses de permanencia y luego sigue solo al valor vigente, SIN cifra de 2027', /Atrapa y sostén tu tarifa de <b>\$125\.000 al mes durante 3 meses<\/b>\. Después aplica la tarifa vigente en ese momento/.test(mod) && /Acepto una permanencia de 3 meses/.test(mod) && /aplica la tarifa vigente en ese momento y el cobro sigue automáticamente cada mes/.test(mod) && !/140/.test(mod) && /Recomendado/.test(mod));
   ok('el flujo NO promete avisos por WhatsApp de renovación ni cancelación', !/te avisamos|te escribimos|antes de la fecha del siguiente cobro|renovar o cancelar/i.test(mod));
   ok('la versión de los términos depende de la fecha (promo hasta el 31 dic) y se guarda', /TERMINOS_PROMO = 'v3-2026-12-perm3-125'/.test(w) && /terminosHoy\(\)/.test(w));
   ok('el cobro automático solo con tarjeta Visa/Mastercard y a quien aceptó los términos', /acepta/.test(w) && /\^\[45\]/.test(mod));
