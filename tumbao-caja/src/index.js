@@ -1955,6 +1955,24 @@ const PLANTILLAS_WA = [
       { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
     ],
   },
+  {
+    // 15 dic 2026 (Damián): aviso de servicio cuando una clase con reservas se cancela. UTILITY, sin oferta ni palabras que Meta
+    // confunda con autenticación (por eso dice «número de tu reserva»). Se encola con clase_cancelada_avisar(clase_id, true).
+    name: 'clase_cancelada',
+    language: 'es',
+    category: 'UTILITY',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}}, te informamos que la clase {{2}} del {{3}} en Tumbao no se va a dictar. Lamentamos el inconveniente 🧡\n\n' +
+          'Tu reserva sigue vigente: entra a tumbaobaila.com/reprogramar.html con el número de tu reserva y elige otro día, sin costo.\n\n' +
+          '¿Dudas? Escríbenos al 301 783 3550.',
+        example: { body_text: [['Laura', 'Rumba básica de las 5:00 pm', 'martes 15 de diciembre']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+    ],
+  },
   // ── Cierre de septiembre 2026 (28-30 sep, pedido por Damián: sin descuento) ──
   {
     // Aviso de cuenta, no promoción: la fecha de vencimiento es del cliente.
