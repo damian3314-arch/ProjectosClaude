@@ -1,14 +1,13 @@
 /* Pago con Wompi · flujo sencillo (Damián, 12 dic 2026).
  *
  * La persona hace UNA cosa por pantalla:
- *   1) elige cómo pagar (tres botones grandes: tarjeta · Nequi/PSE/Bancolombia · transferencia),
+ *   1) elige cómo pagar (dos botones grandes: transferencia o Bre-B, que no cobra comisión, y tarjeta, que es la única que pasa por Wompi),
  *   2) avanza en lo que eligió y paga.
  *
  * Sirve para la mensualidad y para la tiquetera. Qué hace cada opción:
  *   · Tarjeta  → formulario propio. El número va DIRECTO del navegador a Wompi (POST /tokens/cards con la llave pública) y vuelve un token
  *                de un solo uso: ni el número ni el código de seguridad pasan por nuestro servidor ni se guardan. Solo mensualidad:
  *                pregunta si quiere pagar solo este mes o dejar el cobro automático (con su autorización escrita).
- *   · Nequi, PSE o Bancolombia → la página segura de Wompi (ahí se escoge Nequi, banco o Bancolombia y se paga).
  *   · Transferencia → el QR y los datos de siempre (los pone la página: opciones.transferencia).
  * Si el servidor dice que Wompi no está activo, esto no se muestra y queda solo la transferencia.
  *
@@ -116,11 +115,10 @@
       raiz.innerHTML = `<div class="mp">
         <h3>¿Cómo quieres pagar?</h3>
         <div class="mp-ops">
-          <button type="button" class="mp-op" data-m="tarjeta"><span class="ico">💳</span><span><b>Tarjeta</b><small>Débito o crédito</small></span><span class="fl">›</span></button>
-          <button type="button" class="mp-op" data-m="otros"><span class="ico">📲</span><span><b>Nequi, PSE o Bancolombia</b><small>Desde tu celular o tu banco</small></span><span class="fl">›</span></button>
-          <button type="button" class="mp-op" data-m="transferencia"><span class="ico">🏦</span><span><b>Transferencia</b><small>Con el QR o la llave Bre-B</small></span><span class="fl">›</span></button>
+          <button type="button" class="mp-op" data-m="transferencia"><span class="ico">🏦</span><span><span class="mp-reco">Recomendado</span><b>Transferencia o Bre-B</b><small>Con el QR o la llave, desde Nequi, Bancolombia o tu banco</small></span><span class="fl">›</span></button>
+          <button type="button" class="mp-op" data-m="tarjeta"><span class="ico">💳</span><span><b>Tarjeta</b><small>${auto ? 'Débito o crédito · puedes activar el cobro automático' : 'Débito o crédito'}</small></span><span class="fl">›</span></button>
         </div></div>`;
-      for (const b of raiz.querySelectorAll('.mp-op')) b.addEventListener('click', () => { if (o.alElegir) o.alElegir(b.dataset.m); ({ tarjeta, otros, transferencia })[b.dataset.m](); });
+      for (const b of raiz.querySelectorAll('.mp-op')) b.addEventListener('click', () => { if (o.alElegir) o.alElegir(b.dataset.m); ({ tarjeta, transferencia })[b.dataset.m](); });
     };
 
     const atras = '<button type="button" class="mp-atras" data-atras>← Cambiar forma de pago</button>';
@@ -131,29 +129,6 @@
       conAtras();
       if (o.transferencia) o.transferencia.hidden = false;
       raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    /* ── Nequi, PSE o Bancolombia: la página segura de Wompi ── */
-    function otros() {
-      raiz.innerHTML = `<div class="mp">${atras}<div class="mp-titulo"><span class="ico">📲</span>Nequi, PSE o Bancolombia</div>
-        <p>Te llevamos a la página segura de <b>Wompi</b>. Ahí escoges <b>Nequi</b>, tu <b>banco</b> o <b>Bancolombia</b> y pagas <b>${pesos(o.valor)}</b>.</p>
-        <button type="button" class="mp-btn" id="mp-ir">Continuar</button><div class="mp-err" id="mp-err" role="alert"></div></div>`;
-      conAtras();
-      raiz.querySelector('#mp-ir').addEventListener('click', async (ev) => {
-        const b = ev.currentTarget; if (ocupado) return;
-        ocupado = true; b.disabled = true; b.textContent = 'Abriendo Wompi…';
-        try {
-          const d = await post(o.api, '/iniciar', o.cuerpoIniciar(false));
-          const q = new URLSearchParams({
-            'public-key': d.public_key, currency: d.moneda, 'amount-in-cents': String(d.centavos), reference: d.referencia, 'signature:integrity': d.firma,
-            'redirect-url': o.retorno(d.referencia),
-            'customer-data:full-name': String(o.nombre || '').slice(0, 60), 'customer-data:phone-number': String(o.celular || '').replace(/\D/g, '').slice(-10),
-          });
-          location.href = 'https://checkout.wompi.co/p/?' + q.toString();
-        } catch (e) {
-          raiz.querySelector('#mp-err').textContent = e.message; ocupado = false; b.disabled = false; b.textContent = 'Continuar';
-        }
-      });
     }
 
     /* ── Tarjeta ── */

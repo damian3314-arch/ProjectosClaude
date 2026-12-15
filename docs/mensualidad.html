@@ -1717,7 +1717,7 @@ const CONFIG = {
     $('#d-cuenta').textContent = CONFIG.PAGO.cuenta;
     $('#d-titular').textContent = CONFIG.PAGO.titular;
     $('#qr').src = CONFIG.PAGO.qr;
-    montarPagoMensualidad();   // elegir cómo pagar (tarjeta · Nequi/PSE/Bancolombia · transferencia); si Wompi está apagado solo queda la transferencia
+    montarPagoMensualidad();   // elegir cómo pagar (transferencia o Bre-B · tarjeta); si Wompi está apagado solo queda la transferencia
   }
 
   for (const b of document.querySelectorAll('.copiar')) {
