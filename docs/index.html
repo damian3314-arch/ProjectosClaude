@@ -1029,6 +1029,10 @@ const CONFIG = {
   /* 17 nov · aguinaldos: etiqueta en el día, nota en el contador y franja de arriba */
   .dia{position:relative}
   .dia-promo{display:block;margin-top:.25rem;padding:.12rem .4rem;border-radius:99px;font-size:.62rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#2b1204;background:linear-gradient(135deg,#ffd0a8,#ff9a5c)}
+  .especial{margin:0 0 1rem;padding:1rem 1.1rem;border-radius:16px;text-align:center;color:#26101a;background:linear-gradient(90deg,#ff8a3d,#ff2e8f);box-shadow:0 6px 22px rgba(255,46,143,.35)}
+  .especial .e1{display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .especial .e2{display:block;margin:.15rem 0;font-size:1.5rem;font-weight:800;line-height:1.15}
+  .especial .e3{display:block;font-size:.95rem;font-weight:600;line-height:1.35}
   .promo-nota{margin:0;padding:.7rem .85rem;border-radius:12px;font-size:.88rem;line-height:1.4;background:rgba(255,193,77,.12);border:1px solid rgba(255,193,77,.4);color:var(--tx)}
   .promo-nota b{color:#ffc14d}
   .franja-aguinaldos{display:flex;align-items:center;gap:.7rem;width:100%;margin:0 0 .8rem;padding:.75rem .9rem;border:1px solid rgba(255,193,77,.5);border-radius:16px;cursor:pointer;text-align:left;font:inherit;color:var(--tx);
@@ -1174,6 +1178,14 @@ const CONFIG = {
   <!-- La invitación a tiquetera y mensualidad va justo debajo del
        logo: es lo primero que se lee. Solo se ve en el paso 1; mientras
        alguien está pagando su clase no se le pone nada encima. -->
+
+  <!-- Especial de fin de año (Damián, 18 dic 2026): clase suelta a $10.000 el viernes 18 y el sábado 19. El precio sale de la clase
+       (precio_cop = 10000, migración 0241); esto solo lo anuncia y se apaga solo el 20 de diciembre. -->
+  <div class="especial" id="especial" hidden>
+    <span class="e1">🎉 Especial de fin de año</span>
+    <span class="e2">Clase suelta $10.000</span>
+    <span class="e3" id="especial-dias"></span>
+  </div>
 
   <!-- La clase nueva. Nace oculta y la enciende CONFIG.NUEVA. -->
   <div class="nueva-clase" id="nueva-clase" hidden>
@@ -2010,6 +2022,19 @@ const CONFIG = {
     const horas = P.solo_horas && P.solo_horas[fecha];
     return !horas || (!!c && horas.indexOf(horaBogota(c.fecha_hora)) >= 0);
   }
+  /* Especial de fin de año: anuncio visible hasta el final del sábado 19 de diciembre de 2026 (hora de Bogotá). */
+  (function especialFinDeAnio(){
+    try {
+      const ahora = Date.now(), fin = Date.parse('2026-12-20T00:00:00-05:00'), sab = Date.parse('2026-12-19T00:00:00-05:00');
+      if (ahora >= fin) return;
+      const el = document.getElementById('especial'), d = document.getElementById('especial-dias');
+      if (!el || !d) return;
+      d.textContent = ahora >= sab
+        ? 'Sábado 19 de diciembre · 8:00 am y 9:00 am. ¡Ven con tu parcer@!'
+        : 'Viernes 18 (7:00 am, 6:00 pm y 7:00 pm) y sábado 19 de diciembre (8:00 am y 9:00 am). ¡Ven con tu parcer@!';
+      el.hidden = false;
+    } catch (e) { /* sin anuncio, la página sigue igual */ }
+  })();
   function promoAplica(){
     const P = CONFIG.PROMO_DOS;
     if (!(P && tipo === 'suelta' && diaActivo && P.dias.indexOf(diaActivo) >= 0)) return false;

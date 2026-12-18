@@ -5095,7 +5095,7 @@ const CONFIG = {
   // viejos que ya lo tienen guardado se siguen pintando: eso lo resuelve
   // CONCEPTOS_RETIRADOS, aquí abajo.
   const CONCEPTOS = [
-    { s:'ingreso', c:'clase_suelta',      n:'Clase suelta',      v:15000  },
+    { s:'ingreso', c:'clase_suelta',      n:'Clase suelta',      v:(Date.now() >= Date.parse('2026-12-18T00:00:00-05:00') && Date.now() < Date.parse('2026-12-20T00:00:00-05:00') ? 10000 : 15000) },  // especial de fin de año: $10.000 el 18 y 19 dic 2026
     { s:'ingreso', c:'media_mensualidad', n:'Media mensualidad', v:null   },
     { s:'ingreso', c:'mensualidad',       n:'Mensualidad',       v:(Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000) },
     { s:'ingreso', c:'cumpleanos',        n:'Cumpleaños',        v:250000 },
