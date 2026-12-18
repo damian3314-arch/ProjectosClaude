@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tumbao · Diciembre: opciones para vender más</title>
+<style>
+  @font-face{font-family:Fredoka;src:url(../fuentes/Fredoka-400.ttf);font-weight:400}
+  @font-face{font-family:Fredoka;src:url(../fuentes/Fredoka-500.ttf);font-weight:500}
+  @font-face{font-family:Fredoka;src:url(../fuentes/Fredoka-600.ttf);font-weight:600}
+  @font-face{font-family:Fredoka;src:url(../fuentes/Fredoka-700.ttf);font-weight:700}
+  :root{--v1:#2a0d52;--v2:#4a1580;--pink:#ff1a8c;--pink2:#ff5fae;--oro:#f6c453;--lila:#e9d9ff;--blanco:#fff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1080px;background:linear-gradient(180deg,var(--v1) 0%,#3b1170 55%,#2a0d52 100%);color:var(--blanco);font-family:Fredoka,sans-serif;-webkit-font-smoothing:antialiased;padding:64px 56px 56px}
+  header{display:flex;align-items:center;gap:28px;margin-bottom:34px}
+  header img{height:92px}
+  h1{font-size:60px;line-height:1.02;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink2),#ff9a3d);-webkit-background-clip:text;color:transparent}
+  .sub{font-size:27px;color:var(--lila);margin-top:10px;font-weight:400}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 38px}
+  .dato{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:22px;padding:18px 16px}
+  .dato b{display:block;font-size:40px;color:var(--oro);font-weight:700;line-height:1}
+  .dato span{display:block;font-size:19px;color:var(--lila);margin-top:8px;line-height:1.2}
+  .seccion{margin-bottom:34px}
+  .seccion h2{font-size:34px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+  .seccion h2 i{font-style:normal;background:var(--pink);border-radius:50%;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:26px}
+  .cards{display:grid;gap:14px}
+  .grande{border-radius:30px;padding:30px 30px 28px;margin-bottom:18px}
+  .grande h3{font-size:40px;margin-bottom:8px}
+  .grande .que{font-size:25px;line-height:1.28;color:var(--lila);margin-bottom:14px}
+  .grande .que b{color:#fff;font-weight:600}
+  .grande ul{list-style:none;display:grid;gap:9px}
+  .grande li{font-size:23px;line-height:1.25;color:var(--lila);padding-left:34px;position:relative}
+  .grande li:before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--pink)}
+  .grande li b{color:#fff;font-weight:600}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--pink);font-size:32px;font-weight:700;margin-right:16px;vertical-align:middle}
+  .destacada{background:linear-gradient(135deg,rgba(255,26,140,.28),rgba(255,95,174,.10));border-color:var(--pink)}
+  .sello{display:inline-block;background:var(--oro);color:#2a0d52;font-weight:700;font-size:19px;border-radius:999px;padding:6px 16px;margin-bottom:12px}
+  .c3{grid-template-columns:repeat(3,1fr)} .c2{grid-template-columns:repeat(2,1fr)}
+  .card{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.2);border-radius:26px;padding:22px 20px 20px;position:relative;min-height:0}
+  .card.compite{border-color:var(--oro);background:rgba(246,196,83,.09)}
+  .card h3{font-size:31px;line-height:1.1;font-weight:700;margin-bottom:10px}
+  .card p{font-size:23px;line-height:1.28;color:var(--lila);font-weight:400}
+  .card p b{color:var(--blanco);font-weight:600}
+  .tag{position:absolute;left:20px;bottom:18px;font-size:17px;font-weight:600;border-radius:999px;padding:6px 14px}
+  .si{background:var(--pink);color:#fff} .no{background:var(--oro);color:#2a0d52}
+  .card{padding-bottom:22px}
+  .reco{margin-top:6px;background:linear-gradient(135deg,var(--pink),#d4126f);border-radius:30px;padding:26px 30px}
+  .reco h2{font-size:32px;margin-bottom:8px}
+  .reco p{font-size:24px;line-height:1.3;font-weight:500}
+  .leyenda{display:flex;gap:24px;margin:2px 0 26px;font-size:20px;color:var(--lila);align-items:center}
+  .leyenda span b{display:inline-block;border-radius:999px;padding:4px 12px;font-size:17px;margin-right:8px;font-weight:600}
+  footer{margin-top:22px;font-size:17px;color:#bda4ea;line-height:1.3}
+</style>
+<header>
+  <img src="logo-tumbao.png" alt="Tumbao">
+  <div>
+    <h1>Diciembre: 3 ideas<br>para <em>vender más</em></h1>
+    <div class="sub">Con los 45 días de vigencia como ancla del mes.</div>
+  </div>
+</header>
+
+<section class="datos">
+  <div class="dato"><b>$10,5M</b><span>vendido en noviembre, de una meta de $16M</span></div>
+  <div class="dato"><b>23</b><span>mensualidades vencen en 14 días ($2,9M en juego)</span></div>
+  <div class="dato"><b>52</b><span>personas sin plan con 3 o más clases sueltas en 45 días</span></div>
+</section>
+
+<section class="card grande destacada">
+  <span class="sello">LA IDEA ESTRELLA</span>
+  <h3><span class="num">1</span>Clase de Año Nuevo · viernes 18 de dic</h3>
+  <p class="que"><b>"Tu plan es tu entrada."</b> Una clase especial de bienvenida al año nuevo, solo para quien tiene mensualidad o tiquetera activa.</p>
+  <ul>
+    <li><b>Cupos limitados:</b> se reserva en la página y Timba dice cuántos quedan.</li>
+    <li><b>Quien quiere entrar compra antes del 18:</b> con los 45 días puede comprar hoy y bailar hasta enero.</li>
+    <li><b>Sin rebajas:</b> es una clase que ya das, con un tema y una fecha. Hora propuesta: 7 pm.</li>
+  </ul>
+</section>
+
+<section class="card grande">
+  <h3><span class="num">2</span>Renueva y conserva tu horario</h3>
+  <p class="que">Las <b>23 mensualidades que vencen en 14 días</b> son el dinero más cercano del mes.</p>
+  <ul>
+    <li><b>Aviso personal antes de vencer,</b> por Timba y en recepción, con su horario.</li>
+    <li><b>Renovar asegura su lugar</b> en la Clase de Año Nuevo del 18 de dic.</li>
+    <li><b>Meta:</b> pasar de renovar 5 de cada 10 a 7 de cada 10.</li>
+  </ul>
+</section>
+
+<section class="card grande">
+  <h3><span class="num">3</span>Invitado de diciembre</h3>
+  <p class="que">Para ganar clientes nuevos: <b>trae a una amiga o un amigo que nunca haya bailado en Tumbao.</b></p>
+  <ul>
+    <li><b>El invitado paga su clase y reciben una clase de premio.</b></li>
+    <li><b>Vale una vez al mes</b> para quien tiene mensualidad o tiquetera activa.</li>
+    <li><b>Campaña de diciembre:</b> el invitado llega con alguien conocida y es la mejor puerta para volverse mensualidad.</li>
+  </ul>
+</section>
+
+<section class="reco">
+  <h2>Cómo arrancar</h2>
+  <p>Esta semana, <b>renovaciones</b> y <b>anunciar la Clase de Año Nuevo del 18</b>. En la semana de la prima (14 al 20 de dic), <b>invitado de diciembre</b>.</p>
+</section>
+
+<footer>Cifras de la base de Tumbao a 30 de noviembre de 2026. La hora de la Clase del 18 de diciembre y la clase de premio del invitado necesitan tu aprobación.</footer>
