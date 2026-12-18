@@ -286,10 +286,30 @@ body.chat-on .aura i{animation-duration:9s}
 .proof b{color:var(--fg);font-weight:600}
 .static{padding:18px 22px;display:grid;gap:10px;font-size:15.5px}
 .static b{font-weight:600}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
 .how div{border-top:2px solid var(--fg);padding-top:10px;font-size:14.5px;color:var(--muted);min-width:0}
 .how b{display:block;color:var(--fg);font-size:16px;font-weight:600;margin-bottom:2px}
+@media (max-width:680px){.how{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.how{grid-template-columns:1fr}}
+
+/* ANTES Y DESPUÉS */
+.ba{padding-block:52px;border-top:1px solid var(--line)}
+.ba h2{font-size:clamp(26px,5.4vw,38px);line-height:1.1;margin-top:6px}
+.ba h2 em{color:var(--accent-t)}
+.ba .lead{color:var(--muted);margin-top:8px;font-size:16px}
+.ba .tabs{margin-top:18px}
+.ba .tab[aria-selected="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.ba-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ba-head{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ba-head span:last-child{color:var(--k)}
+.ba-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.ba-row:last-child{border-bottom:0}
+.ba-row b{font-weight:600}
+.ba-row .a{color:var(--muted)}
+.ba-row .d{color:var(--fg);display:flex;gap:8px}
+.ba-row .d:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--k);margin-top:7px}
+.ba-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+@media (max-width:560px){.ba-head{display:none}.ba-row{grid-template-columns:1fr;gap:4px}.ba-row .a:before{content:"Antes: "}.ba-row .a{font-size:14px}}
 
 /* QUIÉN */
 .trust{padding-block:52px 40px;border-top:1px solid var(--line)}
@@ -405,9 +425,63 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <div data-rv="0"><b>1. Te escribo por WhatsApp</b>Leo tu caso y te cuento cómo lo veo.</div>
       <div data-rv="1"><b>2. Llamada de 30 min</b>Por Meet y sin costo, si ves que hay camino.</div>
       <div data-rv="2"><b>3. Propuesta en 48 horas</b>Qué hago, cuánto cuesta y cuándo lo entrego. Lo dejo funcionando y capacito a tu equipo.</div>
+      <div data-rv="3"><b>4. Decides tú</b>La llamada y la propuesta no te obligan a contratar.</div>
     </div>
   </div>
 </section>
+
+<!-- 2b. ANTES Y DESPUÉS (idea tomada de numbi.ai) -->
+<section class="ba" id="antes-despues">
+  <div class="wrap">
+    <span class="label" data-rv="0">Antes y después</span>
+    <h2 data-fill>Así se ve tu operación <em>antes y después</em>.</h2>
+    <p class="lead">Cada negocio se desordena distinto. Elige el tuyo.</p>
+    <div class="tabs" role="tablist" aria-label="Tipo de negocio" id="baTabs">
+      <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="ba-tienda" id="bt-tienda"><i style="background:var(--c-software)"></i>Tienda o restaurante</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ba-academia" id="bt-academia" tabindex="-1"><i style="background:var(--c-ia)"></i>Academia o gimnasio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ba-taller" id="bt-taller" tabindex="-1"><i style="background:var(--c-procesos)"></i>Taller o comercio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ba-ventas" id="bt-ventas" tabindex="-1"><i style="background:var(--c-datos)"></i>Equipo de ventas</button>
+    </div>
+
+    <div class="ba-card" role="tabpanel" id="ba-tienda" aria-labelledby="bt-tienda" style="--k:var(--t-software)">
+      <div class="ba-head"><span>Tema</span><span>Antes</span><span>Después</span></div>
+      <div class="ba-row"><b>Ventas del día</b><span class="a">En el cuaderno o de memoria</span><span class="d">En el POS, al cerrar la caja</span></div>
+      <div class="ba-row"><b>Cuadre de caja</b><span class="a">Diferencias que nadie explica</span><span class="d">Cuadre por medio de pago</span></div>
+      <div class="ba-row"><b>Inventario</b><span class="a">Se cuenta cuando ya se acabó</span><span class="d">Existencias a la vista</span></div>
+      <div class="ba-row"><b>Factura electrónica</b><span class="a">Aparte, a mano</span><span class="d">Sale desde la misma venta</span></div>
+      <div class="ba-foot"><span>Implementación de sistemas POS e inventario</span><a class="cta ghost" href="#inicio">Contar mi caso ↑</a></div>
+    </div>
+
+    <div class="ba-card" role="tabpanel" id="ba-academia" aria-labelledby="bt-academia" style="--k:var(--t-ia)" hidden>
+      <div class="ba-head"><span>Tema</span><span>Antes</span><span>Después</span></div>
+      <div class="ba-row"><b>Reservas</b><span class="a">Por chat, una por una</span><span class="d">En una página, con los cupos en línea</span></div>
+      <div class="ba-row"><b>Cupos por clase</b><span class="a">Unas llenas de más y otras vacías</span><span class="d">Tope por horario</span></div>
+      <div class="ba-row"><b>Mensualidades por vencer</b><span class="a">Te enteras cuando ya no vienen</span><span class="d">Aviso por WhatsApp antes del vencimiento</span></div>
+      <div class="ba-row"><b>Cierre de caja</b><span class="a">Planillas sueltas</span><span class="d">Un cierre diario en un solo lugar</span></div>
+      <div class="ba-foot"><span>Como lo armé para Tumbao</span><a class="cta ghost" href="#inicio">Contar mi caso ↑</a></div>
+    </div>
+
+    <div class="ba-card" role="tabpanel" id="ba-taller" aria-labelledby="bt-taller" style="--k:var(--t-procesos)" hidden>
+      <div class="ba-head"><span>Tema</span><span>Antes</span><span>Después</span></div>
+      <div class="ba-row"><b>Gastos del mes</b><span class="a">Fotos sueltas en el chat</span><span class="d">En una tabla, por categoría</span></div>
+      <div class="ba-row"><b>Ingresos por cuenta</b><span class="a">Extractos sin cruzar</span><span class="d">Cruzados con el cierre de caja</span></div>
+      <div class="ba-row"><b>Cierre del mes</b><span class="a">Toma días y nadie lo quiere hacer</span><span class="d">Tablero listo para revisar</span></div>
+      <div class="ba-foot"><span>Como lo armé para la Joyería Tanya Santiago</span><a class="cta ghost" href="#inicio">Contar mi caso ↑</a></div>
+    </div>
+
+    <div class="ba-card" role="tabpanel" id="ba-ventas" aria-labelledby="bt-ventas" style="--k:var(--t-datos)" hidden>
+      <div class="ba-head"><span>Tema</span><span>Antes</span><span>Después</span></div>
+      <div class="ba-row"><b>Leads nuevos</b><span class="a">Esperan horas a que alguien les escriba</span><span class="d">Saludo por WhatsApp en minutos</span></div>
+      <div class="ba-row"><b>Tareas del día</b><span class="a">Cientos, sin prioridad</span><span class="d">Pocas, las que mueven ventas</span></div>
+      <div class="ba-row"><b>Antes de una demo</b><span class="a">Llegas sin contexto</span><span class="d">Resumen del cliente listo</span></div>
+      <div class="ba-foot"><span>Asistentes de IA para tu equipo comercial</span><a class="cta ghost" href="#inicio">Contar mi caso ↑</a></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var t=document.querySelectorAll('#baTabs .tab');function sel(b){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+t.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=t[(i+k+t.length)%t.length];sel(n);n.focus()}})})})();
+</script>
 
 <!-- 3. QUIÉN -->
 <section class="trust" id="quien">
@@ -646,7 +720,7 @@ healthReady.then(() => { const utm = attribution(); track('visit', Object.keys(u
 $('#tabs').innerHTML = ORDER.map(k => `<button type="button" class="tab" role="tab" id="tab-${k}" aria-controls="panel" data-k="${k}"><i style="background:var(${SOL[k].color})"></i>${SOL[k].name}</button>`).join('');
 function showSol(k, adapt){
   const s = SOL[k];
-  document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.k === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('#tabs .tab').forEach(t => { const on = t.dataset.k === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
   const panel = $('#panel'); panel.dataset.k = k; panel.style.setProperty('--tone', `var(${s.color})`); panel.setAttribute('aria-labelledby', 'tab-' + k);
   panel.innerHTML = `<div class="panel-top"><span class="label">${s.name}</span><h3>${s.title}</h3><p>${s.lead}</p></div>
     <div class="incl">${s.items.map(([b,t]) => `<div><p><b>${b}</b><span>${t}</span></p></div>`).join('')}</div>
@@ -654,7 +728,7 @@ function showSol(k, adapt){
   $('#panelCta').onclick = focusChatSoon;
   if (adapt){ $('#solLabel').textContent = 'Lo que necesitas'; $('#solTitle').innerHTML = `Así resolvemos <em>${s.of}</em>.`; $('#solLead').textContent = 'Esto es lo que incluye.'; }
 }
-document.querySelectorAll('.tab').forEach(t => {
+document.querySelectorAll('#tabs .tab').forEach(t => {
   t.onclick = () => showSol(t.dataset.k, false);
   t.onkeydown = e => {
     const i = ORDER.indexOf(t.dataset.k); let n = null;
