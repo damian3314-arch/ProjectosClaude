@@ -52,6 +52,12 @@ const CONFIG = {
   // para que lo ya reservado se siga leyendo bien.
   // 17 nov: avisos por día para quien está reservando. Se ven al elegir ese día y otra vez en el resumen. `hasta`: se apagan solos.
   AVISOS_DIA: {
+    '2026-12-22': {
+      emoji: '🎅', titulo: 'Novena bailable', hasta: '2026-12-23T00:00:00-05:00',
+      texto: 'Hoy bailamos la novena en Tumbao. ¡Ven con toda la energía navideña!',
+      opcional: 'Trae tu gorro navideño y úsalo en clase.',
+      corto: 'Novena bailable: trae tu gorro navideño.'
+    },
     '2026-11-19': {
       emoji: '🎄', titulo: 'Simulacro navideño', hasta: '2026-11-20T00:00:00-05:00',
       texto: 'Bailaremos al ritmo del sabor de la Navidad. Este jueves las clases de la noche son de <b>6:00 a 7:00 p. m.</b> y de <b>7:30 a 8:30 p. m.</b>',
@@ -1182,8 +1188,8 @@ const CONFIG = {
   <!-- Especial de fin de año (Damián, 18 dic 2026): clase suelta a $10.000 el viernes 18 y el sábado 19. El precio sale de la clase
        (precio_cop = 10000, migración 0241); esto solo lo anuncia y se apaga solo el 20 de diciembre. -->
   <div class="especial" id="especial" hidden>
-    <span class="e1">🎉 Especial de fin de año</span>
-    <span class="e2">Clase suelta $10.000</span>
+    <span class="e1" id="especial-ceja">🎉 Especial de fin de año</span>
+    <span class="e2" id="especial-precio">Clase suelta $10.000</span>
     <span class="e3" id="especial-dias"></span>
   </div>
 
@@ -2022,16 +2028,25 @@ const CONFIG = {
     const horas = P.solo_horas && P.solo_horas[fecha];
     return !horas || (!!c && horas.indexOf(horaBogota(c.fecha_hora)) >= 0);
   }
-  /* Especial de fin de año: anuncio visible hasta el final del sábado 19 de diciembre de 2026 (hora de Bogotá). */
+  /* Especiales de fin de año (Damián): viernes 18 y sábado 19 a $10.000 y, del martes 22 al jueves 24, a $12.000 (especial navideño).
+     El precio sale de cada clase (precio_cop); esto solo lo anuncia, cada uno en su ventana, hora de Bogotá. */
   (function especialFinDeAnio(){
     try {
-      const ahora = Date.now(), fin = Date.parse('2026-12-20T00:00:00-05:00'), sab = Date.parse('2026-12-19T00:00:00-05:00');
-      if (ahora >= fin) return;
+      const t = Date.now(), ms = (f) => Date.parse(f + 'T00:00:00-05:00');
+      let ceja, precio, dias;
+      if (t < ms('2026-12-20')) {
+        ceja = '🎉 Especial de fin de año'; precio = 'Clase suelta $10.000';
+        dias = t >= ms('2026-12-19') ? 'Sábado 19 de diciembre · 8:00 am y 9:00 am. ¡Ven con tu parcer@!'
+          : 'Viernes 18 (7:00 am, 6:00 pm y 7:00 pm) y sábado 19 de diciembre (8:00 am y 9:00 am). ¡Ven con tu parcer@!';
+      } else if (t >= ms('2026-12-22') - 2 * 864e5 && t < ms('2026-12-25')) {
+        ceja = '🎅 Especial navideño'; precio = 'Clase suelta $12.000';
+        dias = 'Martes 22 (novena bailable), miércoles 23 (remate navideño) y jueves 24 de diciembre. ¡Ven con tu parcer@!';
+      } else return;
       const el = document.getElementById('especial'), d = document.getElementById('especial-dias');
       if (!el || !d) return;
-      d.textContent = ahora >= sab
-        ? 'Sábado 19 de diciembre · 8:00 am y 9:00 am. ¡Ven con tu parcer@!'
-        : 'Viernes 18 (7:00 am, 6:00 pm y 7:00 pm) y sábado 19 de diciembre (8:00 am y 9:00 am). ¡Ven con tu parcer@!';
+      document.getElementById('especial-ceja').textContent = ceja;
+      document.getElementById('especial-precio').textContent = precio;
+      d.textContent = dias;
       el.hidden = false;
     } catch (e) { /* sin anuncio, la página sigue igual */ }
   })();
