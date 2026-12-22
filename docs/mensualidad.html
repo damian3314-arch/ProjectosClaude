@@ -1381,7 +1381,7 @@ const CONFIG = {
   let horas = [];          // los cupos que devolvió el servidor
   let horaElegida = null;  // 'HH:MM'
   // Precio de respaldo si el servidor no contesta: el del año que corre (sube el 1 de enero de 2027).
-  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000);
+  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 139000 : 125000);
   let valorCop = VALOR_BASE;
   let solicitud = null;    // { id, estado }
   // 29 oct: «nueva» = primera vez (registro completo) · «renovacion» = ya es alumna (nombre, celular y a pagar).

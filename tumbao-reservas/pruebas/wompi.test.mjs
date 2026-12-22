@@ -242,7 +242,7 @@ titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
      && /empezar el 2027 con el hábito hecho y con el precio del 2026/.test(promo));
   const visible = (promo + mens).replace(/Date\.parse\([^)]*\)[^;]*;/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   ok('la página dice «atrapa la tarifa 2026» ($125.000) con calidez y NO muestra ninguna cifra de 2027 ni habla de subida', /\$125\.000/.test(promo) && !/todo sube/i.test(promo) && !/140\.000/.test(promo) && !/140\.000/.test(leer('../../docs/pago-wompi.js')) && !/será de|pasa a|subirá|sube a/i.test(promo));
-  ok('el precio de respaldo de la página cambia solo el 1 de enero (Bogotá)', /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 140000 : 125000/.test(mens)
+  ok('el precio de respaldo de la página cambia solo el 1 de enero (Bogotá)', /Date\.now\(\) >= Date\.parse\('2027-01-01T00:00:00-05:00'\) \? 139000 : 125000/.test(mens)
      && !/140000|140\.000/.test(leer('../../docs/2027.html')));   // 22 dic: orden de Damián, la página 2027 no lleva ninguna cifra de 2027
   ok('el pago con Wompi está oculto por defecto (hidden) y solo lo muestra el servidor; si Wompi está apagado queda solo la transferencia', /id="pago-wompi" hidden/.test(mens) && /id="tiq-pago-wompi" hidden/.test(mens) && /if \(!cfg\) \{ raiz\.hidden = true; if \(o\.transferencia\) o\.transferencia\.hidden = false; return; \}/.test(leer('../../docs/pago-wompi.js')));
   ok('el cobro automático solo se ofrece si el servidor lo declara (cfg.recurrente) y solo en mensualidad', /const auto = o\.tipo === 'mensualidad' && !!cfg\.recurrente/.test(leer('../../docs/pago-wompi.js')));
