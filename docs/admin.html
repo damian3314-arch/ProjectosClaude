@@ -1299,6 +1299,8 @@ const CONFIG = {
   .mens-botones .btn{text-align:center; white-space:nowrap}
   /* El encabezado de cada grupo. Sin esto las cuatro secciones salían
      pegadas y la cola de espera no se leía como cola. */
+  .mens-activas,.mens-hist{margin-top:.8rem}
+  .mens-activas>summary,.mens-hist>summary{cursor:pointer;font-weight:600;padding:.6rem 0}
   .mens-grupo{display:flex; align-items:center; gap:.5rem;
     margin:1.1rem 0 .45rem; font-size:.7rem; font-weight:800;
     letter-spacing:.06em; text-transform:uppercase; color:var(--tx-3)}
@@ -5421,9 +5423,25 @@ const CONFIG = {
     globo.hidden = porHacer === 0;
     globo.textContent = String(porHacer);
 
+    /* 22 dic: lo que AdminGym ya tiene activo, a la vista y ordenado por hora. Lo que se sincroniza como activa NO vuelve a
+       aparecer como «por pasar»: el servidor cierra solo las solicitudes de quien ya está activa (0255). */
+    const activas = d.activas || [];
+    const fmtF = (f) => String(f || '').slice(0, 10).split('-').reverse().slice(0, 2).join('/');
+    const activasHtml = activas.length
+      ? `<details class="mens-activas"><summary>Activas hoy · ${activas.length}</summary>` +
+        [...new Set(activas.map(x => x.hora))].map(h => {
+          const g = activas.filter(x => x.hora === h);
+          const et = (cupos.find(c => c.hora === h) || {}).etiqueta || h;
+          return `<div class="mens-grupo">${esc(et)}<span class="mens-cuantas">${g.length}</span></div>` +
+            g.map(x => `<div class="fila mens"><div class="mens-quien"><b>${esc(x.nombre)}</b>` +
+              `<span class="et">${Number(x.dias) <= 5 ? 'vence en ' + x.dias + ' d' : 'hasta el ' + fmtF(x.fin)}</span>` +
+              `<div class="ag">${esc(x.celular || '')}</div></div></div>`).join('');
+        }).join('') + `</details>`
+      : '';
+
     if (!lista.length) {
       $('#mens-lista').innerHTML =
-        '<p class="suave">Todavía nadie ha llenado el formulario de mensualidad.</p>';
+        '<p class="suave">Nada por hacer: todas las mensualidades pagadas ya están en AdminGym.</p>' + activasHtml;
       return;
     }
 
@@ -5523,10 +5541,13 @@ const CONFIG = {
     $('#mens-lista').innerHTML = ORDEN.map(g => {
       const suyas = lista.filter(x => x.estado === g.k);
       if (!suyas.length) return '';
-      return `<div class="mens-grupo">${esc(g.t)}` +
-        `<span class="mens-cuantas">${suyas.length}</span></div>` +
-        suyas.map(fila).join('');
-    }).join('') +
+      const cab = `<div class="mens-grupo">${esc(g.t)}` +
+        `<span class="mens-cuantas">${suyas.length}</span></div>`;
+      // «Ya procesadas» va plegada: es historia, no tarea.
+      return g.k === 'atendida'
+        ? `<details class="mens-hist"><summary>${esc(g.t)} · ${suyas.length}</summary>${suyas.map(fila).join('')}</details>`
+        : cab + suyas.map(fila).join('');
+    }).join('') + activasHtml +
     // Un estado que nadie previó no puede desaparecer del panel sin
     // dejar rastro: se pinta al final antes que perderlo de vista.
     lista.filter(x => !ORDEN.some(g => g.k === x.estado)).map(fila).join('');
