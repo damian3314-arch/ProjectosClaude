@@ -52,6 +52,18 @@ const CONFIG = {
   // para que lo ya reservado se siga leyendo bien.
   // 17 nov: avisos por día para quien está reservando. Se ven al elegir ese día y otra vez en el resumen. `hasta`: se apagan solos.
   AVISOS_DIA: {
+    '2026-12-24': {
+      emoji: '🎄', titulo: 'Nochebuena', hasta: '2026-12-25T00:00:00-05:00',
+      texto: 'Hoy bailamos para llegar a la cena con el corazón contento. Mañana <b>25</b> y el sábado <b>26</b> de diciembre no hay clases.',
+      opcional: 'Gracias por bailar con nosotros este año.',
+      corto: 'Nochebuena: el 25 y el 26 no hay clases.'
+    },
+    '2026-12-30': {
+      emoji: '🥂', titulo: 'Última clase del año', hasta: '2026-12-31T00:00:00-05:00',
+      texto: 'El jueves <b>31</b> no hay clase y del <b>1 al 5 de enero</b> estamos de receso. <b>Volvemos el miércoles 6 de enero.</b>',
+      opcional: 'Gracias por bailar con nosotros este año.',
+      corto: 'Última clase del año: volvemos el miércoles 6 de enero.'
+    },
     '2026-12-22': {
       emoji: '🎅', titulo: 'Novena bailable', hasta: '2026-12-23T00:00:00-05:00',
       texto: 'Hoy bailamos la novena en Tumbao. ¡Ven con toda la energía navideña!',
@@ -1104,7 +1116,7 @@ const CONFIG = {
 
   /* ═══ 2027 · la cabecera que vende ═══ */
   .hero{position:relative;isolation:isolate;margin:.2rem -1rem 1.2rem;padding:1.6rem 1.2rem 1.5rem;overflow:hidden;border-radius:0 0 28px 28px}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/pase-mensualidad.jpg") center 30%/cover;filter:saturate(1.25) contrast(1.05);opacity:.5}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 620px at 88% 2%,rgba(255,46,143,.38),transparent 70%),radial-gradient(800px 700px at 0% 55%,rgba(110,40,190,.50),transparent 70%),linear-gradient(180deg,#2A1145,#14081F);opacity:1}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;
     background:radial-gradient(120% 70% at 85% 0%,rgba(255,46,143,.38),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(143,61,255,.35),transparent 62%),
       linear-gradient(180deg,rgba(8,5,12,.55) 0%,rgba(8,5,12,.82) 62%,var(--bg) 100%)}
@@ -1124,7 +1136,7 @@ const CONFIG = {
 
   .mini-hero{margin:0 0 1.1rem;padding:1.05rem 1.05rem .95rem;border-radius:22px;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,111,177,.3);
     background:linear-gradient(135deg,rgba(255,46,143,.18),rgba(143,61,255,.16) 70%),var(--surface)}
-  .mini-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("img/pase-mensualidad.jpg") center/cover;opacity:.18}
+  .mini-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 90% 0%,rgba(255,46,143,.30),transparent 70%),radial-gradient(600px 500px at 0% 80%,rgba(110,40,190,.35),transparent 70%)}
   .mini-t{margin:.75rem 0 .8rem;font-size:1.5rem;line-height:1.05;font-weight:800;letter-spacing:-.04em;color:#fff;text-wrap:balance}
   .mini-t .g{background:linear-gradient(100deg,#ffc14d,#ff6b35 45%,#ff2e8f);-webkit-background-clip:text;background-clip:text;color:transparent}
   .mini-hero .eq{height:1.8rem;margin:0}
@@ -1142,6 +1154,148 @@ const CONFIG = {
     .pasos li .n{width:1.2rem;height:1.2rem;font-size:.66rem}
   }
   .reprog-link a, footer p a{display:inline-block;padding:.7rem .35rem;margin:-.7rem -.35rem}
+
+  /* ═══════════════════════════════════════════════════════════════
+     LAVADO DE CARA (22 dic 2026) - noche violeta Tumbao, letra grande
+     Pensado para celular y para quien no ve bien de cerca: base de 18 px,
+     botones de 3,5 rem, un solo paso a la vez a la vista. Sin azul ni
+     amarillo: violeta noche, degradado naranja → rosa y lavanda.
+     Va al final a propósito: quitarla devuelve la capa anterior.
+     ═══════════════════════════════════════════════════════════════ */
+  :root{
+    --bg:#14081F; --bg-2:#1d0e2e; --bg-3:#2A1145;
+    --surface:#1d0e2e; --surface-2:#2A1145;
+    --line:#3b2259; --line-2:#553579;
+    --lav:#CFC6F7; --tx:#fbf8ff; --tx-2:#d6cef7; --tx-3:#b4a8de;
+    --gold:#ff9a5c; --hot:#ff8a3d; --hot-2:#ff9a5c;
+    --grad-marca:linear-gradient(100deg,#ff8a3d 0%,#ff5a6a 55%,#ff2e8f 100%);
+    --sans:'Outfit','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  html{font-size:112.5%}
+  body{
+    background-color:var(--bg);line-height:1.6;
+    background-image:
+      radial-gradient(56rem 34rem at 50% -12rem,rgba(42,17,69,.95),transparent 66%),
+      radial-gradient(34rem 24rem at 112% 22rem,rgba(255,46,143,.16),transparent 62%),
+      radial-gradient(38rem 26rem at -14% 108%,rgba(255,138,61,.10),transparent 62%);
+  }
+  .wrap{padding:1.2rem 1.1rem 4.5rem}
+  header{padding:1.2rem 0 1.4rem}
+  .marca img{width:min(11rem,48vw)}
+  .tagline{font-size:1.2rem;font-weight:500;color:var(--tx);margin-top:.9rem;line-height:1.35;text-wrap:balance}
+  .reprog-link{font-size:.95rem;margin-top:.7rem}
+  .reprog-link a{color:var(--lav);border-bottom-color:var(--line-2)}
+  .reprog-link b{color:#ffb3d3}
+  h2{font-size:1.75rem;margin:1.8rem 0 .4rem;line-height:1.15}
+  .sub{font-size:1.02rem;color:var(--tx-2);margin-bottom:1.3rem;line-height:1.55}
+  a{color:#ffb3d3}
+
+  /* los pasos: números siempre, nombre solo en el paso donde estás */
+  .pasos{gap:.5rem;margin:1.4rem 0 .4rem;flex-wrap:nowrap!important}
+  .pasos li{font-size:0!important;padding:.15rem!important;gap:0!important;color:var(--tx-3)}
+  .pasos li .n{width:2rem!important;height:2rem!important;font-size:.95rem!important;border-color:var(--line-2);color:var(--lav)}
+  .pasos li[aria-current]{font-size:1.05rem!important;padding:.15rem .8rem .15rem .15rem!important;gap:.5rem!important;font-weight:600;background:rgba(255,46,143,.16)}
+  .pasos li[aria-current] .n{color:#26101a!important}
+  .pasos li.hecho .n{color:var(--ok)}
+
+  /* tarjetas de elección grandes */
+  .opciones{gap:.85rem}
+  .opcion{padding:1.25rem 1.15rem;gap:1.05rem;border-radius:18px;min-height:5.2rem;background:var(--surface)}
+  .opcion .ico{width:3.4rem!important;height:3.4rem!important;padding:.85rem;flex:none}
+  .opcion .tit{font-size:1.25rem;line-height:1.2}
+  .opcion .des{font-size:1rem;line-height:1.45;color:var(--tx-2)}
+  .opcion-plan{border:1.5px dashed var(--line-2)!important}
+  .etq-nueva{font-size:.78rem;padding:.1rem .6rem;color:#26101a;background:var(--grad-marca)}
+
+  /* días y clases */
+  .dias{gap:.65rem;padding-bottom:1.1rem}
+  .dia{min-width:5.2rem;padding:.8rem .8rem;border-radius:16px}
+  .dia .dow{font-size:.82rem}.dia .num{font-size:1.7rem}.dia .mes{font-size:.82rem}
+  .dia-promo{font-size:.74rem}
+  .clases{gap:.8rem}
+  .clase{padding:1.1rem 1.1rem;gap:1rem;border-radius:18px;min-height:4.6rem}
+  .clase .hora{width:4.9rem;font-size:1.15rem;color:#ffb3d3}
+  .clase .nom{font-size:1.15rem}
+  .clase .meta{font-size:.92rem;color:var(--tx-3)}
+  .cupos{font-size:.9rem;padding:.35rem .75rem;color:var(--lav)}
+  .cupos.pocos{color:#ffb3d3;background:rgba(255,46,143,.16)}
+
+  /* formulario */
+  label{font-size:1rem;color:var(--tx);margin-bottom:.4rem;font-weight:500}
+  .hint,.pista{font-size:.92rem;color:var(--tx-3)}
+  .err-campo{font-size:.95rem}
+  form{gap:1.15rem}
+  input[type=text],input[type=tel],input[type=email],input[type=time],
+  .comprobante input[type="text"],.comprobante input[type="time"]{
+    font-size:1.12rem;min-height:3.4rem;padding:.8rem 1rem;border-radius:14px;
+    background:var(--surface);border:1.5px solid var(--line-2);color:var(--tx);
+  }
+  input:focus,.comprobante input:focus{border-color:#ff6fb1;background:var(--surface-2)}
+  .check{padding:1rem;border-radius:16px}
+  .check label{font-size:.95rem;line-height:1.5;color:var(--tx-2)}
+  .check input{width:1.5rem;height:1.5rem}
+  .contador button{width:3.5rem;height:3.5rem;font-size:1.6rem;border-radius:16px;background:var(--surface-2);border:1.5px solid var(--line-2)}
+  .contador input{width:4rem;min-height:3.5rem}
+  .resumen strong{font-size:1.2rem}.resumen span{font-size:1rem;color:var(--tx-2)}
+  .grupo-total{font-size:1.02rem}
+  .mas-correo summary{font-size:1rem;color:var(--lav);padding:.6rem 0}
+
+  /* botones claros */
+  .btn{min-height:3.6rem;padding:1rem 1.2rem;font-size:1.2rem;font-weight:700;border-radius:999px;
+    background:var(--grad-marca);color:#1d0a14;box-shadow:0 12px 30px -12px rgba(255,46,143,.8)}
+  .btn-ghost{min-height:3.4rem;padding:.9rem 1rem;font-size:1.08rem;border:1.5px solid var(--line-2);color:var(--tx);border-radius:999px}
+  .copiar{font-size:.95rem;padding:.55rem 1rem;min-height:2.6rem}
+  .fila-dato .k{font-size:.9rem;width:5.6rem;color:var(--tx-3)}.fila-dato .v{font-size:1.1rem}
+  .monto b{font-size:2.8rem}.monto small{font-size:.85rem}.monto .ojo{font-size:.95rem;color:#ffb3d3}
+  .soltar{padding:1.6rem 1rem}.soltar .tit{font-size:1.15rem}.soltar .des{font-size:.95rem}
+  .aviso{font-size:1rem}
+  .aviso.info{color:var(--tx-2)}
+  .codigo b{font-size:2.9rem}
+  .reloj{font-size:.95rem}
+  footer{font-size:.95rem}
+
+  /* lo que era amarillo pasa a la paleta de marca */
+  .plan-pista{background:rgba(255,46,143,.10);border:1.5px dashed rgba(255,111,177,.5);font-size:.98rem;color:var(--tx-2)}
+  .plan-pista b,.promo-nota b,.franja-aguinaldos .tx b,.reprog-link b{color:#ffb3d3}
+  .promo-nota{background:rgba(255,46,143,.10);border-color:rgba(255,111,177,.4);font-size:.98rem}
+  .franja-aguinaldos{border-color:rgba(255,111,177,.5)}
+  .cupo-vencido{border-color:#ff6fb1;background:rgba(255,46,143,.08)}
+  .aviso-qr.ojo{color:#ffb3d3;background:rgba(255,46,143,.08)}
+  .tick.espera-humana{background:rgba(255,138,61,.14);border-color:#ff8a3d;color:#ff9a5c}
+  .promo-cuerpo .pt b{background:linear-gradient(100deg,#ff9a5c,#ff5a6a 45%,#ff2e8f);-webkit-background-clip:text;background-clip:text}
+  .promo-cuerpo{background:radial-gradient(120% 80% at 80% 0%,rgba(255,46,143,.32),transparent 60%),#2A1145}
+  .promo-pop .caja{background:#2A1145}
+  .promo-pop .cta{min-height:3.4rem;font-size:1.1rem}
+  .promo-pop .no{font-size:1rem}
+  .especial{background:linear-gradient(90deg,#ff8a3d,#ff2e8f)}
+  .especial .e1{font-size:.9rem}.especial .e2{font-size:1.75rem}.especial .e3{font-size:1.05rem}
+  #promo .caja{background:#2A1145}
+  #promo p{font-size:1.02rem}
+
+  /* ── la cartelera de temporada (Nochebuena, cierre de año, Año Nuevo, reto) ── */
+  .temporada{
+    position:relative;margin:0 0 1.4rem;padding:1.4rem 1.25rem 1.3rem;border-radius:22px;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 90% at 85% -10%,rgba(255,46,143,.30),transparent 60%),
+               radial-gradient(90% 70% at 0% 110%,rgba(255,138,61,.20),transparent 60%),#2A1145;
+    box-shadow:0 0 0 1px rgba(207,198,247,.18),0 16px 40px -18px rgba(255,46,143,.55);
+  }
+  .temporada[hidden]{display:none}
+  .temporada .t-ceja{display:block;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
+  .temporada .t-tit{display:block;margin:.4rem 0 .5rem;font-size:2rem;line-height:1.1;font-weight:800;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+  .temporada .t-tit em{font-style:normal;background:var(--grad-marca);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .temporada .t-txt{margin:0 0 .8rem;font-size:1.08rem;line-height:1.5;color:var(--tx)}
+  .temporada .t-txt b{color:#fff}
+  .temporada .t-chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.2rem 0 1rem}
+  .temporada .t-chips span{padding:.4rem .85rem;border-radius:999px;font-size:.95rem;font-weight:600;background:rgba(207,198,247,.14);color:var(--lav)}
+  .temporada .t-chips .v{background:var(--grad-marca);color:#1d0a14}
+  .temporada .t-btn{display:flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.9rem 1.2rem;border-radius:999px;font-size:1.12rem;font-weight:700;text-decoration:none;color:#1d0a14;background:var(--grad-marca);border:0;width:100%;cursor:pointer;font-family:inherit}
+  .temporada .t-btn.sec{background:transparent;color:var(--tx);border:1.5px solid var(--line-2);margin-top:.6rem}
+  .temporada .t-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:.2rem auto 1rem;max-width:20rem}
+  .temporada .t-dias i{aspect-ratio:1;border-radius:50%;background:rgba(207,198,247,.18)}
+  .temporada .t-dias i.on{background:var(--grad-marca)}
+  .temporada .t-dias i.hoy{box-shadow:0 0 0 3px #2A1145,0 0 0 5px #ff6fb1;background:var(--grad-marca)}
+  .tem-link{display:block;text-align:center;margin:1.1rem 0 0;font-size:1rem}
+  @media (max-width:360px){.temporada .t-tit{font-size:1.7rem}h2{font-size:1.55rem}}
 </style>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */
@@ -1177,7 +1331,7 @@ const CONFIG = {
 
   <header>
     <h1 class="marca"><img src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196" fetchpriority="high"></h1>
-    <p class="tagline">Reserva tu clase en un minuto</p>
+    <p class="tagline">Aparta tu clase en un minuto. ¡Aquí te esperamos para bailar!</p>
     <p class="reprog-link"><a href="reprogramar.html">¿Ya reservaste y no puedes ir? <b>Reprograma tu clase</b></a></p>
   </header>
 
@@ -1192,6 +1346,9 @@ const CONFIG = {
     <span class="e2" id="especial-precio">Clase suelta $10.000</span>
     <span class="e3" id="especial-dias"></span>
   </div>
+
+  <!-- La cartelera de temporada: la pinta el script del final según la fecha (hora de Bogotá). Nace oculta. -->
+  <div class="temporada" id="temporada" hidden aria-live="polite"></div>
 
   <!-- La clase nueva. Nace oculta y la enciende CONFIG.NUEVA. -->
   <div class="nueva-clase" id="nueva-clase" hidden>
@@ -1213,7 +1370,7 @@ const CONFIG = {
   <!-- ═══════ 0 · ¿Cómo vienes? ═══════ -->
   <section id="s0" class="on" aria-labelledby="t0">
     <h2 id="t0">¿Cómo vienes?</h2>
-    <p class="sub">De esto depende si te pedimos el soporte de pago.</p>
+    <p class="sub">Cuéntanos cómo vienes y te acompañamos paso a paso.</p>
     <div class="opciones">
       <button class="opcion" type="button" data-tipo="miembro">
         <svg class="ico" aria-hidden="true" focusable="false"><use href="#ph-calendar-check"/></svg>
@@ -1881,7 +2038,7 @@ const CONFIG = {
     $('#aviso-pop-cuerpo').innerHTML =
       `<p class="pk">${av.emoji} ${esc(av.titulo)}</p>` +
       `<p class="pd">${av.texto}</p>` +
-      (av.opcional ? `<p class="pn" style="color:#ffc14d;font-weight:600">${esc(av.opcional)}</p>` : '');
+      (av.opcional ? `<p class="pn" style="color:#ffb3d3;font-weight:600">${esc(av.opcional)}</p>` : '');
     pop.hidden = false; pop.classList.add('on');
     try { sessionStorage.setItem(llave, '1'); } catch (e) {}
   }
@@ -2976,5 +3133,66 @@ const CONFIG = {
 }catch(e){}})();
 </script>
 <script src="promo-fin-de-ano.js" data-modo="pop" defer></script>
+
+<script>
+/* ═══ Temporada: Nochebuena, cierre de año, Año Nuevo y Reto de 21 días ═══
+   Todo por fecha, hora de Bogotá. Sin precios nuevos ni promociones nuevas: solo avisos y la invitación a bailar.
+   Para ver una temporada antes de tiempo: ?temp=nochebuena | navidad | cierre | nochevieja | receso | reto  (?temp=0 la quita). */
+(function(){try{
+  var el = document.getElementById('temporada'); if (!el) return;
+  var ms = function(f){ return Date.parse(f + 'T00:00:00-05:00'); };
+  var hoy = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date(Date.now()));
+  var q = (location.search.match(/[?&]temp=([a-z0-9]+)/) || [])[1];
+  var t = null;
+  if (q) t = (q === '0') ? null : q;
+  else if (hoy === '2026-12-24') t = 'nochebuena';
+  else if (hoy === '2026-12-25') t = 'navidad';
+  else if (hoy >= '2026-12-26' && hoy <= '2026-12-30') t = 'cierre';
+  else if (hoy === '2026-12-31') t = 'nochevieja';
+  else if (hoy >= '2027-01-01' && hoy <= '2027-01-05') t = 'receso';
+  else if (hoy >= '2027-01-06' && hoy <= '2027-01-26') t = 'reto';
+
+  var sinClase = '<div class="t-chips"><span>25 dic</span><span>26 dic</span><span>31 dic</span><span>Receso 1–5 ene</span><span class="v">Volvemos mié 6 ene</span></div>';
+  var plan45 = '<p class="t-txt">Hasta el 31 de diciembre, tu mensualidad o tiquetera dura <b>45 días</b> (tarifa 2026).</p>' +
+               '<a class="t-btn sec" href="mensualidad.html">Ver mensualidad y tiquetera</a>';
+  var C = {
+    nochebuena: { ceja:'🎄 Nochebuena', tit:'Que esta noche <em>suene a casa</em>',
+      txt:'Hoy bailamos para llegar a la cena con el corazón contento. Mañana <b>25</b> y el sábado <b>26</b> de diciembre no hay clases.', chips:sinClase, extra:plan45 },
+    navidad: { ceja:'🎅 Feliz Navidad', tit:'Feliz Navidad, <em>bailarín@</em>',
+      txt:'Hoy y mañana descansamos con la familia: no hay clases el <b>25</b> ni el <b>26</b>. Gracias por bailar con nosotros este año.', chips:sinClase, extra:plan45 },
+    cierre: { ceja:'✨ Cierre de año', tit:'Gracias por bailar <em>este año</em>',
+      txt:'Seguimos con el horario normal esta semana. El jueves <b>31</b> no hay clase y del <b>1 al 5 de enero</b> estamos de receso.', chips:sinClase, extra:plan45 },
+    nochevieja: { ceja:'🥂 31 de diciembre', tit:'Despedimos el año <em>con música</em>',
+      txt:'Hoy no hay clase. Gracias por cada paso, cada risa y cada sudada de este año. Descansa y celebra: <b>volvemos el miércoles 6 de enero</b>.', chips:sinClase, extra:plan45 },
+    receso: { ceja:'🎆 ¡Feliz Año Nuevo!', tit:'Estamos de receso, <em>volvemos pronto</em>',
+      txt:'Que este año te traiga salud, alegría y muchas ganas de bailar. Del <b>1 al 5 de enero</b> descansamos. <b>Volvemos el miércoles 6 de enero</b> con el Reto de 21 días.',
+      chips:'<div class="t-chips"><span>Receso 1–5 ene</span><span class="v">Volvemos mié 6 ene</span></div>', extra:'' },
+    reto: null
+  };
+  var ya = false;
+  if (t === 'reto'){
+    var d = Math.max(1, Math.min(21, Math.round((ms(q ? '2027-01-06' : hoy) - ms('2027-01-06')) / 864e5) + 1));
+    var pts = ''; for (var i = 1; i <= 21; i++) pts += '<i class="' + (i < d ? 'on' : i === d ? 'hoy' : '') + '"></i>';
+    C.reto = { ceja:'💃 Reto de 21 días', tit:'Empieza el año <em>bailando</em>',
+      txt:'Hoy es el <b>día ' + d + ' de 21</b>. Una clase tras otra, y bailar se vuelve parte de tu semana. Tú pones las ganas, nosotros la música.',
+      chips:'<div class="t-dias" aria-hidden="true">' + pts + '</div>',
+      extra:'<button type="button" class="t-btn" id="temp-ir">Quiero mi clase de hoy</button><a class="t-btn sec" href="mensualidad.html">Conocer la mensualidad</a>' };
+  }
+  var c = t && C[t];
+  if (c){
+    el.innerHTML = '<span class="t-ceja">' + c.ceja + '</span><b class="t-tit">' + c.tit + '</b><p class="t-txt">' + c.txt + '</p>' + c.chips + c.extra;
+    el.hidden = false;
+    var ir = document.getElementById('temp-ir');
+    if (ir) ir.addEventListener('click', function(){ var s0 = document.getElementById('t0'); if (s0) s0.scrollIntoView({behavior:'smooth', block:'start'}); });
+    // Con la tarjeta de temporada, el especial de antes no repite lo suyo.
+    var esp = document.getElementById('especial'); if (esp && hoy >= '2026-12-25') esp.hidden = true;
+  }
+  // El enlace discreto a /2027 cambia de frase cuando el año ya empezó.
+  if (hoy >= '2027-01-01'){
+    var a = document.querySelector('a[href="2027.html"]');
+    if (a) a.innerHTML = '✨ <b>Empieza el año con el hábito hecho</b> · mira cómo';
+  }
+}catch(e){}})();
+</script>
 </body>
 </html>

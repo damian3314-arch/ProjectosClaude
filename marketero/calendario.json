@@ -1,0 +1,482 @@
+[
+ {
+  "fecha": "2026-12-28",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "docs/img/campana/marketero-cierra-diciembre-estado.png",
+  "copy": "Cierra diciembre bailando. Nos vemos en el salón.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-28",
+  "hora": "19:00",
+  "canal": "instagram_post",
+  "pieza": "docs/img/campana/marketero-cierra-diciembre-post.png",
+  "copy": "Cierra diciembre bailando. Gracias por moverte con nosotros este año. ¿Con qué ritmo despides el 2026?",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #FinDeAño",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-29",
+  "hora": "12:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: despedida 2026 (3 pasos del año, corte rápido, música del salón)",
+  "copy": "Los pasos con los que cerramos el año. ¡Gracias por bailar con nosotros!",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 15
+ },
+ {
+  "fecha": "2026-12-29",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Última semana del año: ¿cuál fue tu canción de este 2026? Cuéntanos por WhatsApp.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-30",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Mañana 31 no hay clases. Gracias por bailar con nosotros este año.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-31",
+  "hora": "10:00",
+  "canal": "whatsapp_estado",
+  "pieza": "docs/img/campana/marketero-ano-nuevo-ritmo-nuevo-estado.png",
+  "copy": "Año nuevo, ritmo nuevo. Feliz año, Tumbao.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-31",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "docs/img/campana/marketero-ano-nuevo-ritmo-nuevo-post.png",
+  "copy": "Año nuevo, ritmo nuevo. Que el nuevo año te encuentre bailando.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #AñoNuevo",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2026-12-31",
+  "hora": "13:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: cuenta regresiva a la medianoche en el salón (sin personas identificables sin permiso)",
+  "copy": "Que el nuevo año nos encuentre bailando.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #AñoNuevo",
+  "estado": "borrador",
+  "duracion_s": 12
+ },
+ {
+  "fecha": "2027-01-01",
+  "hora": "10:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Feliz año nuevo. Hoy se descansa; el salón vuelve pronto.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-02",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "docs/img/campana/marketero-vuelven-clases-6-enero-post.png",
+  "copy": "Vuelven las clases el miércoles 6 de enero. Receso del 1 al 5. Reserva en tumbaobaila.com",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #VuelveElBaile",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-02",
+  "hora": "17:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: 'prepara los zapatos' — maleta, zapatos, un paso de salsa",
+  "copy": "El miércoles 6 volvemos. ¿Ya tienes los zapatos listos?",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 10
+ },
+ {
+  "fecha": "2027-01-02",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Receso hasta el 5 de enero. Estira, descansa y prepara los zapatos.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-03",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "docs/img/campana/marketero-vuelven-clases-6-enero-estado.png",
+  "copy": "Vuelven las clases el miércoles 6 de enero.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-04",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Receso hasta mañana. El miércoles 6 volvemos a bailar.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-05",
+  "hora": "12:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: 'mañana volvemos' — pasos rápidos, texto en pantalla",
+  "copy": "Mañana volvemos. ¿Quién viene?",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 10
+ },
+ {
+  "fecha": "2027-01-05",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Mañana vuelven las clases. Reserva tu cupo en tumbaobaila.com",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-05",
+  "hora": "19:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Mañana vuelven las clases. Reserva tu cupo en tumbaobaila.com",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #VuelveElBaile",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-06",
+  "hora": "07:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Hoy volvemos. Nos vemos en el salón.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-07",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla comunidad (foto del salón)",
+  "copy": "Empezar el año moviéndote es una buena decisión. Aquí estamos.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #MetasDeAño",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-07",
+  "hora": "13:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: 3 errores comunes de principiante en salsa (tono amigable)",
+  "copy": "Si estás empezando, esto te sirve: 3 detalles para ir más fluido.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #SalsaParaPrincipiantes",
+  "estado": "borrador",
+  "duracion_s": 15
+ },
+ {
+  "fecha": "2027-01-07",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Primera clase del año hecha. ¿Cómo amaneció el cuerpo?",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-08",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Viernes de baile. Revisa el horario y reserva en tumbaobaila.com",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-09",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla recordatorio (horario de la semana)",
+  "copy": "Esta semana: mira el horario y escoge tu clase en tumbaobaila.com",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Horario",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-09",
+  "hora": "17:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: antes y después de una clase (energía, sonrisa; sin mostrar a nadie sin permiso)",
+  "copy": "Así se siente salir de clase.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 12
+ },
+ {
+  "fecha": "2027-01-09",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Sábado de ritmo. Cuéntanos qué vas a bailar hoy.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-10",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Domingo de descanso activo: estira 10 minutos y suelta los hombros.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-11",
+  "hora": "12:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: paso de salsa básico en 15 s, vista frontal",
+  "copy": "Salsa básica en 15 segundos.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Tutorial",
+  "estado": "borrador",
+  "duracion_s": 15
+ },
+ {
+  "fecha": "2027-01-11",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Lunes: empieza la semana con un paso nuevo.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-12",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Martes de ritmo. ¿Ya reservaste tu clase?",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-12",
+  "hora": "19:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla comunidad (carrusel: 3 beneficios de bailar)",
+  "copy": "Bailar mejora tu ánimo, tu postura y tu semana. Ven a probarlo.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #BailarEsSalud",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-13",
+  "hora": "13:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: calentamiento de 3 movimientos antes de bailar",
+  "copy": "Calienta así antes de bailar.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Tutorial",
+  "estado": "borrador",
+  "duracion_s": 12
+ },
+ {
+  "fecha": "2027-01-13",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Mitad de semana: a mover los pies.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-14",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla recordatorio (horario)",
+  "copy": "Elige tu clase de la semana en tumbaobaila.com",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Horario",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-14",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Jueves: te esperamos en el salón.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-15",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Viernes de baile. Reserva en tumbaobaila.com",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-16",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "¿Con quién te gustaría venir a bailar? Etiquétalo.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #BailaConAmigos",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-16",
+  "hora": "17:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: 'el amigo que te invita a clase' (Timba, tono cercano)",
+  "copy": "Ese amigo que siempre te dice: vamos a bailar.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 12
+ },
+ {
+  "fecha": "2027-01-16",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Sábado: pon tu canción favorita y baila 3 minutos.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-17",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Domingo: estira, hidrátate y prepara la semana.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-18",
+  "hora": "12:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: paso de bachata en 15 s",
+  "copy": "Bachata básica en 15 segundos.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Tutorial",
+  "estado": "borrador",
+  "duracion_s": 15
+ },
+ {
+  "fecha": "2027-01-18",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Lunes: ¿qué ritmo quieres aprender este mes?",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-19",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Martes: reserva tu clase en tumbaobaila.com",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-19",
+  "hora": "19:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla recordatorio (horario)",
+  "copy": "Esta semana en Tumbao: mira el horario en tumbaobaila.com",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Horario",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-20",
+  "hora": "13:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: ambiente del salón (ritmo, luces, música)",
+  "copy": "Así suena una tarde en Tumbao.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #Reels",
+  "estado": "borrador",
+  "duracion_s": 10
+ },
+ {
+  "fecha": "2027-01-20",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Miércoles de baile. ¡Nos vemos!",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-21",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Cada clase es un paso más. Gracias por venir.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #ComunidadTumbao",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-21",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Jueves: un paso a la vez, así se aprende.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-22",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla recordatorio",
+  "copy": "Viernes: ¿plan de baile esta noche?",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-23",
+  "hora": "11:00",
+  "canal": "instagram_post",
+  "pieza": "por-generar: plantilla comunidad (carrusel: 3 ritmos para empezar)",
+  "copy": "Salsa, bachata, merengue: ¿cuál te llama? Cuéntanos.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #RitmosLatinos",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-23",
+  "hora": "17:00",
+  "canal": "instagram_reel",
+  "pieza": "guion: reto del sábado — 3 movimientos, anímate",
+  "copy": "Reto: repite estos 3 movimientos. Cuéntanos cómo te fue.",
+  "hashtags": "#Tumbao #BailaPaSanar #Barrancabermeja #Barranca #RetoTumbao",
+  "estado": "borrador",
+  "duracion_s": 15
+ },
+ {
+  "fecha": "2027-01-23",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Sábado: comparte tu paso favorito del mes.",
+  "hashtags": "",
+  "estado": "borrador"
+ },
+ {
+  "fecha": "2027-01-24",
+  "hora": "18:00",
+  "canal": "whatsapp_estado",
+  "pieza": "por-generar: plantilla comunidad",
+  "copy": "Domingo: descansa; el lunes seguimos.",
+  "hashtags": "",
+  "estado": "borrador"
+ }
+]

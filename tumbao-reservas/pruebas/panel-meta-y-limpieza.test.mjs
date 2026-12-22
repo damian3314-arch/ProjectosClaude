@@ -49,6 +49,8 @@ async function abrir({ rol = 'propietario', meta = META } = {}) {
   await p.addInitScript((rl) => localStorage.setItem('tumbao_admin_token', JSON.stringify({ token: 'x', rol: rl, nombre: 'Prueba' })), rol);
   await p.goto('http://localhost:8133/', { waitUntil: 'load' });
   await p.waitForTimeout(800);
+  // desde la versión 2027 el jefe arranca en «Gerencia»; estas pruebas son del Resumen
+  if (rol !== 'cajero') { await p.evaluate(() => { const t = document.querySelector('#tab-resumen'); if (t) t.click(); }); await p.waitForTimeout(500); }
   return { p, errs, llamadas };
 }
 const srv = createServer(async (q, s) => {

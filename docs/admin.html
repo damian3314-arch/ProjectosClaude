@@ -1784,6 +1784,123 @@ const CONFIG = {
     #tirilla .veredicto.mal{border-width:2px}
   }
 
+
+  /* ═══════════════ VERSIÓN 2027 ═══════════════
+     Lavado de cara: violeta noche, degradado naranja → rosa, lavanda.
+     Solo variables y estilos: la lógica de cada pantalla no se toca.
+     Sin azules ni amarillos (el «gold» de antes ahora es naranja claro). */
+  @font-face{
+    font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+    src:local('Inter'),local('Inter Variable');
+  }
+  :root{
+    --bg:#14081F; --bg-2:#1c0e2b; --bg-3:#2A1145;
+    --surface:#1d0f2e; --surface-2:#2a1645; --surface-3:#37205a;
+    --line:rgba(207,198,247,.09); --line-2:rgba(207,198,247,.18);
+    --tx:#f6f1ff; --tx-2:#cfc6f7; --tx-3:#9a8cc4;
+    --hot:#ff8a3d; --hot-2:#ffa56a; --rosa:#ff2e8f; --lav:#CFC6F7;
+    --gold:#ff9d5c; --bad:#ff5fa8; --ok:#5eead4;
+    --on-hot:#26090f; --grad:linear-gradient(120deg,#ff8a3d,#ff2e8f);
+    --sans:'Outfit','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  body{
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(60rem 36rem at 15% -12rem,rgba(255,46,143,.16),transparent 65%),
+      radial-gradient(60rem 36rem at 95% -8rem,rgba(255,138,61,.12),transparent 65%),
+      radial-gradient(50rem 30rem at 100% 100%,rgba(207,198,247,.07),transparent 60%);
+  }
+  .btn.primario{background:var(--grad);border-color:transparent;color:#fff}
+  .btn.primario:hover:not(:disabled){background:var(--grad);filter:brightness(1.1);border-color:transparent}
+  .btn.ok{background:rgba(94,234,212,.1);color:var(--ok)}
+  .btn.ok:hover:not(:disabled){background:rgba(94,234,212,.18)}
+  .btn.mal{background:rgba(255,95,168,.1)}
+  .btn.dejar{background:rgba(255,138,61,.12)}
+  input:focus,select:focus,textarea:focus{border-color:var(--rosa)}
+  .tab[aria-selected="true"] .ic,.tab.mas.activo .ic{color:var(--hot)}
+  @media (min-width:900px){
+    .lateral{background:rgba(20,8,31,.92)}
+    .tab[aria-selected="true"]{background:linear-gradient(120deg,rgba(255,138,61,.16),rgba(255,46,143,.14))}
+  }
+  @media (max-width:899px){
+    .lateral{background:rgba(20,8,31,.95)}
+    .lateral.abierta{background:var(--surface)}
+    .lateral.abierta .tab[aria-selected="true"]{background:linear-gradient(120deg,rgba(255,138,61,.2),rgba(255,46,143,.18))}
+    #tab-resumen{order:0}
+    #tab-gerencia{order:-1}
+    .lateral.abierta #tab-gerencia{order:0}
+    /* en la barra de abajo la pestaña activa lleva una rayita de color */
+    .lateral:not(.abierta) .tab[aria-selected="true"]::after{
+      content:'';position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--grad);
+    }
+  }
+  .donde{
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    width:fit-content;max-width:100%;
+  }
+  .rotulo .anio{
+    margin-left:.35rem;padding:.08rem .5rem;border-radius:99px;font-size:.62rem;letter-spacing:.12em;
+    background:var(--grad);color:#fff;font-weight:800;
+  }
+  .lat-marca .anio{
+    display:inline-block;margin:.45rem 0 0 .2rem;padding:.1rem .55rem;border-radius:99px;
+    font-size:.64rem;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--grad);
+  }
+  .tarjeta,.meta-card{border-radius:18px}
+
+  /* ═══════════════ GERENCIA: 4 tarjetas ═══════════════ */
+  .ger-grid{display:grid;gap:.9rem;grid-template-columns:1fr}
+  @media (min-width:900px){.ger-grid{grid-template-columns:1fr 1fr}}
+  .ger-card{
+    background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line-2);border-radius:20px;padding:1.1rem 1.1rem 1rem;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);scroll-margin-top:1rem;
+  }
+  .ger-card h3{margin:0 0 .7rem;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);display:flex;gap:.5rem;align-items:center}
+  .ger-card h3 .pill{margin-left:auto;font-size:.68rem;letter-spacing:.04em;text-transform:none;padding:.15rem .6rem;border-radius:99px;background:var(--surface-3);color:var(--tx-2)}
+  .ger-card.hoy{grid-column:1/-1;border-color:rgba(255,138,61,.4)}
+  .ger-card.hoy{order:-1}
+  .ger-gran{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  .ger-gran small{font-size:.95rem;font-weight:500;color:var(--tx-3);letter-spacing:0}
+  .ger-sub{color:var(--tx-2);font-size:.9rem;margin:.25rem 0 .7rem}
+  .ger-barra{position:relative;height:.7rem;border-radius:99px;background:var(--surface-3);overflow:visible;margin:.4rem 0 .35rem}
+  .ger-barra i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+  .ger-barra b{position:absolute;top:-.3rem;bottom:-.3rem;width:2px;background:var(--lav);border-radius:2px}
+  .ger-leyenda{display:flex;justify-content:space-between;gap:.5rem;font-size:.76rem;color:var(--tx-3)}
+  .ger-dato{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}
+  .ger-dato div{background:var(--surface-3);border-radius:12px;padding:.55rem .65rem}
+  .ger-dato b{display:block;font-size:1.15rem;font-weight:700}
+  .ger-dato span{font-size:.72rem;color:var(--tx-3)}
+  .ger-chip{display:inline-block;padding:.12rem .6rem;border-radius:99px;font-size:.74rem;font-weight:700}
+  .ger-chip.ok{background:rgba(94,234,212,.14);color:var(--ok)}
+  .ger-chip.ojo{background:rgba(255,138,61,.16);color:var(--hot-2)}
+  .ger-chip.mal{background:rgba(255,46,143,.18);color:#ff8cc4}
+  .ger-lista{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.4rem}
+  .ger-lista li{display:flex;align-items:center;gap:.6rem;background:var(--surface-3);border-radius:12px;padding:.5rem .65rem}
+  .ger-lista .q{flex:1;min-width:0}
+  .ger-lista .q b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ger-lista .q span{font-size:.76rem;color:var(--tx-3)}
+  .ger-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:2.1rem;padding:.3rem .85rem;border-radius:99px;
+    background:var(--grad);color:#fff!important;font-weight:700;font-size:.8rem;text-decoration:none}
+  .ger-sub2{margin:.9rem 0 0;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lav)}
+  .ger-cupos{display:grid;gap:.55rem}
+  .ger-cupo{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .7rem;align-items:center;background:var(--surface-3);border-radius:14px;padding:.65rem .75rem}
+  .ger-cupo .luz{width:.9rem;height:.9rem;border-radius:50%;grid-row:1/3}
+  .ger-cupo .luz.verde{background:#5eead4;box-shadow:0 0 12px #5eead4aa}
+  .ger-cupo .luz.ambar{background:var(--hot);box-shadow:0 0 12px #ff8a3daa}
+  .ger-cupo .luz.rojo{background:var(--rosa);box-shadow:0 0 12px #ff2e8faa}
+  .ger-cupo .h{font-weight:700}
+  .ger-cupo .n{font-size:1.2rem;font-weight:800;text-align:right}
+  .ger-cupo .d{font-size:.76rem;color:var(--tx-3);grid-column:2/4}
+  .ger-acc{display:grid;gap:.6rem;counter-reset:acc;grid-template-columns:1fr}
+  @media (min-width:900px){.ger-acc{grid-template-columns:repeat(3,1fr)}}
+  .ger-acc>div{counter-increment:acc;background:var(--surface-3);border-radius:16px;padding:.85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+  .ger-acc>div::before{content:counter(acc);width:1.6rem;height:1.6rem;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+  .ger-acc b{font-size:1rem;line-height:1.25}
+  .ger-acc p{margin:0;color:var(--tx-2);font-size:.84rem}
+  .ger-acc .btn{align-self:flex-start;margin-top:.25rem}
+  .ger-vacio{color:var(--tx-2);font-size:.9rem;padding:.4rem 0}
+  .ger-nota{font-size:.78rem;color:var(--tx-3);margin-top:.7rem}
 </style>
 
 <!-- Íconos: Phosphor Icons (regular), MIT, https://phosphoricons.com — los
@@ -1817,7 +1934,7 @@ const CONFIG = {
        celular queda pequeña arriba. -->
   <header>
     <h1 class="marca"><img src="img/logo-tumbao.png" alt="Tumbao, baila pa' sanar" width="521" height="196"></h1>
-    <span class="rotulo">Panel</span>
+    <span class="rotulo">Panel<b class="anio">2027</b></span>
   </header>
 
   <!-- ══════════ entrar ══════════ -->
@@ -1887,8 +2004,10 @@ const CONFIG = {
          En el escritorio no cambia nada: la columna las enseña todas. -->
     <div class="nav-velo" id="nav-velo" hidden></div>
     <nav class="lateral" id="lateral" role="tablist" aria-label="Secciones">
-      <div class="lat-marca"><img src="img/logo-tumbao.png" alt="Tumbao" width="521" height="196"></div>
+      <div class="lat-marca"><img src="img/logo-tumbao.png" alt="Tumbao" width="521" height="196"><span class="anio">2027</span></div>
       <div class="lat-grupo">Hoy</div>
+      <button class="tab" role="tab" id="tab-gerencia" aria-selected="false" hidden>
+        <span class="ic" aria-hidden="true"><svg><use href="#ph-chart-line-up"/></svg></span>Gerencia</button>
       <button class="tab" role="tab" id="tab-tablero" aria-selected="true">
         <span class="ic" aria-hidden="true"><svg><use href="#ph-squares-four"/></svg></span>Tablero</button>
       <button class="tab" role="tab" id="tab-pendientes" aria-selected="false">
@@ -1940,6 +2059,21 @@ const CONFIG = {
          un título arriba hay que mirar el menú para saber qué se está
          viendo — y en el celular el menú ni siquiera está a la vista. -->
     <div class="donde" id="donde" aria-live="polite"></div>
+
+    <!-- ── gerencia (2027): cuatro tarjetas, una pregunta cada una ──
+         1 ¿cómo voy contra la meta?  2 ¿a quién le escribo?
+         3 ¿dónde hay cupos vacíos?   4 ¿qué hago hoy?
+         Todo sale de UNA llamada (admin_gerencia, migración 0245). -->
+    <div class="panel" id="p-gerencia">
+      <div class="semana-bar">
+        <span class="rango" id="ger-rango">—</span>
+        <span class="sp"></span>
+        <button class="btn chico ico-btn" id="ger-recargar" title="Recargar"><svg aria-hidden="true"><use href="#ph-arrows-clockwise"/></svg><span class="sr">Recargar</span></button>
+      </div>
+      <div class="aviso" id="msg-gerencia" hidden></div>
+      <div class="cargando" id="cargando-gerencia" hidden>Cargando…</div>
+      <div class="ger-grid" id="ger-grid"></div>
+    </div>
 
     <!-- ── resumen: las tarjetas del dueño ──
          No hay botones de acción aquí a propósito. Es la pantalla que se
@@ -2869,6 +3003,7 @@ const CONFIG = {
     // cajera no lo ve, y Postgres lo rebota igual si se llegara a la ruta
     // (admin_resumen_gerencia contesta SIN_PERMISO a un token de cajero).
     $('#tab-resumen').hidden = esCajero;
+    $('#tab-gerencia').hidden = esCajero;
     // La tesorería lleva la nómina de todo el mundo. La cajera no la ve
     // en la barra, y Postgres la rebota igual si se llegara a la ruta.
     $('#tab-tesoreria').hidden = esCajero;
@@ -2881,9 +3016,11 @@ const CONFIG = {
     // tiqueteras en el mostrador; el dueño abre el panel para ver cómo
     // va el negocio. A cada quien su cuarto botón.
     $('#tab-tiqueteras').classList.toggle('sec', !esCajero);
-    $('#tab-resumen').classList.toggle('sec', esCajero);
+    // 2027: Gerencia ocupa el lugar del Resumen en la barra de abajo; el Resumen pasa a «Más».
+    $('#tab-gerencia').classList.toggle('sec', esCajero);
+    $('#tab-resumen').classList.add('sec');
     globoMas();
-    if (esCajero && ['horario', 'disfrutar', 'resumen', 'tesoreria', 'opina'].includes(panelActual)) {
+    if (esCajero && ['horario', 'disfrutar', 'gerencia', 'resumen', 'tesoreria', 'opina'].includes(panelActual)) {
       verPanel('tablero');
     }
   }
@@ -2898,7 +3035,7 @@ const CONFIG = {
       try { return window.matchMedia('(max-width: 640px)').matches; }
       catch (_) { return false; }
     })();
-    return (enCelular && rol !== 'cajero') ? 'resumen' : 'tablero';
+    return rol !== 'cajero' ? 'gerencia' : 'tablero';
   }
 
   async function entrar(tk, rolNuevo, nombreNuevo) {
@@ -2919,6 +3056,7 @@ const CONFIG = {
     const arranque = panelDeArranque();
     verPanel(arranque);
     // Sin await: que el panel se vea de una y estas vayan llegando.
+    if (arranque === 'gerencia') cargarGerencia();
     if (arranque === 'resumen') { cargarResumen(); cargarRanking(); }
     cargarMeta();
     cargarTablero();
@@ -3032,13 +3170,13 @@ const CONFIG = {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw-panel.js').catch(() => {}));
   }
 
-  const PANELES = ['resumen', 'tesoreria', 'tablero', 'horario', 'pendientes',
+  const PANELES = ['gerencia', 'resumen', 'tesoreria', 'tablero', 'horario', 'pendientes',
                    'disfrutar', 'caja', 'mensualidad', 'salidas', 'tiqueteras', 'usuarios', 'opina'];
   // El nombre de cada sección, para el título de arriba. Vive aquí y no
   // en el HTML porque en el celular el botón dice «Tesorería» en letra
   // pequeña y el título tiene que poder decir algo más largo.
   const NOMBRES = {
-    resumen: 'Resumen', tesoreria: 'Tesorería', tablero: 'Tablero',
+    gerencia: 'Gerencia', resumen: 'Resumen', tesoreria: 'Tesorería', tablero: 'Tablero',
     horario: 'Horario', pendientes: 'Por validar', disfrutar: 'Por disfrutar',
     caja: 'Caja', mensualidad: 'Mensualidad', usuarios: 'Usuarios',
     salidas: 'Salidas por clasificar', tiqueteras: 'Tiqueteras', opina: 'Opina',
@@ -3140,6 +3278,7 @@ const CONFIG = {
     else if (panelActual === 'caja')  cargarCaja();
     else if (panelActual === 'tablero') { cargarTablero(); cargarMeta(); }
     else if (panelActual === 'disfrutar') cargarDisfrutar();
+    else if (panelActual === 'gerencia')  cargarGerencia();
     else if (panelActual === 'resumen')   { cargarResumen(); cargarRanking(); }
     else if (panelActual === 'tesoreria') { if ($('#p-tesoreria').classList.contains('abierta')) cargarTesoreria(); }
     else if (panelActual === 'salidas')   { cargarSalidas(); }
@@ -3206,7 +3345,7 @@ const CONFIG = {
   // El ranking es una cuenta de meses: cinco minutos sobra de largo, y
   // así cambiar de ventana (30 / 90 / todo) y volver no repite la
   // consulta más pesada del panel.
-  const FRESCO_MS = { tablero: 45000, pendientes: 10000, caja: 30000, disfrutar: 45000,
+  const FRESCO_MS = { gerencia: 60000, tablero: 45000, pendientes: 10000, caja: 30000, disfrutar: 45000,
                       resumen: 120000, ranking: 300000,
                       // La tesorería son totales de un mes: no cambia de
                       // un pestañeo, y el gasto se apunta a mano.
@@ -7545,6 +7684,137 @@ const CONFIG = {
       aviso($('#msg-resumen'), esc(e.message), 'mal');
     } finally { $('#cargando-resumen').hidden = true; }
   }
+
+
+  /* ═══════════════ gerencia (2027): 4 tarjetas ═══════════════
+     Una llamada, cuatro respuestas. Si el Worker todavía no tiene la ruta
+     `gerencia` (404 NO_EXISTE), se dibuja lo que se puede con la meta del
+     mes y se dice qué falta, en vez de dejar la pantalla vacía. */
+  let gerencia = null;
+  $('#tab-gerencia').addEventListener('click', () => { verPanel('gerencia'); cargarGerencia(); });
+  $('#ger-recargar').addEventListener('click', () => cargarGerencia(true));
+
+  async function cargarGerencia(forzar) {
+    if (rol === 'cajero') return;
+    if (!forzar && esReciente('gerencia')) return;
+    traido.set('gerencia', Date.now());
+    $('#cargando-gerencia').hidden = !!gerencia;
+    aviso($('#msg-gerencia'), '');
+    try {
+      gerencia = await api('gerencia', {});
+      pintarGerencia();
+    } catch (e) {
+      if (e && e.clave === 'NO_EXISTE') {
+        try {
+          const m = await api('meta-mes', {});
+          pintarGerencia({ parcial: true, meta: m });
+        } catch (e2) { traido.delete('gerencia'); aviso($('#msg-gerencia'), esc(e2.message), 'mal'); }
+      } else {
+        traido.delete('gerencia');
+        aviso($('#msg-gerencia'), esc(e.message), 'mal');
+      }
+    } finally { $('#cargando-gerencia').hidden = true; }
+  }
+
+  function gerTextoWA(x, vencida) {
+    const n = String(x.nombre || '').split(' ')[0];
+    return vencida
+      ? `Hola ${n}, te escribimos de Tumbao. Vimos que tu mensualidad ya venció y queremos que sigas bailando con nosotros. ¿Te ayudamos a renovarla?`
+      : `Hola ${n}, te escribimos de Tumbao. Tu mensualidad está por vencer y queremos seguir viéndote en clase. ¿Te ayudamos a renovarla?`;
+  }
+  function gerTextoEnfria(x) {
+    const n = String(x.nombre || '').split(' ')[0];
+    return `Hola ${n}, te escribimos de Tumbao. Hace rato no te vemos en clase y se te extraña. ¿Cómo estás? Aquí tienes tu lugar cuando quieras volver.`;
+  }
+  const gerWA = (cel, txt) => `https://wa.me/${CONFIG.WHATSAPP_PAIS}${String(cel).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(txt)}`;
+
+  function pintarGerencia(alt) {
+    const grid = $('#ger-grid');
+    const g = gerencia;
+    let html = '';
+    // — tarjeta de ventas —
+    const v = g && g.ventas;
+    const m = alt && alt.meta;
+    if (v) {
+      const pct = v.pct == null ? null : Math.max(0, Math.min(100, v.pct));
+      const ritmoOk = v.pct != null && v.pct + 5 >= v.pct_esperado;
+      const chip = v.cumplida ? '<span class="ger-chip ok">Meta cumplida</span>'
+        : v.meta_cop <= 0 ? '<span class="ger-chip ojo">Sin meta</span>'
+        : ritmoOk ? '<span class="ger-chip ok">Vas al ritmo</span>'
+        : v.pct + 15 < v.pct_esperado ? '<span class="ger-chip mal">Muy atrás</span>'
+        : '<span class="ger-chip ojo">Un poco atrás</span>';
+      const llega = v.meta_cop > 0 && v.proyeccion_cop >= v.meta_cop;
+      html += `<section class="ger-card" id="ger-ventas"><h3>Ventas de ${esc(nombreMes(v.mes))} ${chip.replace('<span','<span style="margin-left:auto"')}</h3>
+        <div class="ger-gran">${esc(pesos(v.vendido_cop))} <small>de ${esc(pesos(v.meta_cop))}</small></div>
+        <div class="ger-barra"><i style="width:${pct || 0}%"></i><b style="left:${Math.min(100, v.pct_esperado)}%" title="Dónde deberías ir hoy"></b></div>
+        <div class="ger-leyenda"><span>${pct == null ? '' : pct + ' % de la meta'}</span><span>hoy deberías ir en ${v.pct_esperado} %</span></div>
+        ${v.cumplida ? '' : `<div class="ger-sub">${v.dias_restantes > 0 ? `Faltan <b>${esc(pesos(v.falta_cop))}</b> · necesitas <b>${esc(pesos(v.por_dia_cop))}</b> por día de clase (${v.dias_restantes} días).` : 'Hoy es el último día.'}</div>`}
+        <div class="ger-dato">
+          <div><b>${v.mensualidades_n}</b><span>mensualidades</span></div>
+          <div><b>${v.tiqueteras_n}</b><span>tiqueteras</span></div>
+          <div><b>${esc(pesos(v.ritmo_cop_dia))}</b><span>por día hoy</span></div>
+        </div>
+        <div class="ger-nota">${llega ? 'Con este ritmo llegas a la meta.' : `Con este ritmo cierras el mes en ${esc(pesos(v.proyeccion_cop))}.`} Mes pasado a esta fecha: ${esc(pesos(v.mes_anterior_mismo_punto_cop))}.</div>
+      </section>`;
+    } else if (m && m.ok !== false) {
+      const pct = Math.max(0, Math.min(100, Number(m.pct || 0)));
+      html += `<section class="ger-card" id="ger-ventas"><h3>Ventas de ${esc(nombreMes(m.mes))}</h3>
+        <div class="ger-gran">${esc(pesos(m.vendido_cop))} <small>de ${esc(pesos(m.meta_cop))}</small></div>
+        <div class="ger-barra"><i style="width:${pct}%"></i></div>
+        <div class="ger-sub">${pct} % · faltan <b>${esc(pesos(m.falta_cop))}</b> · ${esc(pesos(m.por_dia_cop))} por día.</div></section>`;
+    }
+    if (alt && alt.parcial) {
+      html += `<section class="ger-card"><h3>Falta activar</h3><div class="ger-vacio">Las otras tres tarjetas (retención, cupos y qué hacer hoy) se encienden cuando el Worker tenga la ruta <b>gerencia</b>. La función de la base ya está lista (admin_gerencia, migración 0245).</div></section>`;
+      grid.innerHTML = html; $('#ger-rango').textContent = 'Parcial'; return;
+    }
+    if (!g) return;
+    $('#ger-rango').textContent = 'Hoy ' + g.hoy.split('-').reverse().join('/');
+    // — retención —
+    const r = g.retencion;
+    const fila = (x, vencida) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>${vencida ? `venció hace ${Math.abs(x.dias)} d` : x.dias === 0 ? 'vence hoy' : `vence en ${x.dias} d`} · ${esc(x.horario || '')}</span></div>
+        <a class="ger-wa" target="_blank" rel="noopener" href="${gerWA(x.celular, gerTextoWA(x, vencida))}">Escribir</a></li>`;
+    const filaE = (x) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>vino ${x.visitas_60} veces en 60 d · hace ${x.dias_sin_venir} d no viene</span></div>
+        <a class="ger-wa" target="_blank" rel="noopener" href="${gerWA(x.celular, gerTextoEnfria(x))}">Escribir</a></li>`;
+    html += `<section class="ger-card" id="ger-retencion"><h3>Retención <span class="pill">${r.vigentes} vigentes</span></h3>
+      <div class="ger-dato">
+        <div><b>${r.vencen_7}</b><span>vencen en 7 días</span></div>
+        <div><b>${r.vencidas}</b><span>ya vencieron</span></div>
+        <div><b>${r.enfriandose_n}</b><span>enfriándose</span></div>
+      </div>
+      <div class="ger-sub2">A quién escribir hoy</div>
+      ${r.lista.length ? `<ul class="ger-lista">${r.lista.map(x => fila(x, x.dias < 0)).join('')}</ul>` : '<div class="ger-vacio">Nadie vence esta semana.</div>'}
+      ${r.enfriandose.length ? `<div class="ger-sub2">Se están enfriando</div><ul class="ger-lista">${r.enfriandose.map(filaE).join('')}</ul>` : ''}
+      <div class="ger-nota">El botón abre WhatsApp con el mensaje listo; lo envías tú, no sale solo.</div>
+    </section>`;
+    // — cupos —
+    const c = g.cupos;
+    html += `<section class="ger-card" id="ger-cupos"><h3>Cupos por horario <span class="pill">${c.libres_total} libres</span></h3>
+      <div class="ger-cupos">${c.por_horario.map(h => `<div class="ger-cupo">
+        <span class="luz ${esc(h.semaforo)}" aria-hidden="true"></span><span class="h">${esc(h.etiqueta)}</span><span class="n">${h.libres} libres</span>
+        <span class="d">${h.ocupan_cupo} de ${h.tope} · ${h.ocupacion_pct} % lleno${h.espera ? ` · ${h.espera} en espera` : ''}</span></div>`).join('')}</div>
+      <div class="ger-nota">Verde: casi lleno. Naranja: se puede llenar. Rosa: hay que vender ese horario.</div>
+    </section>`;
+    // — qué hacer hoy —
+    html += `<section class="ger-card hoy" id="ger-hoy"><h3>Qué hacer hoy${g.acciones_total > 3 ? ` <span class="pill">${g.acciones_total - 3} más</span>` : ''}</h3>
+      ${g.acciones.length ? `<div class="ger-acc">${g.acciones.map(a => `<div><b>${esc(a.titulo)}</b><p>${esc(a.detalle)}</p>
+        ${a.destino ? `<button class="btn chico primario" type="button" data-ger-ir="${esc(a.destino)}">${esc(a.boton || 'Ir')}</button>` : ''}</div>`).join('')}</div>`
+        : '<div class="ger-vacio">Todo al día. Aprovecha para escribirle a quienes se están enfriando.</div>'}
+    </section>`;
+    grid.innerHTML = html;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-ger-ir]');
+    if (!b) return;
+    const d = b.getAttribute('data-ger-ir');
+    if (d === 'gerencia-retencion') {
+      const el = document.getElementById('ger-retencion');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const tab = document.getElementById('tab-' + d);
+    if (tab && !tab.hidden) tab.click();
+  });
 
   /* ═══════════ la meta del mes (29 oct) ═══════════
      Una sola pregunta: ¿cuánto falta por vender para llegar? Sale de admin_meta_mes (mismas ventas que la tirilla de cierre). */

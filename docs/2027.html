@@ -188,7 +188,7 @@
   var pesos = function(n){ return '$' + Math.round(n).toLocaleString('es-CO'); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var precio = { m: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 140000 : 125000), t8: 96000 };
+  var precio = { m: 125000, t8: 96000 };   // solo respaldo para la cuenta; lo que se muestra sale del sistema
   var dias = 0, veces = 3;
   var refR = new URLSearchParams(location.search).get('r');
   var enl = function(u){ return /^\d{1,9}$/.test(refR || '') ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + refR : u; };
@@ -197,6 +197,19 @@
   var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
   dias = Math.round((Date.parse('2027-01-01T12:00:00-05:00') - Date.parse(hoy + 'T12:00:00-05:00')) / 86400000);
   if (dias < 1) dias = 0;
+  /* Ya empezó el año: la cuenta regresiva pasa a ser el Reto de 21 días (sin precios nuevos ni promociones). */
+  var reto = hoy >= '2027-01-01';
+  if (reto) {
+    dias = 21;
+    document.title = 'Empieza el año bailando · Tumbao';
+    $('#dias-t').textContent = 'días de reto';
+    document.querySelector('.lema').innerHTML = 'Empieza el año <span class="g">bailando</span>';
+    $('#t-sim').textContent = '¿Cuántas veces a la semana vas a bailar?';
+    document.querySelector('.res .l').innerHTML = 'clases en <b>tus 21 días</b>';
+    document.querySelector('.ruta').innerHTML = '<span>Día 1</span><span>Día 21</span>';
+    $('#barra-t').firstChild.nodeValue = 'Tu reto de 21 días';
+    ['#m-precio', '#t-precio'].forEach(function(q){ $(q).textContent = ''; });   // el precio vigente lo trae el sistema
+  }
 
   /* número que sube */
   function cuenta(el, a, ms){
@@ -214,7 +227,7 @@
   for (var i = 0; i < 30; i++) { var b = document.createElement('i'); b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's'; b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's'; eq.appendChild(b); }
   $('#dias-n').textContent = '0';
   cuenta($('#dias-n'), dias, 1100);
-  if (dias === 1) $('#dias-t').textContent = 'día para 2027';
+  if (dias === 1 && !reto) $('#dias-t').textContent = 'día para 2027';
 
   /* botones de veces por semana */
   var cont = $('#veces');
@@ -249,7 +262,7 @@
     otro.hidden = false;
     otro.href = enl('mensualidad.html?pase=' + (tiq ? 'mensualidad' : '8'));
     otro.innerHTML = tiq ? 'o la <b>mensualidad</b>, todo el mes' : 'o la <b>tiquetera de 8</b>, sin horario fijo';
-    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 8' : 'Mensualidad') + '<small>' + pesos(tiq ? precio.t8 : precio.m) + ' · ' + clases + ' clases a 2027</small>';
+    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 8' : 'Mensualidad') + '<small>' + (reto ? clases + ' clases en tus 21 días' : pesos(tiq ? precio.t8 : precio.m) + ' · ' + clases + ' clases a 2027') + '</small>';
     $('#barra-ir').textContent = 'Lo quiero';
     $('#barra-ir').href = cta.href;
   }

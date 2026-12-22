@@ -44,7 +44,7 @@ const CONFIG = {
   EXTRA: (clases) => (Number(clases) >= 8 ? 2 : 1),
   // Fotos de fondo de cada pase (opcional). Ruta dentro de docs/, p. ej. 'img/pase-4.jpg'. Vacío = arte gráfico.
   // Ideal: fotos reales de la clase (4 personas bailando para la de 4, el grupo para la de 8, el salón lleno para la mensualidad).
-  FOTOS: { mensualidad: 'img/pase-mensualidad.jpg', '4': 'img/pase-4.jpg', '8': 'img/pase-8.jpg' },
+  FOTOS: { mensualidad: '', '4': 'img/pase-4.jpg', '8': 'img/pase-8.jpg' },
   PAGO: {
     qr:      'img/qr-breb.png',
     llave:   '1096803067',
@@ -910,7 +910,7 @@ const CONFIG = {
 
   /* ═══ 2027 · la cabecera que vende ═══ */
   .hero{position:relative;isolation:isolate;margin:.2rem -1rem 1.2rem;padding:1.6rem 1.2rem 1.5rem;overflow:hidden;border-radius:0 0 28px 28px}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/pase-mensualidad.jpg") center 30%/cover;filter:saturate(1.25) contrast(1.05);opacity:.5}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 620px at 88% 2%,rgba(255,46,143,.38),transparent 70%),radial-gradient(800px 700px at 0% 55%,rgba(110,40,190,.50),transparent 70%),linear-gradient(180deg,#2A1145,#14081F);opacity:1}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;
     background:radial-gradient(120% 70% at 85% 0%,rgba(255,46,143,.38),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(143,61,255,.35),transparent 62%),
       linear-gradient(180deg,rgba(8,5,12,.55) 0%,rgba(8,5,12,.82) 62%,var(--bg) 100%)}
@@ -964,6 +964,12 @@ const CONFIG = {
      (el padding se compensa con margen negativo). Los enlaces dentro de frases no se tocan. */
   #wa2, #link-recuperar-2, a[href="/"]{display:inline-block;padding:.7rem .35rem;margin:-.7rem -.35rem}
 
+
+  /* Lavado de cara (22 dic 2026): misma noche violeta que la página de reservas. Solo colores, sin tocar la lógica. */
+  :root{--bg:#14081F;--bg-2:#1d0e2e;--bg-3:#2A1145;--surface:#1d0e2e;--surface-2:#2A1145;--line:#3b2259;--line-2:#553579;
+    --tx:#fbf8ff;--tx-2:#d6cef7;--tx-3:#b4a8de;--gold:#ff9a5c}
+  body{background-color:var(--bg)}
+  .plan-pista b,.promo-nota b{color:#ffb3d3}
 </style>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */

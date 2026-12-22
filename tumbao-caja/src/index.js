@@ -411,6 +411,7 @@ const ADMIN = {
      mes en curso hasta hoy, que es lo que se mira al abrir la pestaña. */
   // 0190 · La meta del mes (cuánto falta por vender), quién ya tiene plan (fuera del ranking) y cambiar la meta.
   'meta-mes': { fn: 'admin_meta_mes', args: () => ({}) },
+  gerencia: { fn: 'admin_gerencia', args: () => ({}) },
   // 2 nov: el Worker de opiniones le pregunta a este quién es el dueño de un token del panel (solo rol), para abrir la sección «Opina».
   'quien-soy': { fn: 'admin_quien_soy', args: () => ({}) },
   'planes-vigentes': { fn: 'admin_telefonos_con_plan', args: () => ({}) },
@@ -1486,6 +1487,100 @@ const PLANTILLAS_WA = [
           { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
         ],
       },
+    ],
+  },
+  // ── Campañas calientes de Timba (22 dic 2026, tumbao-caja/CAMPANAS.md) ──
+  // Mensajes cortos, personales, SIN afiche y con UNA sola salida: un botón de respuesta rápida que abre la conversación con Timba
+  // (dentro de las 24 h la charla es gratis). Públicos: campana_publico_caliente (0250/0251). SOLO se crean en Meta (gratis);
+  // enviarlas cuesta (marketing ≈ $46) y las programa Damián. Sin cifras de 2027, sin «descuento/promo/gratis/regalo».
+  {
+    // Para quien LEYÓ la prima o la navidad y no compró (caliente_leyeron). La tarifa y la permanencia van claras: nada escondido.
+    name: 'timba_segunda_vuelta',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 💛 Soy Timba, de Tumbao. Te escribo cortico por si se te pasó mi mensaje.\n\n' +
+          'Hasta el 31 de diciembre tu mensualidad cuesta $125.000, y con el *cobro automático* (tarjeta) ese es tu valor los primeros 3 meses, ' +
+          'con permanencia de 3 meses, y no tienes que acordarte de renovar.\n\n' +
+          '¿Te cuento cómo funciona?',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'QUICK_REPLY', text: 'Cuéntame cómo' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // Ex alumnas con última clase hace 21-60 días (caliente_ex_21_60). {{2}} = semanas desde su última clase. Sin oferta: solo volver.
+    name: 'timba_vuelve_semanas',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 🧡 Soy Timba, de Tumbao. Hace como {{2}} semanas no te vemos por la pista y se te extraña.\n\n' +
+          'Si quieres volver sin compromiso, con una sola clase, aquí te esperamos. ¿Te cuento qué horarios hay?',
+        example: { body_text: [['Laura', '4']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'QUICK_REPLY', text: 'Sí, cuéntame' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // 3+ sueltas en 45 días sin plan (caliente_sueltas_3). {{2}} = cuántas clases bailó. La cuenta es la misma de tiquetera_frecuentes.
+    name: 'timba_cuenta_tiquetera',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 💛 Soy Timba. Vi que en las últimas semanas bailaste {{2}} veces con nosotros, ¡qué bueno verte seguido! 💃\n\n' +
+          'Hice la cuenta: con la *tiquetera de 8 clases* ($96.000) cada clase te sale en $12.000 en vez de $15.000, y la usas cuando quieras.\n\n' +
+          '¿Te armo tu plan?',
+        example: { body_text: [['Laura', '4']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'QUICK_REPLY', text: 'Sí, arma mi plan' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
+    // Aviso de SERVICIO (≈ $3, no $46): los días sin clase del cierre de año. Solo a quien tiene plan o tiquetera vigente (público con_plan);
+    // informa, no ofrece nada. Si Meta la reclasifica a marketing, solo cambia el costo.
+    name: 'receso_fin_de_ano',
+    language: 'es',
+    category: 'UTILITY',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}}, te informamos los días sin clase en Tumbao: 25, 26 y 31 de diciembre, y receso del 1 al 5 de enero. ' +
+          'Regresamos a clases el miércoles 6 de enero.\n\n' +
+          'Si tienes dudas con tu plan o tus reservas, escríbenos al 301 783 3550.',
+        example: { body_text: [['Laura']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
     ],
   },
   {
