@@ -133,6 +133,7 @@ await p.addInitScript(() => {
 });
 await p.goto('http://localhost:8133/', { waitUntil: 'load' });
 await p.waitForTimeout(700);
+await p.evaluate(() => { const t = document.querySelector('#tab-resumen'); if (t) t.click(); }); await p.waitForTimeout(500);
 
 const txt = () => p.locator('#ranking-clientes').innerText().then(s => s.replace(/\s+/g, ' '));
 let t = await txt();

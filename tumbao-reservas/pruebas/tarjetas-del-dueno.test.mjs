@@ -101,6 +101,7 @@ await p.addInitScript(() => {
 
 await p.goto('http://localhost:8131/', { waitUntil: 'load' });
 await p.waitForTimeout(600);
+await p.evaluate(() => { const t = document.querySelector('#tab-resumen'); if (t) t.click(); }); await p.waitForTimeout(500);
 
 /* ═══════════ 1. en el celular abre aquí, sin buscar nada ═══════════
    Si hay que encontrar la pestaña cada vez, no se mira. Y para eso se
