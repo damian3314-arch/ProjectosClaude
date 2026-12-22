@@ -1047,6 +1047,7 @@ const CONFIG = {
   /* 17 nov · aguinaldos: etiqueta en el día, nota en el contador y franja de arriba */
   .dia{position:relative}
   .dia-promo{display:block;margin-top:.25rem;padding:.12rem .4rem;border-radius:99px;font-size:.62rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#2b1204;background:linear-gradient(135deg,#ffd0a8,#ff9a5c)}
+  body.en-flujo #especial,body.en-flujo #temporada{display:none !important}
   .especial{margin:0 0 1rem;padding:1rem 1.1rem;border-radius:16px;text-align:center;color:#26101a;background:linear-gradient(90deg,#ff8a3d,#ff2e8f);box-shadow:0 6px 22px rgba(255,46,143,.35)}
   .especial .e1{display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
   .especial .e2{display:block;margin:.15rem 0;font-size:1.5rem;font-weight:800;line-height:1.15}
@@ -1865,6 +1866,8 @@ const CONFIG = {
   function irA(n){
     ['s0','s1','s2','s3','s4','s5'].forEach((id,i) => $('#'+id).classList.toggle('on', i === n));
     $('#franja-promo').hidden = n !== 0;
+    // 22 dic (Damián): las tarjetas de precio/temporada son para la portada; ya iniciada la reserva no se imponen.
+    document.body.classList.toggle('en-flujo', n !== 0);
     if (nuevaVisible) $('#nueva-clase').hidden = n !== 0;
     $$('#pasos li').forEach(li => {
       const p = +li.dataset.paso;
