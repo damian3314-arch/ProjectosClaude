@@ -7793,7 +7793,7 @@ const CONFIG = {
     // — retención —
     const r = g.retencion;
     const fila = (x, vencida) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>${vencida ? `venció hace ${Math.abs(x.dias)} d` : x.dias === 0 ? 'vence hoy' : `vence en ${x.dias} d`} · ${esc(x.horario || '')}</span></div>
-        <a class="ger-wa" target="_blank" rel="noopener" href="${gerWA(x.celular, gerTextoWA(x, vencida))}">Escribir</a></li>`;
+        </li>`;
     const filaE = (x) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>vino ${x.visitas_60} veces en 60 d · hace ${x.dias_sin_venir} d no viene</span></div>
         <a class="ger-wa" target="_blank" rel="noopener" href="${gerWA(x.celular, gerTextoEnfria(x))}">Escribir</a></li>`;
     html += `<section class="ger-card" id="ger-retencion"><h3>Retención <span class="pill">${r.vigentes} vigentes</span></h3>
@@ -7802,10 +7802,10 @@ const CONFIG = {
         <div><b>${r.vencidas}</b><span>ya vencieron</span></div>
         <div><b>${r.enfriandose_n}</b><span>enfriándose</span></div>
       </div>
-      <div class="ger-sub2">A quién escribir hoy</div>
+      <div class="ger-sub2">Renuevan pronto · Timba les avisa una sola vez</div>
       ${r.lista.length ? `<ul class="ger-lista">${r.lista.map(x => fila(x, x.dias < 0)).join('')}</ul>` : '<div class="ger-vacio">Nadie vence esta semana.</div>'}
       ${r.enfriandose.length ? `<div class="ger-sub2">Se están enfriando</div><ul class="ger-lista">${r.enfriandose.map(filaE).join('')}</ul>` : ''}
-      <div class="ger-nota">El botón abre WhatsApp con el mensaje listo; lo envías tú, no sale solo.</div>
+      <div class="ger-nota">A quien vence, Timba le avisa una sola vez y no se insiste: recepción no les escribe, solo atiende si ellas escriben. «Se están enfriando» es una invitación amable, una sola vez por persona.</div>
     </section>`;
     // — cupos —
     const c = g.cupos;

@@ -1,0 +1,7 @@
+-- 0256 · 22 dic 2026 (Damián): «el 20 fue domingo, no hace falta cierre» y «que Timba recuerde el pago y luego escriba recepción es acoso».
+-- Parches por replace sobre las definiciones vivas (aplicados con aserciones):
+--  · renovacion_automatica(): UN solo aviso de renovación (1 a 3 días antes). Ajuste renovacion_max_avisos='1' apaga el del día/después.
+--    No avisa a quien ya tiene cobro automático activo (wompi_suscripciones) ni a quien ya tiene una solicitud de mensualidad abierta.
+--  · cierre_revisar(): domingos y festivos no piden cierre.
+--  · admin_gerencia(): no pide cerrar la caja de un domingo/festivo y se quitó la tarea «Escríbele a N que vencen» (era el segundo toque).
+-- docs/admin.html: la tarjeta de Retención ya no trae botón «Escribir» para quien vence.
