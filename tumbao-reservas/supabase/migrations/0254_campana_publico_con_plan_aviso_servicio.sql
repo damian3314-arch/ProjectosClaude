@@ -1,0 +1,5 @@
+-- 0254 · 22 dic 2026: el público `con_plan` es para avisos de SERVICIO (receso de fin de año). No debe saltarse a quien ya pagó
+-- (solicitud 'pagada'), ni quien está en descanso de marketing, ni chats de ventas abiertos. Antes daba 1 candidata en vez de 53.
+-- Parche por replace sobre la definición viva de campana_publico (aplicado en vivo con aserciones).
+-- Además se activó el calendario aprobado por Damián (ajustes.campanas_calendario): receso 23 dic, segunda vuelta 23 dic,
+-- tiquetera sueltas 29 dic y regreso 7 ene; se quitó `ultimos-dias-tarifa-2026` (público inexistente).
