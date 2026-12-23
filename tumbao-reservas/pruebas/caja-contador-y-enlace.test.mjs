@@ -33,6 +33,7 @@ import { rutaDelPanel } from './instrumentar.mjs';
 
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const p = await b.newPage({ viewport: { width: 430, height: 900 } });
+p.on('dialog', d => d.accept());   // 23 dic: antes de anotar a mano se pide confirmar que ningún depósito sin asociar es el de la persona
 // El valor sugerido de la clase suelta depende de la fecha (especiales de fin de año): se fija un día normal.
 await p.addInitScript(() => { const orig = Date.now.bind(Date), base = Date.parse('2026-12-10T15:00:00-05:00'), ini = orig(); Date.now = () => base + (orig() - ini); });
 
@@ -338,13 +339,13 @@ await p.evaluate(() => window.__e2e.guardar());
 await p.waitForTimeout(400);
 ok('«no está» sin comprobante NO se guarda (0228)', !enviado.find(x => /\/api\/registrar$/.test(x.url)), enviado.map(x => x.url).join(' | '));
 // 23 dic: sin el celular de quien pagó tampoco se guarda (Timba lo necesita para pedir el comprobante si el dinero no aparece)
-await p.locator('#modal-nota').fill('M04096718');
+await p.locator('#modal-comp').fill('M04096718');
 enviado.length = 0;
 await p.evaluate(() => window.__e2e.guardar());
 await p.waitForTimeout(300);
 ok('con comprobante pero SIN celular de quien pagó, NO se guarda', !enviado.find(x => /\/api\/registrar$/.test(x.url)));
 await p.locator('#modal-cel').fill('3001234567');
-await p.locator('#modal-nota').fill('M04096718');
+await p.locator('#modal-comp').fill('M04096718');
 enviado.length = 0;
 await p.evaluate(() => window.__e2e.guardar());
 await p.waitForTimeout(400);

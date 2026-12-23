@@ -2617,8 +2617,11 @@ const CONFIG = {
     <!-- 23 dic (Damián, crítico): una transferencia anotada SIN depósito del banco exige el celular de quien pagó. Si el dinero no aparece
          en el banco, Timba le escribe a esa persona para pedirle el comprobante. -->
     <div id="modal-cel-caja" hidden>
+      <label for="modal-comp">Número del comprobante <span class="req">*</span></label>
+      <input id="modal-comp" type="text" maxlength="40" placeholder="Ej: M12345678 · lo que dice la captura" autocomplete="off">
       <label for="modal-cel">Celular de quien pagó <span class="req">*</span></label>
       <input id="modal-cel" type="tel" inputmode="numeric" maxlength="14" placeholder="Ej: 300 123 4567" autocomplete="off">
+      <p class="suave" style="margin:.3rem 0 .6rem">Solo se anota a mano si ya tienes la <b>imagen del comprobante</b>. Queda marcado para revisar el extracto del banco ese día.</p>
     </div>
     <label for="modal-nota">Nota <span class="suave">(opcional)</span></label>
     <!-- LA NOTA ES DONDE VIVE LA REFERENCIA DEL COMPROBANTE. Cuando
@@ -7390,6 +7393,7 @@ const CONFIG = {
     pintarCantidad();
     $('#modal-nota').value = '';
     $('#modal-cel').value = '';
+    $('#modal-comp').value = '';
     for (const b of document.querySelectorAll('.medio')) b.classList.toggle('on', b.dataset.medio === cajaMedio);
     // Arranca filtrando por el precio del concepto: para una mensualidad
     // de 125.000 la lista baja de setenta y pico a uno o dos.
@@ -7606,14 +7610,27 @@ const CONFIG = {
   // transferencia sin depósito: `cajaSinDeposito` es la constancia de
   // que alguien lo decidió mirando la lista, no de que se le olvidó.
   $('#modal-sin-deposito').addEventListener('click', () => {
+    /* 23 dic (Damián): ANTES de anotar a mano se revisa la lista de depósitos pendientes por asociar. Plata que entró el 1 y se presenta el 5 queda ahí
+       sin dueño, y si se anota aparte se cuenta dos veces. Si hay depósitos de ese valor, se muestran y se pide confirmar que ninguno es. */
+    const valorIng = Number(String($('#modal-valor').value || '').replace(/\D/g, '')) || 0;
+    const libresTodos = (cajaDatos && cajaDatos.pagos_libres) || [];
+    const parecidos = libresTodos.filter(p => valorIng && Number(p.saldo_cop != null ? p.saldo_cop : p.valor_cop) >= valorIng);
+    if (parecidos.length) {
+      const fmt = p => '• ' + pesos(p.valor_cop) + ' · ' + (p.remitente || 'sin nombre') + ' · ' + String(p.fecha || p.fecha_pago || '').slice(5, 10).split('-').reverse().join('/');
+      if (!confirm('ANTES de anotar a mano: hay ' + parecidos.length + ' depósito(s) del banco sin asociar de ese valor o más:\n\n' +
+                   parecidos.slice(0, 8).map(fmt).join('\n') +
+                   '\n\nSi la persona pagó alguno de esos, escógelo en la lista. Si anotas aparte y luego aparece, queda contado dos veces.\n\n¿Estás segura de que NINGUNO es?')) return;
+    } else if (!libresTodos.length || !valorIng) {
+      /* sin depósitos sin asociar: se avisa igual qué sigue */
+    }
     cajaPago = null; pintarAvisoPendientes();
     cajaSinDeposito = true;
     $('#modal-depositos').querySelectorAll('[data-pago]').forEach(o => o.classList.remove('on'));
     $('#modal-sin-deposito').classList.add('on');
     aviso($('#modal-dep-aviso'),
-      'Va a quedar apuntado sin respaldo del banco. Escribe abajo el NÚMERO DEL COMPROBANTE y el nombre o ' +
-      'celular de quien pagó: son obligatorios. Mañana Timba le pide a Tania confirmar en el banco que esa plata ' +
-      'entró; si no entró, hay que llamar a esa persona. Mientras no se verifique sale marcado en el cierre.', '');
+      'Se anota con la imagen del comprobante en mano. Escribe abajo el NÚMERO DEL COMPROBANTE y el CELULAR de quien pagó (obligatorios). ' +
+      'El dinero queda registrado pero marcado «por verificar»: sale en el cierre para revisar el extracto del banco de ese día y confirmar que sí entró. ' +
+      'Si no entra, Timba le pide el comprobante a esa persona.', '');
     $('#modal-dep-aviso').className = 'dep-aviso';
     $('#modal-dep-aviso').hidden = false;
     // La nota es donde vive la referencia del comprobante, y es lo único
@@ -7668,8 +7685,15 @@ const CONFIG = {
        19 mensualidades apuntadas a mano no tenían transferencia en el banco. Con el comprobante, Timba le pide a Tania
        confirmarla en la app del banco al día siguiente, y eso es lo que verifica el cierre. */
     // 23 dic: el celular de quien pagó es obligatorio cuando no hay depósito elegido (Timba lo usa para pedir el comprobante).
-    let celCaja = '';
+    let celCaja = '', compCaja = '';
     if (cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago) {
+      compCaja = ($('#modal-comp').value || '').trim();
+      if (compCaja.replace(/[^A-Za-z0-9]/g, '').length < 6) {
+        nota('Falta el comprobante', 'mal', 'Escribe el número del comprobante tal como sale en la imagen (mínimo 6 caracteres).');
+        marcar('#modal-comp');
+        $('#modal-comp').focus();
+        return;
+      }
       celCaja = ($('#modal-cel').value || '').replace(/\D/g, '');
       if (celCaja.length === 12 && celCaja.startsWith('57')) celCaja = celCaja.slice(2);
       if (!/^3\d{9}$/.test(celCaja)) {
@@ -7680,7 +7704,7 @@ const CONFIG = {
       }
     }
     if (cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago
-        && ($('#modal-nota').value || '').trim().length < 4) {
+        && ($('#modal-nota').value || '').trim().length < 4 && ($('#modal-comp').value || '').trim().length < 4) {
       nota('Falta el comprobante', 'mal',
         'Escribe en la nota el número del comprobante y el nombre o celular de quien pagó. Mañana se verifica en el banco que entró; si no entró, hay que llamarla.');
       marcar('#modal-nota');
@@ -7690,7 +7714,7 @@ const CONFIG = {
 
     // 21 nov: otro valor distinto de cantidad × precio => el motivo es obligatorio y se escribe en el movimiento.
     let notaFinal = $('#modal-nota').value;
-    if (celCaja) notaFinal = 'cel ' + celCaja + (notaFinal.trim() ? ' · ' + notaFinal.trim() : '');
+    if (celCaja) notaFinal = 'cel ' + celCaja + ' · comp ' + compCaja.replace(/\s+/g, '') + (notaFinal.trim() ? ' · ' + notaFinal.trim() : '');
     if (conContador(cajaElegido) && cajaValorLibre && cajaMedio !== 'transferencia'
         && +valor !== cajaCantidad * (cajaElegido.v || 0)) {
       if (notaFinal.trim().length < 3) {
