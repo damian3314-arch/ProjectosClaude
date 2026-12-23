@@ -1,0 +1,4 @@
+-- 0258 · 22 dic 2026 (Damián): «solo son 2 días de gracia» y «las tiqueteras solo deben estar en tiquetera».
+--  · ajustes.mensualidad_gracia_dias = 2 (era 1): el cupo de una mensualidad vencida se libera pasados 2 días.
+--  · importar_membresias() ignora cualquier fila cuya membresía diga tiquetera/ticketera (parche por replace, aplicado con aserciones).
+--    Las tiqueteras de AdminGym ya no traían hora y se descartaban; ahora se descartan también si algún día traen una.
