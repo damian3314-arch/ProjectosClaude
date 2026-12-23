@@ -2612,6 +2612,12 @@ const CONFIG = {
       <p class="dep-aviso" id="modal-dep-aviso" hidden></p>
     </div>
 
+    <!-- 23 dic (Damián, crítico): una transferencia anotada SIN depósito del banco exige el celular de quien pagó. Si el dinero no aparece
+         en el banco, Timba le escribe a esa persona para pedirle el comprobante. -->
+    <div id="modal-cel-caja" hidden>
+      <label for="modal-cel">Celular de quien pagó <span class="req">*</span></label>
+      <input id="modal-cel" type="tel" inputmode="numeric" maxlength="14" placeholder="Ej: 300 123 4567" autocomplete="off">
+    </div>
     <label for="modal-nota">Nota <span class="suave">(opcional)</span></label>
     <!-- LA NOTA ES DONDE VIVE LA REFERENCIA DEL COMPROBANTE. Cuando
          alguien llega días después diciendo que ya pagó, su depósito
@@ -7333,6 +7339,7 @@ const CONFIG = {
     $('#modal-valor').value = valor ? String(valor) : '';
     pintarCantidad();
     $('#modal-nota').value = '';
+    $('#modal-cel').value = '';
     for (const b of document.querySelectorAll('.medio')) b.classList.toggle('on', b.dataset.medio === cajaMedio);
     // Arranca filtrando por el precio del concepto: para una mensualidad
     // de 125.000 la lista baja de setenta y pico a uno o dos.
@@ -7434,6 +7441,7 @@ const CONFIG = {
     caja.hidden = !aplica;
     $('#modal-dep-aviso').hidden = true;
     $('#modal-sin-deposito').classList.toggle('on', cajaSinDeposito);
+    $('#modal-cel-caja').hidden = !(cajaElegido && cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago);
     if (!aplica) return;
 
     const libres = (cajaDatos && cajaDatos.pagos_libres) || [];
@@ -7609,6 +7617,18 @@ const CONFIG = {
     /* 1 dic (0228): una transferencia apuntada sin depósito del banco NECESITA el número del comprobante. En noviembre 9 de
        19 mensualidades apuntadas a mano no tenían transferencia en el banco. Con el comprobante, Timba le pide a Tania
        confirmarla en la app del banco al día siguiente, y eso es lo que verifica el cierre. */
+    // 23 dic: el celular de quien pagó es obligatorio cuando no hay depósito elegido (Timba lo usa para pedir el comprobante).
+    let celCaja = '';
+    if (cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago) {
+      celCaja = ($('#modal-cel').value || '').replace(/\D/g, '');
+      if (celCaja.length === 12 && celCaja.startsWith('57')) celCaja = celCaja.slice(2);
+      if (!/^3\d{9}$/.test(celCaja)) {
+        nota('Falta el celular', 'mal', 'Escribe el celular de quien pagó (10 dígitos). Si el dinero no aparece en el banco, Timba le escribe para pedirle el comprobante.');
+        marcar('#modal-cel');
+        $('#modal-cel').focus();
+        return;
+      }
+    }
     if (cajaElegido.s === 'ingreso' && cajaMedio === 'transferencia' && !cajaPago
         && ($('#modal-nota').value || '').trim().length < 4) {
       nota('Falta el comprobante', 'mal',
@@ -7620,6 +7640,7 @@ const CONFIG = {
 
     // 21 nov: otro valor distinto de cantidad × precio => el motivo es obligatorio y se escribe en el movimiento.
     let notaFinal = $('#modal-nota').value;
+    if (celCaja) notaFinal = 'cel ' + celCaja + (notaFinal.trim() ? ' · ' + notaFinal.trim() : '');
     if (conContador(cajaElegido) && cajaValorLibre && cajaMedio !== 'transferencia'
         && +valor !== cajaCantidad * (cajaElegido.v || 0)) {
       if (notaFinal.trim().length < 3) {

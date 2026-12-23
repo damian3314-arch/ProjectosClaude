@@ -337,6 +337,13 @@ enviado.length = 0;
 await p.evaluate(() => window.__e2e.guardar());
 await p.waitForTimeout(400);
 ok('«no está» sin comprobante NO se guarda (0228)', !enviado.find(x => /\/api\/registrar$/.test(x.url)), enviado.map(x => x.url).join(' | '));
+// 23 dic: sin el celular de quien pagó tampoco se guarda (Timba lo necesita para pedir el comprobante si el dinero no aparece)
+await p.locator('#modal-nota').fill('M04096718');
+enviado.length = 0;
+await p.evaluate(() => window.__e2e.guardar());
+await p.waitForTimeout(300);
+ok('con comprobante pero SIN celular de quien pagó, NO se guarda', !enviado.find(x => /\/api\/registrar$/.test(x.url)));
+await p.locator('#modal-cel').fill('3001234567');
 await p.locator('#modal-nota').fill('M04096718');
 enviado.length = 0;
 await p.evaluate(() => window.__e2e.guardar());
