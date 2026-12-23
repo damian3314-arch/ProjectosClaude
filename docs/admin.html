@@ -5322,6 +5322,8 @@ const CONFIG = {
   let mensDatos = null;
 
   const MENS_ESTADOS = {
+    por_validar:    { et: 'POR VALIDAR', cl: 'ojo',
+                      que: '⚠ Dice que pagó, pero NO está confirmado en el banco. No le actives la mensualidad ni cuentes esa plata hasta que la administradora entre al banco y la valide.' },
     pagada:         { et: 'YA PAGÓ',   cl: 'bien',
                       que: 'Actívale la mensualidad y cóbrala en Caja.' },
     esperando_pago: { et: 'SIN PAGAR', cl: 'ojo',
@@ -5466,6 +5468,7 @@ const CONFIG = {
        las colas de las 6pm y las 7pm son independientes, y un «3º» que
        mezclara las dos no serviría para llamar a nadie. */
     const ORDEN = [
+      { k: 'por_validar',    t: 'Dicen que pagaron · validar en el banco (no activar aún)' },
       { k: 'pagada',         t: 'Ya pagaron · pásalas a AdminGym' },
       { k: 'esperando_pago', t: 'Apartadas, sin pagar' },
       { k: 'lista_espera',   t: 'Lista de espera · por orden de llegada' },
@@ -5523,10 +5526,14 @@ const CONFIG = {
              Sirve igual para una de lista de espera: ahí quiere decir «ya
              la llamé». Una ya atendida no lo enseña —no hay nada que
              hacer— y una anulada tampoco. */
-          (x.estado === 'atendida' || x.estado === 'anulada'
-            ? ''
-            : `<button class="btn chico" type="button" data-atender="${esc(x.id)}">` +
-              `Ya la procesé</button>`) +
+          (x.estado === 'por_validar'
+            ? (rol !== 'cajero'
+                ? `<button class="btn chico dejar" type="button" data-validar="${esc(x.id)}">Ya lo vi en el banco</button>`
+                : `<span class="ag">Espera a que la administradora lo valide en el banco</span>`)
+            : (x.estado === 'atendida' || x.estado === 'anulada'
+              ? ''
+              : `<button class="btn chico" type="button" data-atender="${esc(x.id)}">` +
+                `Ya la procesé</button>`)) +
           /* «DÉJALA PASAR A PAGAR». Solo para quien está haciendo fila, y
              solo para quien puede decidirlo: la cajera no abre horas
              llenas, y el servidor la rechaza igual si lo intenta.
@@ -5598,6 +5605,25 @@ const CONFIG = {
         r.nombre + ' · ' + r.etiqueta +
         (r.sobre_el_tope ? ` · esa hora queda en ${r.ocupadas} de ${r.tope}` : '') +
         ' · abajo tienes el mensaje para mandarle.');
+    } catch (e) {
+      b.disabled = false;
+      nota('No se pudo', 'mal', e.message || 'Vuelve a intentarlo.');
+    }
+  });
+
+  /* 23 dic (Damián): una persona que dice «ya pagué» queda POR VALIDAR. Solo quien entró al banco y VIO el dinero la pasa a «pagada». */
+  $('#mens-lista').addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-validar]');
+    if (!b) return;
+    const fila = (mensDatos && mensDatos.solicitudes || []).find(x => x.id === b.dataset.validar);
+    const quien = fila ? fila.nombre : 'esta persona';
+    if (!confirm(`¿Entraste al banco y VISTE que llegó el dinero de ${quien}?\n\n` +
+                 `Solo si lo viste en el extracto o la app del banco. Si no lo viste, no lo valides: la persona sigue por validar.`)) return;
+    b.disabled = true;
+    try {
+      await alWorker('mensualidad/validar', { id: b.dataset.validar });
+      await cargarMensualidad(true);
+      nota('Validada en el banco', 'bien', esc(quien) + ' · ya puedes activarle la mensualidad.');
     } catch (e) {
       b.disabled = false;
       nota('No se pudo', 'mal', e.message || 'Vuelve a intentarlo.');

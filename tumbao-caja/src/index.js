@@ -5072,6 +5072,16 @@ export default {
          siempre, y el día que alguien la pase a membresías se cuenta
          DOS veces: el 9 de septiembre el panel decía 30 a las 7pm donde
          había 28. Este botón es lo que hace que ese número cierre. */
+      } else if (ruta === '/api/mensualidad/validar') {
+        // 23 dic (Damián): solo una persona que VIO el dinero en el banco pasa «por validar» a «pagada». Postgres rechaza a la caja.
+        const id = UUID(b.id);
+        if (!id) {
+          return json({ ok: false, error: 'FALTA_ID', mensaje: 'No se dijo cuál solicitud.' }, 400, origen);
+        }
+        r = await rpc(env, 'mensualidad_validar_banco', {
+          p_token: token, p_id: id,
+          p_nota: b.nota == null ? null : String(b.nota).trim().slice(0, 200) || null,
+        });
       } else if (ruta === '/api/mensualidad/atender') {
         const id = UUID(b.id);
         if (!id) {
