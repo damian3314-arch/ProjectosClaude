@@ -10,7 +10,7 @@ de depósitos sin necesidad de anotarlo a mano.
 2. Remitente: el del banco (el que ves en los SMS de Bancolombia, p. ej. «85540» o «Bancolombia»).
    «Mensaje contiene»: déjalo vacío. Marca **Ejecutar inmediatamente** y desactiva «Notificar al ejecutar».
 3. Acción **Obtener contenido de URL**:
-   - URL: `https://tumbao-correo.<tu-subdominio>.workers.dev/sms`
+   - URL: `https://tumbao-correo.damian3314.workers.dev/sms`
    - Método: **POST**, Cuerpo de la solicitud: **JSON**
    - Campos: `token` (texto: el token que te entregó Claude), `texto` = **Entrada del atajo**, `recibido` = **Fecha actual** (formato ISO 8601).
 4. Prueba: pídele a alguien un envío de $1.000 y mira que el SMS llegue (ver abajo).
