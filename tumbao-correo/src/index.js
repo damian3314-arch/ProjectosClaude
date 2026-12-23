@@ -58,6 +58,7 @@
  * ------------------------------------------------------------------- */
 
 import { textoDelCorreo, remitenteReal, cabecera } from './mime.js';
+import { parsearSms } from './sms.js';
 // OJO: se importa el parser que ya vive en el repo, no una copia.
 // Ese archivo es la fuente de verdad y lo cubren las 16 pruebas de
 // tumbao-reservas/pruebas/parser.test.js. Copiarlo aquí sería garantizar
@@ -500,6 +501,52 @@ export default {
    */
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    /* ── SMS del banco, desde el atajo del iPhone de recepción ───────
+     * POST /sms  {texto, recibido?, token}. Segundo canal de depósitos:
+     * el SMS se une con la alerta del correo (mismo valor, ±15 min); si el
+     * correo no llega en 8 min, el SMS crea el depósito. El token se
+     * compara en Postgres contra un hash; aquí no vive ningún secreto. */
+    if (url.pathname === '/sms') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'solo_post' }, 405);
+      let cuerpo = {};
+      try { cuerpo = await request.json(); } catch (_) { cuerpo = {}; }
+      const token = cuerpo.token || request.headers.get('x-token') || url.searchParams.get('t') || '';
+      const texto = String(cuerpo.texto || cuerpo.text || cuerpo.mensaje || '').slice(0, 1500);
+      const rec = Date.parse(cuerpo.recibido || '');
+      const recibidoISO = Number.isFinite(rec) ? new Date(rec).toISOString() : new Date().toISOString();
+      if (!token || !texto) return json({ ok: false, error: 'faltan_datos' }, 400);
+      let a;
+      try { a = parsearSms(texto, recibidoISO); } catch (e) { a = { es_ingreso: false, motivo: 'fallo_parser' }; }
+      // Lo que no es plata que entró (salidas, promociones) no se guarda.
+      if (!a.es_ingreso && !a.parece_ingreso && !(a.motivo === 'estructura_no_reconocida')) {
+        return json({ ok: true, ignorado: a.motivo || 'no_es_ingreso' });
+      }
+      try {
+        const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/sms_banco_registrar`, {
+          method: 'POST',
+          headers: { apikey: env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
+                     'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            p_token: token,
+            p_valor: a.es_ingreso ? a.valor_cop : null,
+            p_fecha: a.es_ingreso ? a.fecha_pago : null,
+            p_remitente: a.remitente || null,
+            p_llave: a.llave || null,
+            p_ultimos4: a.ultimos_4 || null,
+            p_confianza: a.confianza == null ? 0.6 : Number(a.confianza),
+            p_texto: texto,
+            p_recibido: recibidoISO,
+          }),
+        });
+        const t = await r.text();
+        let d = {}; try { d = JSON.parse(t); } catch (_) {}
+        if (!r.ok) return json({ ok: false, error: 'supabase_' + r.status }, 502);
+        return json(d, d && d.error === 'NO_AUTORIZADO' ? 401 : 200);
+      } catch (e) {
+        return json({ ok: false, error: 'no_alcanzable' }, 502);
+      }
+    }
 
     if (url.pathname === '/salud') {
       const base = {
