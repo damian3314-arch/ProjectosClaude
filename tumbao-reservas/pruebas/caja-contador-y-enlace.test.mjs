@@ -33,6 +33,8 @@ import { rutaDelPanel } from './instrumentar.mjs';
 
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const p = await b.newPage({ viewport: { width: 430, height: 900 } });
+// El valor sugerido de la clase suelta depende de la fecha (especiales de fin de año): se fija un día normal.
+await p.addInitScript(() => { const orig = Date.now.bind(Date), base = Date.parse('2026-12-10T15:00:00-05:00'), ini = orig(); Date.now = () => base + (orig() - ini); });
 
 const enviado = [];
 // Lo que va a contestar /api/enlazar-deposito. Se cambia entre bloques
