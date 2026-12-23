@@ -76,7 +76,7 @@ titulo('1. La meta del mes');
   const r = (await p.locator('#fichas-resumen').innerText()).replace(/\s+/g, ' ');
   ok('el resumen ya no habla de lo que sale ni de lo que «queda»', !/queda/i.test(r) && !/salidas/i.test(r) && !/profesores/i.test(r), r);
   await p.click('#tab-mas'); await p.click('#tab-tablero'); await p.waitForTimeout(400);
-  ok('el tablero también la lleva, en pequeño', /Vendido \$11\.567\.000/.test((await p.locator('#meta-tablero').innerText()).replace(/\s+/g, ' ')));
+  ok('el tablero ya no lleva la tarjeta de ventas (está en Gerencia)', (await p.locator('#meta-tablero').count()) === 0);
   ok('sin errores de JS', errs.length === 0, errs.join(' | '));
   await p.close();
 }

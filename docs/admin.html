@@ -2210,7 +2210,6 @@ const CONFIG = {
 
         <div class="aviso" id="msg-tab" hidden></div>
         <div class="cargando" id="cargando-tab">Cargando…</div>
-        <div class="meta-card chica" id="meta-tablero" hidden></div>
         <div class="tiles" id="tiles-tab"></div>
         <div class="clases-tab" id="clases-tab"></div>
       </div>
@@ -7861,7 +7860,7 @@ const CONFIG = {
 
   function pintarMeta() {
     const m = metaMes;
-    for (const id of ['meta-resumen', 'meta-tablero']) {
+    for (const id of ['meta-resumen']) {
       const el = document.getElementById(id);
       if (!el) continue;
       if (!m || m.ok === false) { el.hidden = true; continue; }
