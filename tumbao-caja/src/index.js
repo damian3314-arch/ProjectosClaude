@@ -2068,6 +2068,27 @@ const PLANTILLAS_WA = [
       { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
     ],
   },
+  {
+    // 22 dic 2026 (Damián): bienvenida cuando alguien paga su mensualidad. UTILITY: confirma una compra y explica cómo reservar;
+    // sin oferta. Se encola sola cuando la solicitud pasa a «pagada» (trigger de la 0257); apagable con ajustes.wa_bienvenida_mensualidad.
+    name: 'mensualidad_bienvenida',
+    language: 'es',
+    category: 'UTILITY',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}}, ¡bienvenida a tu mensualidad en Tumbao! 🧡 Ya quedó registrado tu pago para tu horario de las {{2}}.\n\n' +
+          'Lo más importante para reservar:\n' +
+          '• Entra a tumbaobaila.com, toca «Tengo mensualidad» y aparta tu cupo. No pagas nada.\n' +
+          '• Tu horario es fijo. Si necesitas cambiarlo, escríbenos al 301 783 3550.\n' +
+          '• Cualquier duda me la puedes escribir por aquí: soy Timba y te ayudo.\n\n' +
+          '¡Nos vemos en la pista!',
+        example: { body_text: [['Laura', '6:00 pm']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+    ],
+  },
   // ── Cierre de septiembre 2026 (28-30 sep, pedido por Damián: sin descuento) ──
   {
     // Aviso de cuenta, no promoción: la fecha de vencimiento es del cliente.

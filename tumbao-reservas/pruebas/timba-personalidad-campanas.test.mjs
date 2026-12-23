@@ -49,5 +49,18 @@ ok('campanas_del_dia respeta un «max» por campaña y manda «dato» a las plan
 ok('hay medición por venta atribuida y costo por venta', /create or replace function public\.campanas_resultado/.test(m0) && /costo_por_venta_cop/.test(m0));
 ok('el calendario propuesto es INERTE: va en otra clave y sin «respaldo»', /campanas_calendario_propuesto/.test(m2) && !/insert into ajustes \(clave, valor, nota\)\s*values \('campanas_calendario'/.test(m2) && !/"respaldo"/.test(m2));
 
+
+/* ── 22 dic: Timba acompaña a quien ya tiene plan (onboarding, dudas, seguimiento, lealtad, churn) + bienvenida de mensualidad ── */
+{
+  const asis = leer('../../tumbao-caja/src/asistente.js');
+  const idx = leer('../../tumbao-caja/src/index.js');
+  const mig = leer('../supabase/migrations/0257_mensualidad_bienvenida.sql');
+  ok('el asistente tiene la regla de acompañar a quien ya tiene plan', /11\. TIMBA PARA QUIEN YA TIENE PLAN/.test(asis) && /EVITAR QUE SE VAYA/.test(asis) && /No escribas tú primero a quien tiene plan/.test(asis));
+  ok('sin presión ni cifras de 2027 en esa regla', !/2027|\$1[34]\d\.000/.test(asis.slice(asis.indexOf('11. TIMBA PARA QUIEN'), asis.indexOf('REGLAS DURAS'))));
+  ok('plantilla de bienvenida UTILITY con lo esencial de reservar', /name: 'mensualidad_bienvenida'[\s\S]{0,200}category: 'UTILITY'/.test(idx) && /Tengo mensualidad/.test(idx));
+  ok('la bienvenida no lleva oferta ni palabras de promoción', !/(descuento|promo|gratis|regalo|oferta)/i.test(idx.slice(idx.indexOf("name: 'mensualidad_bienvenida'"), idx.indexOf("Tumbao · Baila pa' sanar", idx.indexOf("name: 'mensualidad_bienvenida'")))));
+  ok('la migración encola una sola vez al pasar a pagada y es apagable', /on conflict \(clave\) do nothing/.test(mig) && /wa_bienvenida_mensualidad/.test(mig) && /after update of estado/.test(mig));
+}
+
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
 process.exit(fallos ? 1 : 0);
