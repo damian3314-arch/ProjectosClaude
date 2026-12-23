@@ -1,0 +1,9 @@
+-- 0259 · 23 dic 2026 · Conciliación del extracto de Bancolombia (1–22 dic, 160 depósitos) con pagos y caja. Corrección de DATOS ya aplicada en vivo
+-- (con sumas de control: caja por transferencia 1–22 dic de $4.069.000 a $4.205.000; sin asignar de 6 a 1). No hay nada que ejecutar de nuevo.
+--  · Los 160 depósitos del banco están en `pagos`, salvo UNO: «TRANSFERENCIA DESDE NEQUI» $125.000 del 1 dic → se agregó a pagos y se enlazó a su ingreso manual.
+--  · 5 ingresos manuales de caja (3 del 30 nov, 1 del 21/22 dic, 1 Bre-B del 27 nov) quedaron «verificado» contra su depósito.
+--  · 4 depósitos que nadie había registrado se sumaron a caja: María Ardila $15.000 (2 dic), Leidy Rivera $15.000 (3 dic), Yeraldine Buriticá $10.000 (19 dic),
+--    Aidee Cervantes $96.000 (21 dic; tiquetera de 8 sin entregar).
+--  · La liquidación de Wompi del 15 dic ($120.225,13 = venta de $125.000 menos comisión) quedó marcada como tal.
+--  · Quedan 6 ingresos manuales por transferencia SIN depósito en el extracto ($645.000): 3 dic media mensualidad $20.000; 10 dic M22493279 y TRdbN34sPBEC;
+--    15 dic TRqjTEC2WkEC, 988304119731521744… y M22740832. Siguen «pendiente»; no se anuló ni se marcó «no llegó».
