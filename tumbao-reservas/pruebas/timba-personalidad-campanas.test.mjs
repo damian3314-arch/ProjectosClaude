@@ -62,5 +62,17 @@ ok('el calendario propuesto es INERTE: va en otra clave y sin «respaldo»', /ca
   ok('la migración encola una sola vez al pasar a pagada y es apagable', /on conflict \(clave\) do nothing/.test(mig) && /wa_bienvenida_mensualidad/.test(mig) && /after update of estado/.test(mig));
 }
 
+
+/* ── 23 dic: pagos reportados que no aparecen en el banco → Timba pide el comprobante y le insiste a recepción y a Damián ── */
+{
+  const idx = leer('../../tumbao-caja/src/index.js');
+  const mig = leer('../supabase/migrations/0260_pagos_sin_confirmar_escalar.sql');
+  const t = idx.slice(idx.indexOf("name: 'pago_sin_confirmar'"), idx.indexOf("Tumbao · Baila pa' sanar", idx.indexOf("name: 'pago_sin_confirmar'")));
+  ok('plantilla pago_sin_confirmar UTILITY que pide el comprobante a recepción', /category: 'UTILITY'/.test(t) && /301 783 3550/.test(t) && /comprobante/.test(t));
+  ok('sin oferta, promoción ni cifras de 2027 en esa plantilla', !/(descuento|promo|gratis|regalo|oferta|2027)/i.test(t));
+  ok('un solo aviso por solicitud, solo con plantilla aprobada y a las 24 h', /'pago_sin_confirmar:' \|\| r\.id/.test(mig) && /on conflict \(clave\) do nothing/.test(mig) && /24 hours/.test(mig) && /wa_plantillas_aprobadas/.test(mig));
+  ok('la insistencia a recepción es diaria y a Damián desde los 3 días', /sin-deposito:/.test(mig) && /v_max >= 3/.test(mig) && /tumbao-pagos-sin-confirmar/.test(mig));
+}
+
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
 process.exit(fallos ? 1 : 0);

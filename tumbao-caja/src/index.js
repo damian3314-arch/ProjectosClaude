@@ -2089,6 +2089,23 @@ const PLANTILLAS_WA = [
       { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
     ],
   },
+  {
+    // 23 dic 2026 (Damián, crítico): si alguien reportó un pago y el dinero no aparece en el banco, Timba le pide UNA vez el comprobante para
+    // recepción. UTILITY: es una aclaración de su propio pago, sin oferta. Lo encola pagos_sin_confirmar_avisar() (0260).
+    name: 'pago_sin_confirmar',
+    language: 'es',
+    category: 'UTILITY',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}}, te escribe Timba, de Tumbao 🧡 Todavía no vemos en nuestra cuenta tu pago de {{2}} del {{3}} por tu mensualidad.\n\n' +
+          'Si ya lo hiciste, no te preocupes: a veces el banco tarda uno o dos días en reflejarlo. ¿Puedes enviar el comprobante al WhatsApp de recepción (301 783 3550) para confirmarlo? Gracias.',
+        example: { body_text: [['Laura', '$125.000', '5 de diciembre']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+    ],
+  },
   // ── Cierre de septiembre 2026 (28-30 sep, pedido por Damián: sin descuento) ──
   {
     // Aviso de cuenta, no promoción: la fecha de vencimiento es del cliente.
