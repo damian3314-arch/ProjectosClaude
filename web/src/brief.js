@@ -132,7 +132,7 @@ export function fallbackBrief(lead) {
   return {
     resumen: `${lead.name || 'El lead'} ${tema ? `escribió por ${tema}` : 'dejó sus datos'}. ${[BUDGET[lead.budget] && `Presupuesto ${BUDGET[lead.budget]}`, TIMING[lead.timing], DECIDER[lead.decider]].filter(Boolean).join(', ')}.`.slice(0, 400),
     necesidad: tema ? `Resolver algo de ${tema} en su negocio (por confirmar en la llamada).` : 'Por confirmar en la llamada: no quedó clasificado.',
-    apertura: `Hola ${first}, soy Damián Barragán. Vi lo que me contaste${tema ? ` sobre ${tema}` : ''} en mi página y quiero entender bien cómo lo estás manejando hoy. ¿Qué es lo que más te está quitando tiempo en este momento?`.slice(0, MAX_OPENING),
+    apertura: `Hola ${first}, soy Damián Barragán. Vi lo que me contaste${tema ? ` sobre ${tema}` : ''} en mi página y quiero entender bien cómo lo estás manejando hoy. ¿Qué es lo que más quieres lograr con tu negocio en los próximos meses?`.slice(0, MAX_OPENING),
     preguntas: pregTema,
     alertas,
     frente_sugerido: FRENTES.includes(lead.intent) ? lead.intent : 'otro',

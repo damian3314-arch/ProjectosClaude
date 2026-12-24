@@ -39,13 +39,13 @@ const QUESTIONS = {
 };
 
 // El saludo no anuncia que es IA: la conversación fluye como un DM normal. Si la persona pregunta, se le dice la verdad (BOT_REPLY).
-const GREETING = 'Hola 👋 Soy Damián Barragán. Cuéntame en una frase qué te está quitando tiempo en tu negocio.';
+const GREETING = 'Hola 👋 Soy Damián Barragán. Cuéntame en una frase qué quieres lograr en tu negocio este 2027, o qué te está frenando.';
 const BOT_REPLY = 'Soy Alter, el asistente de IA de Damián, y lo estoy apoyando para que todo sea más rápido. Él revisa personalmente cada caso.';
 // Mensaje predeterminado de los anuncios (enlace wa.me): no es un problema, es el saludo. Además sirve para saber que llegó desde un anuncio
 const PREFILL_RE = /^\s*hola\s+dami[aá]n[,.!]?\s+vi\s+tu\s+(anuncio|video|v[ií]deo|carrusel)/i;
 const ASKS_BOT_RE = /\b(eres|hablo con|hablando con|esto es|es esto)\b[^.?!]{0,20}\b(bot|robot|chatbot|ia|inteligencia artificial|humano|persona|real|m[aá]quina)\b/i;
 // Mensajes con los que alguien llega por HolaDami (anuncio, página o la presentación de Alter): el mensaje del anuncio y variantes
-const FROM_HOLADAMI_RE = /vi\s+tu\s+(anuncio|video|v[ií]deo|carrusel|publicaci[oó]n|post)|holadami|\balter\b|qu[eé]\s+me\s+quita\s+tiempo|diagn[oó]stico\s+(gratis|sin\s+costo)/i;
+const FROM_HOLADAMI_RE = /vi\s+tu\s+(anuncio|video|v[ií]deo|carrusel|publicaci[oó]n|post)|holadami|\balter\b|qu[eé]\s+me\s+quita\s+tiempo|quiero\s+lograr|diagn[oó]stico\s+(gratis|sin\s+costo)/i;
 const STOP_RE = /^\s*(stop|baja|cancelar|no me escriban|no me escribas|no quiero)\s*[.!]*\s*$/i;
 const GREETING_RE = /^\s*(hola|holi|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey|hi|hello|buen d[ií]a|informaci[oó]n|info)\b[\s,.!¡?¿a-záéíóúñ]{0,25}$/i;
 
@@ -205,7 +205,7 @@ async function handleInbound(env, ctx, h, payload) {
     }
     if (st.state === 'need_phone') return sendText(ctxw, `${BOT_REPLY} ¿A qué número de WhatsApp te escribo? Con el indicativo, por ejemplo 573001234567.`);
     await save(ctxw, { state: 'need_problem' });
-    return sendText(ctxw, `${BOT_REPLY} Cuéntame en una frase qué te está quitando tiempo en tu negocio.`);
+    return sendText(ctxw, `${BOT_REPLY} Cuéntame en una frase qué quieres lograr en tu negocio este 2027, o qué te está frenando.`);
   }
 
   switch (st.state) {
@@ -215,8 +215,8 @@ async function handleInbound(env, ctx, h, payload) {
       return sendText(ctxw, GREETING);
     }
     case 'need_problem': {
-      if (!inb.text) return sendText(ctxw, 'Por aquí no alcanzo a abrir eso. ¿Me cuentas en una frase qué te está quitando tiempo?');
-      if (GREETING_RE.test(inb.text) || PREFILL_RE.test(inb.text)) return sendText(ctxw, 'Cuéntame en una frase qué te está quitando tiempo en tu negocio, y sigo con unas preguntas rápidas.');
+      if (!inb.text) return sendText(ctxw, 'Por aquí no alcanzo a abrir eso. ¿Me cuentas en una frase qué quieres lograr en tu negocio?');
+      if (GREETING_RE.test(inb.text) || PREFILL_RE.test(inb.text)) return sendText(ctxw, 'Cuéntame en una frase qué quieres lograr en tu negocio, o qué te está frenando, y sigo con unas preguntas rápidas.');
       return onProblem(ctxw, inb.text);
     }
     case 'q_budget': case 'q_timing': case 'q_decider':
@@ -228,7 +228,7 @@ async function handleInbound(env, ctx, h, payload) {
   }
 }
 
-const FROM_AD_RE = /vi tu anuncio|quiero contarte qu[eé] me quita tiempo/i;
+const FROM_AD_RE = /vi tu anuncio|quiero contarte qu[eé] me quita tiempo|quiero contarte qu[eé] quiero lograr/i;
 
 function looksLikeProblem(text) {
   if (!text || GREETING_RE.test(text)) return false;
@@ -342,7 +342,7 @@ const NUDGE_FIRST_MIN = 15, NUDGE_SECOND_MIN = 30, NUDGE_MAX_HOURS = 3; // conve
 const NUDGE_LAST = 'No te quiero llenar de mensajes 😅 Si ahora no es buen momento, tranqui: cuando quieras me escribes por aquí y seguimos donde quedamos.';
 const NUDGE_AGENT = '¿Sigues por ahí? 🙂 Sin afán: cuando puedas me cuentas y seguimos.';
 const NUDGE_FIRST = {
-  need_problem: '¿Sigues por ahí? 🙂 Cuéntame con tus palabras qué es lo que más tiempo te está quitando y te digo si te puedo ayudar.',
+  need_problem: '¿Sigues por ahí? 🙂 Cuéntame con tus palabras qué quieres lograr en tu negocio y te digo si te puedo ayudar.',
   q_budget: '¿Sigues por ahí? Te dejé una pregunta arriba 👆 Con tocar una opción basta y seguimos.',
   q_timing: '¿Sigues por ahí? Te dejé una pregunta arriba 👆 Con tocar una opción basta y seguimos.',
   q_decider: '¿Sigues por ahí? Te dejé una pregunta arriba 👆 Con tocar una opción basta y seguimos.',
