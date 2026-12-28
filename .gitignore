@@ -10,3 +10,7 @@ node_modules/
 
 # Caché local de la CLI de Cloudflare (ID y correo de la cuenta)
 .cloudflare/
+
+# Banco de fotos de la skill design-taste-frontend (66 MB). No se versiona;
+# se recupera reinstalando: npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+.agents/skills/design-taste-frontend/assets/photos/img/
