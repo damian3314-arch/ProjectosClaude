@@ -274,11 +274,21 @@ async function salud(env, origen) {
     // gente con plan. Se comprueba la resta, no el resultado: una clase
     // con cero afiliados puede ofrecer el aforo entero y estar bien.
     const futuras = await leer(env, 'clases',
-      'select=id,aforo,activos_plan,cupo_total,cupo_manual,cupo_miembros' +
+      'select=id,aforo,activos_plan,cupo_total,cupo_tomado,cupo_manual,cupo_miembros' +
       '&fecha_hora=gte.now()&limit=500');
-    const torcidas = futuras.filter((c) =>
-      c.cupo_manual == null && c.cupo_miembros == null &&
-      c.cupo_total !== Math.max((c.aforo || 0) - (c.activos_plan || 0), 0));
+    // La misma cuenta de recalcular_cupos: quien llega por un cambio ocupa puesto
+    // y quien soltó el suyo lo devuelve. Sin esto, cada cambio daba una falsa alarma.
+    const cambios = futuras.length ? await leer(env, 'reservas',
+      'select=clase_id,clase_origen_id,origen_liberado,estado&tipo=eq.cambio&estado=not.in.(rechazada,expirada)' +
+      '&order=created_at.desc&limit=500') : [];
+    const lista_cambios = Array.isArray(cambios) ? cambios : [];
+    const torcidas = futuras.filter((c) => {
+      if (c.cupo_manual != null || c.cupo_miembros != null) return false;
+      const llegan = lista_cambios.filter((r) => r.clase_id === c.id).length;
+      const sueltan = lista_cambios.filter((r) => r.clase_origen_id === c.id && r.origen_liberado).length;
+      const hueco = Math.max((c.aforo || 0) - (c.activos_plan || 0) - llegan, 0);
+      return c.cupo_total !== Math.max(c.cupo_tomado || 0, hueco) + sueltan;
+    });
     apunta('los cupos cuadran con los afiliados', torcidas.length === 0,
            torcidas.length === 0
              ? `${futuras.length} clases revisadas, todas cuadran`
