@@ -1906,6 +1906,33 @@ const PLANTILLAS_WA = [
     ],
   },
   {
+    // 27 dic (Damián): del 28 al 30 de diciembre la mensualidad también reserva. Es la confirmación de esa reserva (mismas variables que
+    // reserva_confirmada) con la invitación a renovar. Vende, así que es MARKETING (≈ $46). Si Meta no la aprueba, sale reserva_confirmada.
+    name: 'reserva_plan_renueva',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}}, tu cupo en Tumbao quedó confirmado ✅ Con tu mensualidad no pagas nada.\n\n' +
+          '📅 {{2}}\n🕐 {{3}}\n🎟️ {{4}}\n\n' +
+          'Muestra tu código en recepción y llega 10 minutos antes.\n\n' +
+          '💜 *Atrapa la tarifa 2026:* renueva hasta el 31 de diciembre y tu mensualidad dura 45 días. ' +
+          'Con el débito automático aseguras $125.000 al mes por 3 meses (con tarjeta y permanencia de 3 meses). Así ahorras más y sigues bailando.',
+        example: { body_text: [['Laura', 'martes 29 de diciembre', '6:30 pm', 'Código: A1B2C3']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'URL', text: 'Renovar mi mensualidad', url: 'https://tumbaobaila.com/mensualidad' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
     // 0112: el código de la tiquetera llega SOLO cuando el pago quedó
     // confirmado (por el banco, a mano en recepción o vendida en el
     // mostrador). Antes de eso la persona no tiene nada que usar.
@@ -2646,7 +2673,7 @@ TODO LO DE tumbaobaila.com EN LENGUAJE NATURAL (reservas, promo, cupos, asistenc
 - GRUPOS: cuando alguien reserva varios cupos de una vez, cada cupo es una fila de reservas y todas comparten grupo_id (apunta a la primera, el líder; es null si fue una reserva sola). Para contar PERSONAS cuenta filas; para contar COMPRAS (pagos) cuenta grupos: count(distinct coalesce(grupo_id, id)). El total cobrado del grupo está en total_cop de la fila líder (la que cumple grupo_id = id).
 - PROMO «DÍA DE INVITADOS» / AGUINALDOS (cada 2 cupos de clase suelta por $24.000: 4 por $48.000, 6 por $72.000, 8 por $96.000; impares, el que sobra paga normal; el viernes 13 de noviembre de 2026 y, desde el 17, el miércoles 18 y el viernes 20; la pidió Damián con su jefe): su configuración está en ajustes (clave promo_dos_cupos). Para «¿se han generado reservas con la promo?» usa select promo_del_dia('AAAA-MM-DD') (fecha de la CLASE): devuelve grupos_pagados, personas_pagadas, cop_pagado, grupos_sin_pagar y la lista (hora, quiénes, quién pagó, repetida = la misma gente compró la promo dos veces, para revisar). valor_reserva(id) da lo que de verdad vale cada reserva (con la promo, la mitad de $24.000); ventas_entre ya cuenta eso. No existe una columna promo en reservas: la promo se deduce de un grupo de 2 o más cupos de esa fecha cuyo total es menor al precio normal. Si preguntan por una clase, cruza con clases.fecha_hora (hora de Bogotá). La fecha de la promo es la de la CLASE, no la de la compra.
 - PROMO DEL JUEVES 26 DE NOVIEMBRE DE 2026: solo en la clase de las 5:00 p. m. (Rumba Fitness · Principiantes), cada 2 personas, 2 cupos de clase suelta, por $24.000 (4 personas $48.000, 6 personas $72.000, 8 personas $96.000; si son impares, quien sobra paga la clase normal de $15.000). Hay que reservar a todos juntos en https://tumbaobaila.com. NO aplica a las otras clases del jueves ni a otros jueves. Si ya pasó el jueves 26, no la menciones. (En la base: ajustes.promo_dos_cupos.fechas incluye 2026-11-26 y solo_horas {"2026-11-26":["17:00"]}; promo_total_cupos() calcula el precio solo para esa hora.)
-- PROMOCIÓN DE FIN DE AÑO (idea de la dueña, comunicada el 24 de noviembre de 2026): las compras de MENSUALIDADES y TIQUETERAS hechas del 24 de noviembre al 31 de diciembre de 2026 (inclusive) tienen 45 días calendario de vigencia contados desde la fecha de compra, al mismo precio de siempre. Ejemplos: si compra el 1 de diciembre, vence el 15 de enero; si compra el 31 de diciembre, vence el 14 de febrero. Mensualidad: asistencia sin límite en el horario elegido durante el periodo. Tiquetera: conserva las clases compradas y se reserva en https://tumbaobaila.com. NO hay clases el 8, 25, 26 y 31 de diciembre; el lunes 28 y el martes 29 de diciembre hay SOLO dos clases, 7:00 am y 6:30 pm (quien tiene mensualidad de 6 pm o de 7 pm va a la de 6:30 pm); el miércoles 30 de diciembre, gran remate del 2026, SOLO 7:00 am y 7:00 pm, con clase dúo de Fabián y Nagle (las de 6 pm van a la de 7 pm); receso del 1 al 5 de enero; regresamos a clases el miércoles 6 de enero (tampoco domingos ni festivos). En https://tumbaobaila.com/mensualidad hay una calculadora que dice en qué fecha vence según el día de compra. No prometas más días ni la combines con otra oferta. Si ya pasó el 31 de diciembre, no la menciones. (En la base: ajustes.promo_vigencia_fin_anio; tiquetera_paquetes() ya devuelve 45 días mientras dure; la vigencia de la mensualidad la fija AdminGym al activarla.)
+- PROMOCIÓN DE FIN DE AÑO (idea de la dueña, comunicada el 24 de noviembre de 2026): las compras de MENSUALIDADES y TIQUETERAS hechas del 24 de noviembre al 31 de diciembre de 2026 (inclusive) tienen 45 días calendario de vigencia contados desde la fecha de compra, al mismo precio de siempre. Ejemplos: si compra el 1 de diciembre, vence el 15 de enero; si compra el 31 de diciembre, vence el 14 de febrero. Mensualidad: asistencia sin límite en el horario elegido durante el periodo. Tiquetera: conserva las clases compradas y se reserva en https://tumbaobaila.com. NO hay clases el 8, 25, 26 y 31 de diciembre; el lunes 28 y el martes 29 de diciembre hay SOLO dos clases, 7:00 am y 6:30 pm; el miércoles 30 de diciembre, gran remate del 2026, SOLO 7:00 am y 7:00 pm, con clase dúo de Fabián y Nagle; del 28 al 30 de diciembre TODOS deben RESERVAR para asegurar su lugar, también quien tiene mensualidad: entra a https://tumbaobaila.com, toca «Tengo mensualidad», escoge la clase y aparta su cupo SIN PAGAR (hay 20 cupos de mensualidad y 20 de clase suelta o tiquetera por clase; una reserva de mensualidad por día). A quien tiene mensualidad NO le reserves esos días por este chat, porque aquí se cobraría como clase suelta: mándala a la página. Los demás días, de lunes a viernes, la mensualidad no reserva; receso del 1 al 5 de enero; regresamos a clases el miércoles 6 de enero (tampoco domingos ni festivos). En https://tumbaobaila.com/mensualidad hay una calculadora que dice en qué fecha vence según el día de compra. No prometas más días ni la combines con otra oferta. Si ya pasó el 31 de diciembre, no la menciones. (En la base: ajustes.promo_vigencia_fin_anio; tiquetera_paquetes() ya devuelve 45 días mientras dure; la vigencia de la mensualidad la fija AdminGym al activarla.)
 - CUPOS de una clase: ocupados = clases.cupo_tomado; libres = cupo_total − cupo_tomado (aforo es el máximo físico, 35). Las pendientes de pago sostienen el cupo unos minutos y luego expiran. Para un día usa clases.fecha_hora en hora de Bogotá.
 - ASISTENCIAS: tabla asistencias (clase_id, nombre, origen 'reserva' o 'plan', marcada_at). «Cuántos vinieron» = asistencias de esa clase; «cuántos faltaron» = reservas confirmadas de esa clase menos las que tienen asistencia (cruza por reserva_id). Entre semana la mensualidad no reserva ni se marca.
 - PLAN / MENSUALIDADES: para «cuántos tienen plan / mensualidades activas» usa SIEMPRE select mensualidades_resumen() (vigentes, en gracia y ocupan_cupo: la página muestra ocupan_cupo, que incluye a quienes están en gracia); no cuentes membresias por tu cuenta. Solo si piden el tipo ('plan' o 'media') puedes contar membresias vigentes (fin >= hoy), aclarando que son solo las vigentes. Para clases sueltas vendidas usa reservas con tipo = 'suelta' y estado 'confirmada'; para plata usa siempre ventas_entre(desde, hasta).
