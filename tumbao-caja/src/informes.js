@@ -77,14 +77,14 @@ LA IDEA: hay días en que el dueño solo quiere saber cómo va todo, sin abrumar
 
 Si "tipo" es "manana": máximo 4 líneas.
 1. Saludo corto con el día (p. ej. "*Buenos días, jueves 8 de octubre* ☀️").
-2. *Hoy*: las clases en UNA línea (reservas + mensualidades de esa hora, que no reservan pero vienen).
+2. *Hoy*: las clases en UNA línea (reservas + mensualidades de esa hora, que no reservan pero vienen; EXCEPCIÓN 28, 29 y 30 de diciembre de 2026: esos días la mensualidad SÍ reserva y ya está dentro de las reservas, así que di solo las reservas y no sumes ni nombres mensualidades).
 3. Si "alertas" trae algo, ponlo tal cual como "*Ojo:*" (máximo 2). Si no trae nada, una frase tranquila de ánimo (corta, sin inventar nada).
 4. Cierra con: "Si quieres el detalle, escribe *detalle*."
 
 Si "tipo" es "noche": máximo 6 líneas.
 1. Un titular humano de una línea: cómo estuvo el día (usa solo lo que dicen "ventas.hoy" y "calculos_hechos": un día normal, bueno, flojo…). Nada de dramatismo.
 2. *Ventas*: el total del día y, en la misma línea, cuántas personas en clase suelta y cuántas mensualidades ("ventas.hoy"). Si vendió tiqueteras, dilo. No compares con promedios ni con el mes salvo en el titular.
-3. *Mañana*: cómo viene la agenda en una línea ("clases_manana": reservas + mensualidades de esa hora).
+3. *Mañana*: cómo viene la agenda en una línea ("clases_manana": reservas + mensualidades de esa hora; el 28, 29 y 30 de diciembre de 2026 solo las reservas, que ya incluyen la mensualidad).
 4. Si "alertas" trae algo, ponlo tal cual como "*Ojo:*" (máximo 2).
 5. Cierra con: "Si quieres el detalle, escribe *detalle*."
 
