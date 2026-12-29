@@ -366,6 +366,11 @@ const ADMIN = {
                   ? { p_clase_id: UUID(b.clase_id), p_ref: TXT(b.ref, 80),
                       p_asistio: b.asistio === true }
                   : { _error: 'CLASE_INVALIDA' }) },
+  // 28 dic: cobrarle a quien reservó para pagar al llegar. Sin pago_id en una transferencia, devuelve los depósitos sin dueño.
+  cobrar_puerta: { fn: 'admin_cobrar_puerta',
+                args: (b) => (['efectivo', 'transferencia'].includes(b.medio)
+                  ? { p_codigo: TXT(b.codigo, 40), p_medio: b.medio, p_pago_id: UUID(b.pago_id) || null }
+                  : { _error: 'MEDIO_INVALIDO' }) },
   deshacer:   { fn: 'admin_deshacer',
                 args: (b) => ({ p_codigo: TXT(b.codigo, 40) }) },
   // pago_id opcional: es el que enlaza la reserva con el depósito del
@@ -3893,6 +3898,11 @@ async function pagoWA(request, env, origen) {
         if (e.ya_estaba && !e.cobra_en_puerta) {
           await hablar(`Tu reserva ya está confirmada ✅ Es el ${info.fecha_texto} a las ${info.hora_texto}. Llega unos 10 minutos antes 🧡`, { entrante, cerrar: true, resultado: 'pagado', resumen });
         } else {
+          if (!e.ya_estaba) {
+            const n = Number(info.personas) || 1;
+            await avisarRecepcionPago(env, 'pago-efectivo', '💵 Reserva pendiente por cobrar', chat, tel, e.codigo, info,
+              `Reservó para pagar en efectivo al llegar: ${n === 1 ? '1 cupo' : n + ' cupos'}, $${Number(info.total_cop || 0).toLocaleString('es-CO')}. En la lista de la clase sale «pendiente por cobrar».`);
+          }
           await hablar(textoEfectivo(info, { nombre, codigo: e.codigo }), { entrante, cerrar: true, resultado: 'efectivo', resumen: resumen || 'Reservó para pagar en efectivo en la puerta' });
         }
         return json({ ok: true, accion, estado: 'confirmada' }, 200, origen);

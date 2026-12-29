@@ -333,6 +333,7 @@ titulo('6. Efectivo');
   ok('hace la reserva (pago_efectivo) y manda el texto fijo, no el del modelo', t.usos('pago_efectivo').length === 1 && /en la puerta/.test(t.enviados[0]) && !/te hago la reserva/.test(t.enviados[0]));
   ok('le pide llegar antes y traer los $15.000 sueltos', /un poquito antes/.test(t.enviados[0]) && /\*\$15\.000\* exactos/.test(t.enviados[0]));
   ok('cierra la conversación con resultado «efectivo»', t.usos('pago_turno')[0].b.p_cerrar === true && t.usos('pago_turno')[0].b.p_resultado === 'efectivo');
+  ok('recepción se entera: «pendiente por cobrar», con cupos y valor', t.notas.length === 1 && /pendiente por cobrar/i.test(t.notas[0].p_titulo) && /1 cupo, \$15\.000/.test(t.notas[0].p_texto));
   ok('no manda el QR ni los datos de la cuenta', t.imagenes.length === 0 && !t.enviados.some(x => /1096803067/.test(x)));
 }
 {

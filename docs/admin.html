@@ -287,6 +287,13 @@ const CONFIG = {
     padding:.12rem .45rem;border-radius:99px;border:1px solid var(--line-2);color:var(--tx-3);
   }
   .etiqueta.espera{border-color:rgba(255,193,77,.45);color:var(--gold)}
+  /* 28 dic: reservó para pagar al llegar y todavía no se le ha cobrado. Lleno, para que se vea entre muchas filas. */
+  .etiqueta.cobrar{background:#ff7a1a;border-color:#ff7a1a;color:#1d0b2e;font-weight:800}
+  .fila-puerta.debe{border-color:#ff7a1a}
+  .btn-cobrar{background:#ff7a1a;border:0;color:#1d0b2e;font-weight:700;border-radius:99px;padding:.5rem .9rem;cursor:pointer}
+  @media (max-width:640px){.fila-puerta.debe{flex-wrap:wrap}.fila-puerta.debe .quien{flex:1 1 100%}.fila-puerta.debe .acciones-puerta{width:100%}}
+  .cobro-op{display:grid;gap:.55rem;margin-top:.4rem}
+  .cobro-op .btn{width:100%;text-align:left}
   /* 0111: el cupo salió de una tiquetera ya pagada: no hay que cobrar. */
   .etiqueta.tiq{border-color:rgba(120,200,255,.45);color:#7cc8ff}
 
@@ -3555,9 +3562,10 @@ const CONFIG = {
         (c.confirmadas_suelta == null
           ? `<span class="ok">${Number(c.confirmadas || 0)} ` +
             `confirmada${Number(c.confirmadas) === 1 ? '' : 's'}</span>`
-          : `<span class="ok">${Number(c.confirmadas_suelta)} ` +
-            `suelta${Number(c.confirmadas_suelta) === 1 ? '' : 's'} pagada` +
-            `${Number(c.confirmadas_suelta) === 1 ? '' : 's'}</span>` +
+          : `<span class="ok">${Number(c.confirmadas_suelta) - Number(c.sin_pagar || 0)} ` +
+            `suelta${Number(c.confirmadas_suelta) - Number(c.sin_pagar || 0) === 1 ? '' : 's'} pagada` +
+            `${Number(c.confirmadas_suelta) - Number(c.sin_pagar || 0) === 1 ? '' : 's'}</span>` +
+            (Number(c.por_cobrar) ? `<span class="etiqueta cobrar">💵 ${Number(c.por_cobrar)} por cobrar</span>` : '') +
             (Number(c.confirmadas_miembro)
               ? `<span title="Su plan ya cubre la clase: no pagan en la puerta.">` +
                 `${Number(c.confirmadas_miembro)} con plan</span>` : '')) +
@@ -3652,7 +3660,7 @@ const CONFIG = {
     $('#ap-medio-pista').classList.remove('malo-campo');
     $('#ap-medio-pista').textContent =
       apMedio === 'efectivo'      ? 'La plata ya está en el cajón. Suma en el cierre de hoy.'
-    : apMedio === 'en_puerta'     ? 'No entra todavía: entra cuando le marques la entrada. Si no viene, no se cobra.'
+    : apMedio === 'en_puerta'     ? 'Sale «pendiente por cobrar» en la lista. Al marcarle la entrada, el sistema te pregunta cómo pagó. Si no viene, no se cobra.'
     : apMedio === 'transferencia' ? 'Ya está en el banco. No entra al cajón. Escribe el número del comprobante.'
     :                               'Escoge una: de esto depende que el arqueo cuadre.';
     // Con plan no se cobra nada, así que preguntar cómo pagó sobra y
@@ -3897,7 +3905,9 @@ const CONFIG = {
       `<span class="de">de ${Number(r.esperados || 0)} entraron</span>` +
       `<span class="sp"></span>` +
       (Number(r.sin_confirmar)
-        ? `<span class="ojo">⚠ ${r.sin_confirmar} sin confirmar el pago</span>` : '');
+        ? `<span class="ojo">⚠ ${r.sin_confirmar} sin confirmar el pago</span>` : '') +
+      (Number(r.por_cobrar_n)
+        ? `<span class="etiqueta cobrar">💵 ${Number(r.por_cobrar_n)} por cobrar · ${pesos(r.por_cobrar_cop)}</span>` : '');
 
     const q = plano($('#buscar-puerta').value);
     $('#limpiar-puerta').hidden = !q;
@@ -3953,7 +3963,8 @@ const CONFIG = {
 
   function filaPuerta(p) {
     const el = document.createElement('div');
-    el.className = 'fila-puerta' + (p.asistio ? ' entro' : '');
+    const debe = p.por_cobrar === true && !p.no_vino;
+    el.className = 'fila-puerta' + (p.asistio ? ' entro' : '') + (debe ? ' debe' : '');
 
     const tel = String(p.telefono || '').replace(/\D/g, '');
     el.innerHTML =
@@ -3974,6 +3985,9 @@ const CONFIG = {
               `${Number(p.tiquetera.total)}</span>` : '') +
           (p.confirmada === false
             ? ` <span class="etiqueta espera">sin confirmar</span>` : '') +
+          (debe
+            ? ` <span class="etiqueta cobrar" title="Reservó para pagar al llegar y todavía no se le ha cobrado">` +
+              `💵 Pendiente por cobrar ${pesos(p.valor_cop)}</span>` : '') +
           // Está enfrente y su plan se acaba hoy: es el mejor momento
           // que va a haber para renovarla, sin llamar a nadie.
           (p.vence_hoy
@@ -4005,6 +4019,7 @@ const CONFIG = {
       nv.textContent = p.no_vino ? '↩ No vino' : 'No vino';
       nv.title = p.no_vino
         ? 'Quitar la marca'
+        : p.por_cobrar ? 'No asistió y no había pagado: no le queda clase guardada'
         : 'Pagó y no asistió: le queda la clase para otro día';
       nv.addEventListener('click', () => marcarNoVino(el, nv, p));
       acc.appendChild(nv);
@@ -4046,17 +4061,79 @@ const CONFIG = {
       acc.appendChild(s);
     }
 
+    if (debe) {
+      const c = document.createElement('button');
+      c.className = 'btn-cobrar';
+      c.textContent = 'Cobrar';
+      c.setAttribute('aria-label', 'Cobrar a ' + p.nombre);
+      c.addEventListener('click', () => cobrarPuerta(p));
+      acc.appendChild(c);
+    }
+
     const b = document.createElement('button');
     b.className = 'btn-entro' + (p.asistio ? ' si' : '');
     b.textContent = p.asistio ? '✓ Entró' : 'Marcar';
     b.setAttribute('aria-pressed', String(!!p.asistio));
     b.setAttribute('aria-label',
       (p.asistio ? 'Quitar la entrada de ' : 'Marcar que entró ') + p.nombre);
-    b.addEventListener('click', () => marcarEntrada(el, b, p));
+    // Quien debe no entra sin que recepción diga cómo pagó (o que entra debiendo).
+    b.addEventListener('click', () => (debe && !p.asistio ? cobrarPuerta(p, true) : marcarEntrada(el, b, p)));
     acc.appendChild(b);
 
     el.appendChild(acc);
     return el;
+  }
+
+  /* 28 dic (Damián): a alguien se le dejó reservar para pagar en efectivo y recepción no se enteró. El cobro se pregunta: antes,
+     marcar la entrada daba por hecho que había sido en efectivo. `alEntrar`: viene de «Marcar», así que también deja la entrada. */
+  function cobrarPuerta(p, alEntrar) {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML =
+      `<div class="caja-modal" role="dialog" aria-modal="true"><h3>Cóbrale ${pesos(p.valor_cop)} a ${esc(p.nombre)}</h3>` +
+      `<p style="margin:0 0 .6rem;font-size:.9rem;color:var(--tx-2)">Reservó para pagar al llegar. ¿Cómo te pagó?</p>` +
+      `<div class="cobro-op"><button class="btn primario" data-c="efectivo" type="button">💵 En efectivo</button>` +
+      `<button class="btn" data-c="transferencia" type="button">📲 Por transferencia</button>` +
+      (alEntrar ? `<button class="btn" data-c="debe" type="button">Entra, pero todavía no ha pagado</button>` : '') + `</div>` +
+      `<div class="msg-cobro" role="status" style="margin-top:.7rem;font-size:.9rem"></div>` +
+      `<div class="modal-pie"><button class="btn" data-c="cerrar" type="button">Cancelar</button></div></div>`;
+    document.body.appendChild(m);
+    const msg = m.querySelector('.msg-cobro');
+    const clase = puerta.clase.clase_id;
+    let ocupado = false;
+    const terminar = async (cobrado) => {
+      let fallaEntrada = null;
+      if (alEntrar) {
+        try { await api('asistencia', { clase_id: clase, ref: p.ref, asistio: true }); }
+        catch (e) { fallaEntrada = e; }
+      }
+      m.remove();
+      await abrirPuerta(clase);
+      aviso($('#msg-puerta'), fallaEntrada ? 'La entrada no quedó marcada: vuelve a marcarla.'
+        : cobrado ? `Cobrados ${pesos(p.valor_cop)} a ${esc(p.nombre)} y anotados en la caja.`
+        : `${esc(p.nombre)} entró y sigue pendiente por cobrar.`, fallaEntrada || !cobrado ? 'mal' : 'bien');
+      if (cobrado) await cargarCaja().catch(() => {});
+    };
+    m.addEventListener('click', async (ev) => {
+      const boton = ev.target.closest('button');
+      if (!boton || ocupado) return;
+      const que = boton.dataset.c;
+      if (que === 'cerrar') { m.remove(); return; }
+      ocupado = true;
+      try {
+        if (que === 'debe') { await terminar(false); return; }
+        const r = await api('cobrar_puerta', { codigo: p.codigo, medio: que, pago_id: boton.dataset.pago || null });
+        if (r.cobrada) { await terminar(true); return; }
+        const lista = r.depositos || [];
+        msg.innerHTML = lista.length
+          ? `<p style="margin:0 0 .4rem">¿Cuál de estos depósitos es el suyo?</p><div class="cobro-op">` + lista.map(d =>
+              `<button class="btn" type="button" data-c="transferencia" data-pago="${esc(d.id)}">${esc(d.remitente || 'Sin nombre')} · ` +
+              `${pesos(d.valor_cop)} · ${esc(d.cuando)}${d.saldo_cop < d.valor_cop ? ` · quedan ${pesos(d.saldo_cop)}` : ''}</button>`).join('') + `</div>`
+          : 'Al banco todavía no ha llegado una transferencia sin dueño por ese valor. Espera un momento y vuelve a tocar «Por transferencia». Mientras tanto sigue pendiente por cobrar.';
+      } catch (e) {
+        msg.textContent = e.message;
+      } finally { ocupado = false; }
+    });
   }
 
   async function marcarNoVino(fila, boton, p) {
@@ -4069,6 +4146,8 @@ const CONFIG = {
       p.no_vino = !quitar;
       if (quitar) {
         nota('Marca quitada', 'ojo', p.nombre);
+      } else if (r.sin_credito) {
+        nota('Anotado que no vino', 'ojo', `${p.nombre} no había pagado: no le queda clase guardada.`);
       } else {
         const v = r.vence ? new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota',
                     day: 'numeric', month: 'long' }).format(new Date(r.vence + 'T12:00:00-05:00'))
