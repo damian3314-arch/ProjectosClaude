@@ -8186,7 +8186,7 @@ const CONFIG = {
               parcial(r.semana_antes_parcial, rango(semAntes))),
       tarjeta('Mes',   pesos(entroMes), cMes,
               parcial(r.mes_antes_parcial, rango(mesAntes))).replace('<div class="ficha">', '<div class="ficha ancha">')
-        .replace(/<\/div>\s*$/, partes(mes) + '</div>'),
+        .replace(/<\/div>\s*$/, () => partes(mes) + '</div>'),
       // 29 oct (Damián): lo que sale y lo que «queda» se mira en la Tesorería, abierta a propósito. Aquí solo se vende.
 
       `<details class="ficha ancha detalle">
