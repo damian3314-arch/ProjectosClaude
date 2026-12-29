@@ -10,7 +10,7 @@ ok('promo_total_cupos limita por hora solo en los días que traen solo_horas (lo
    /jsonb_typeof\(v->''solo_horas''\) = ''object''/.test(mig) && /to_char\(p_fecha_clase at time zone ''America\/Bogota'', ''HH24:MI''\)/.test(mig));
 ok('la página lo sabe: el jueves 26 a las 17:00, con la etiqueta en esa clase y no en las demás',
    /'2026-11-26'\], hasta_visible: '2026-11-27T00:00:00-05:00'/.test(idx) && /solo_horas: \{ '2026-11-26': \['17:00'\] \}/.test(idx) && /function claseConPromo/.test(idx) && /claseConPromo\(fecha, c\)/.test(idx) && /claseConPromo\(diaActivo, elegida\)/.test(idx));
-ok('Timba conoce la promo del jueves y que no aplica a otras clases', ['asistente.js', 'ventas.js', 'index.js'].every(f => /PROMO DEL JUEVES 26 DE NOVIEMBRE[\s\S]{0,400}5:00 p\. m\.[\s\S]{0,500}NO aplica a las otras clases/.test(leer('../../tumbao-caja/src/' + f))));
+ok('Timba conoce la promo del jueves y que no aplica a otras clases', ['index.js'].every(f => /PROMO DEL JUEVES 26 DE NOVIEMBRE[\s\S]{0,400}5:00 p\. m\.[\s\S]{0,500}NO aplica a las otras clases/.test(leer('../../tumbao-caja/src/' + f))));
 ok('no borra nada', !/\bdrop\s+(table|function|index|column|constraint)|\bdelete\s+from/i.test(mig));
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
 process.exit(fallos ? 1 : 0);

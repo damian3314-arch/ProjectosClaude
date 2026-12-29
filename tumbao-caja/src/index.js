@@ -3471,6 +3471,11 @@ async function ventasSeguimientoWA(env, origen) {
  * ventas.js: precios, cupos y enlaces solo de la base y de la página. */
 const ESPERA_MENSAJES_SEGUIDOS_MS = 3500;
 
+/** Lo que se le dice al modelo cuando su frase no pasó la baranda, para que la escriba de nuevo. */
+function correccionDeBaranda(motivo) {
+  return `Tu respuesta anterior NO se envió porque rompió una regla (${String(motivo || 'vacia').slice(0, 80)}). Escríbela de nuevo: usa solo cifras, enlaces y horarios de los datos; no digas promo, descuento, gratis ni regalo; no digas que algo quedó reservado, confirmado o pagado si los datos no lo dicen; no prometas que alguien le va a escribir. Contesta lo que preguntó y no menciones esta corrección.`;
+}
+
 async function ventasWA(request, env, origen) {
   let b = {};
   try { b = await request.json(); } catch (_) {}
@@ -3549,13 +3554,20 @@ async function ventasWA(request, env, origen) {
       const conversacion = (Array.isArray(m.historial) ? m.historial : [])
         .map((h) => `${h.direccion === 'saliente' ? 'Tumbao' : 'Cliente'}: ${h.texto}`)
         .concat(`Cliente: ${texto}`).join('\n');
-      const salida = await redactar(env, INSTRUCCIONES_VENTAS, JSON.stringify({
+      const entradaVentas = {
         objetivo: chat.objetivo, turno: Number(chat.turnos || 0) + 1,
         apertura_enviada: m.apertura || '',
         perfil: { ...perfil, opciones_hoy: opcionesDeVenta(perfil, chat.objetivo) },
         conversacion,
-      }), 'low');
-      j = leerJSON(salida);
+      };
+      j = leerJSON(await redactar(env, INSTRUCCIONES_VENTAS, JSON.stringify(entradaVentas), 'low'));
+      // Igual que en el asistente: antes de mandar a recepción a quien iba a comprar, un segundo intento.
+      const primera = guardarRespuestaVentas(String((j && j.respuesta) || '').trim(), perfil);
+      if (!primera.ok) {
+        console.log('ventas baranda, segundo intento', primera.motivo);
+        const j2 = leerJSON(await redactar(env, INSTRUCCIONES_VENTAS, JSON.stringify({ ...entradaVentas, correccion: correccionDeBaranda(primera.motivo) }), 'low').catch(() => ''));
+        if (j2 && guardarRespuestaVentas(String(j2.respuesta || '').trim(), perfil).ok) j = j2;
+      }
     }
 
     let respuesta = j && j.respuesta ? String(j.respuesta).trim() : '';
@@ -4140,7 +4152,7 @@ async function asistenteWA(request, env, origen) {
     const conversacion = (Array.isArray(m.historial) ? m.historial : [])
       .map((h) => `${h.direccion === 'saliente' ? 'Tumbao' : 'Cliente'}: ${/^\[imagen:/.test(h.texto || '') ? '(envió una imagen)' : h.texto}`)
       .concat(`Cliente: ${texto}`).join('\n');
-    const salida = await redactar(env, INSTRUCCIONES_ASISTENTE, JSON.stringify({
+    const entradaAsistente = {
       nombre_perfil: m.nombre_perfil || null,
       nombre_guardado: nombre,
       turno: Number(chat.turnos || 0) + 1,
@@ -4156,13 +4168,26 @@ async function asistenteWA(request, env, origen) {
       info: ctx.info || '',
       pendiente: pend ? { nombre: pend.nombre, clase_n: (horarios.find((h) => h.clase_id === pend.clase_id) || {}).n || null } : null,
       conversacion,
-    }), 'low');
-    const j = leerJSON(salida) || {};
+    };
+    const salida = await redactar(env, INSTRUCCIONES_ASISTENTE, JSON.stringify(entradaAsistente), 'low');
+    let j = leerJSON(salida) || {};
     let accion = ['mostrar_horarios', 'proponer_reserva', 'recepcion', 'cerrar'].includes(j.accion) ? j.accion : 'ninguna';
-    const resumen = j.resumen ? String(j.resumen).slice(0, 200) : null;
+    let resumen = j.resumen ? String(j.resumen).slice(0, 200) : null;
     let g = guardarRespuestaAsistente(j.respuesta, { horarios, perfil, reservas: Array.isArray(ctx.reservas) ? ctx.reservas : [] });
     // Para mostrar horarios el bloque lo escribe el código: si la frase del modelo falta o no pasa la baranda, se descarta y sale solo el bloque.
     if (!g.ok && accion === 'mostrar_horarios') { console.log('asistente baranda (lista)', g.motivo); g = { ok: true, texto: '' }; }
+
+    // 28 dic: «¿este sábado hay clase?» y «No puedo reservar» terminaron en recepción porque la baranda frenó la frase. Antes de soltar a la persona, un segundo intento diciéndole qué estuvo mal.
+    if (!g.ok) {
+      console.log('asistente baranda, segundo intento', g.motivo);
+      const j2 = leerJSON(await redactar(env, INSTRUCCIONES_ASISTENTE, JSON.stringify({ ...entradaAsistente, correccion: correccionDeBaranda(g.motivo) }), 'low').catch(() => '')) || {};
+      const g2 = guardarRespuestaAsistente(j2.respuesta, { horarios, perfil, reservas: Array.isArray(ctx.reservas) ? ctx.reservas : [] });
+      if (g2.ok) {
+        j = j2; g = g2;
+        accion = ['mostrar_horarios', 'proponer_reserva', 'recepcion', 'cerrar'].includes(j.accion) ? j.accion : 'ninguna';
+        resumen = j.resumen ? String(j.resumen).slice(0, 200) : resumen;
+      }
+    }
 
     if (!g.ok) {
       console.log('asistente baranda', g.motivo);

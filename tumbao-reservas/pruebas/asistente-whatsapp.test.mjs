@@ -161,7 +161,7 @@ async function correr({ msg = {}, chat = {}, modelo = null, rpcs = {}, ctx = {},
       }
       return res({ messages: [{ id: 'wamid.OUT' + (enviados.length + imagenes.length + interactivos.length) }] });
     }
-    if (url === 'https://api.openai.com/v1/responses') { llamadasModelo++; try { entradaModelo = JSON.parse(JSON.parse(cuerpo).input); } catch (_) {} return res({ output_text: JSON.stringify(modelo || { respuesta: 'Hola', accion: 'ninguna' }) }); }
+    if (url === 'https://api.openai.com/v1/responses') { llamadasModelo++; try { entradaModelo = JSON.parse(JSON.parse(cuerpo).input); } catch (_) {} return res({ output_text: JSON.stringify((Array.isArray(modelo) ? modelo[Math.min(llamadasModelo, modelo.length) - 1] : modelo) || { respuesta: 'Hola', accion: 'ninguna' }) }); }
     return res({}, 404);
   };
   const env = { SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_KEY: 'k', WHATSAPP_TOKEN: 't', WHATSAPP_PHONE_ID: '111', OPENAI_API_KEY: 'o' };
@@ -536,6 +536,14 @@ titulo('8. La migración 0169 y el cableado');
   ok('el envío de botones usa el mensaje interactivo de WhatsApp (hasta 3, título de hasta 20)', /type: 'interactive'/.test(w) && /type: 'button'/.test(w) && /slice\(0, 20\)/.test(w));
   ok('la propuesta usa la clase de la lista por su número', /horarios\.find\(\(x\) => Number\(x\.n\) === Number\(j\.clase_n\)\)/.test(w));
   ok('una nota de voz no confirma nada', /if \(pend && !au\)/.test(w));
+}
+
+titulo('Segundo intento antes de soltar a recepción (28 dic)');
+{
+  const bien = await correr({ msg: { texto: '¿Este sábado hay clase?' }, modelo: [{ respuesta: 'Tenemos una promo gratis', accion: 'ninguna' }, { respuesta: 'Ese día no tenemos clase, ¿te sirve otro día? 🧡', accion: 'ninguna' }] });
+  ok('si la primera frase rompe una regla, se escribe de nuevo y se manda la buena, no la de recepción', bien.modelo() === 2 && /Ese día no tenemos clase/.test(bien.enviados[0]) && !/recepción/.test(bien.enviados[0]) && /promesa_no_autorizada/.test(bien.entrada().correccion || ''));
+  const mal = await correr({ msg: { texto: 'hola' }, modelo: { respuesta: 'Es gratis', accion: 'ninguna' } });
+  ok('si la segunda también la rompe, no sale y va a recepción (una sola repetición)', mal.modelo() === 2 && !/gratis/.test(mal.enviados.join(' ')) && /recepción/.test(mal.enviados[0]));
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');

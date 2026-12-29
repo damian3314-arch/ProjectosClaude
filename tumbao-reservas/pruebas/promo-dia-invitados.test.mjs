@@ -38,13 +38,13 @@ titulo('3b. Aguinaldos: la base acepta varios días y grupos grandes');
   const m8 = leer('../supabase/migrations/0208_promo_aguinaldos_18_y_20.sql');
   ok('promo_total_cupos lee la lista «fechas» y la promo queda para el 13, 18 y 20', /jsonb_array_elements_text\(v->'fechas'\)/.test(m8) && /"fechas":\["2026-11-13","2026-11-18","2026-11-20"\]/.test(m8));
   const w = leer('../../tumbao-caja/src/asistente.js') + leer('../../tumbao-caja/src/ventas.js');
-  ok('Timba ofrece la promo solo el miércoles 18 y el viernes 20', /miércoles 18 y el viernes 20/.test(w) && !/solo el viernes 13 de noviembre/.test(w));
+  ok('la promo de aguinaldos ya venció: Timba no se la ofrece a clientes', !/PROMO AGUINALDOS|2 cupos de clase suelta, por \$24\.000/.test(w));
 }
 
 titulo('3c. Aviso del simulacro navideño (jueves 19)');
 ok('al elegir el jueves 19 se abre un pop-up con los horarios 6:00-7:00 y 7:30-8:30 y el antojito opcional (no un recuadro dentro del paso a paso)',
    /'2026-11-19':\s*\{[\s\S]*6:00 a 7:00 p\. m\.[\s\S]*7:30 a 8:30 p\. m\.[\s\S]*trae tu antojito/.test(idx) && /id="aviso-pop"/.test(idx) && /function avisoPopDelDia/.test(idx) && !/id="aviso-dia"/.test(idx) && !/aviso-corto/.test(idx));
-ok('Timba sabe del simulacro', /SIMULACRO NAVIDEÑO/.test(leer('../../tumbao-caja/src/asistente.js')) && /SIMULACRO NAVIDEÑO/.test(leer('../../tumbao-caja/src/ventas.js')));
+ok('las promos y el simulacro de noviembre, ya vencidos, salieron de lo que Timba le dice a clientes', !/SIMULACRO NAVIDEÑO|PROMO AGUINALDOS|PROMO DEL JUEVES 26/.test(leer('../../tumbao-caja/src/asistente.js') + leer('../../tumbao-caja/src/ventas.js')));
 
 titulo('4. El cierre cuenta lo cobrado y /admin muestra quién pagó la promo');
 {
