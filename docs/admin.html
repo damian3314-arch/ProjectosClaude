@@ -4948,13 +4948,16 @@ const CONFIG = {
         const id = p.pago_id || p.id || '';
         const valor = monto(p);
         const partes = Array.isArray(p.partes) ? p.partes : [];
+        // 0287: ya tiene dueña, pagó en la página; no se junta con otros.
+        if (juntando && p.de_pagina) return '';
         const esGrupo = p.es_grupo === true && partes.length > 1;
         const marcado = escogidos.has(id);
         return `<button type="button" class="pago${marcado ? ' marcado' : ''}" ` +
           `data-pago="${esc(id)}" data-valor="${esc(valor)}" ` +
           `data-rem="${esc(p.remitente || 'sin nombre')}">` +
           (juntando ? `<span class="tic">${marcado ? '✓' : ''}</span>` : '') +
-          `<span class="rem">${esc(p.remitente || 'sin nombre')}</span>` +
+          `<span class="rem">${esc(p.remitente || 'sin nombre')}` +
+            (p.de_pagina ? ` <small>· mensualidad de ${esc(p.de_pagina)}, pagada en la página</small>` : '') + `</span>` +
           `<span class="sp"></span>` +
           `<span>$${valor.toLocaleString('es-CO')} · ` +
             `${esc(p.cuando || '')}` +
@@ -7595,7 +7598,7 @@ const CONFIG = {
     const pasa = p =>
       !q ? true
       : soloDigitos ? String(p.valor_cop).includes(soloDigitos)
-      : plano(p.remitente).includes(q);
+      : plano((p.remitente || '') + ' ' + (p.de_pagina || '')).includes(q);
 
     const exactos = libres.filter(pasa);
 
@@ -7625,6 +7628,7 @@ const CONFIG = {
                 // Si ya se le cobró una parte, decirlo: si no, parece un
                 // depósito de $15.000 cuando en el banco dice $30.000 y
                 // el cajero cree que se equivocó de fila.
+                (p.de_pagina ? ` · mensualidad de ${esc(p.de_pagina)}, pagada en la página` : '') +
                 (mordido ? ` · de ${esc(pesos(p.valor_cop))}, ya se usaron ` +
                            `${esc(pesos(Number(p.valor_cop) - saldo))}` : '') +
               `</small>` +
