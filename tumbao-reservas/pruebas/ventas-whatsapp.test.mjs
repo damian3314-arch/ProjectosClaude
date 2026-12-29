@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 import {
   guardarRespuestaVentas, montosEnTexto, enlacesEnTexto, cifrasPermitidas, opcionesDeVenta,
-  INSTRUCCIONES_VENTAS, RESPUESTA_SEGURA_VENTAS, MAX_TURNOS_VENTAS, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace,
+  INSTRUCCIONES_VENTAS, RESPUESTA_SEGURA_VENTAS, respuestaPlanesSegura, MAX_TURNOS_VENTAS, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace,
 } from '../../tumbao-caja/src/ventas.js';
 
 let fallos = 0;
@@ -243,6 +243,16 @@ const m175 = readFileSync(new URL('../supabase/migrations/0175_ventas_tiquetera_
   ok('0162: la alerta «ya pagué» sin pago espera 30 minutos, avisa que el banco a veces tarda, es repetible y no borra nada',
      /interval ''30 minutes''/.test(m162) && /el banco a veces tarda en avisar/.test(m162) && /then return; end if/.test(m162) && !/\bdrop\b/i.test(m162) && !/\bdelete\b/i.test(m162));
     ok('la migración 0142 no borra nada (sin DROP)', !/\bdrop function\b/i.test(m2.replace(/--.*$/gm, '')));
+}
+
+titulo('«Cuéntame más» siempre recibe los planes');
+{
+  const r = respuestaPlanesSegura({ texto: 'Cuéntame más', perfil, objetivo: 'mensualidad_6pm' });
+  ok('contesta con mensualidad, tiquetera y enlace, y pasa la baranda', !!r && /125\.000/.test(r) && /52\.000/.test(r) && llevaEnlaceDeCompra(r) && guardarRespuestaVentas(r, perfil).ok);
+  ok('solo ofrece horarios con cupo', /7 am y 6 pm/.test(r) && !/7 pm/.test(r));
+  ok('no menciona efectivo ni 2027', !/efectivo|2027/i.test(r));
+  ok('una pregunta escrita no usa el texto fijo', respuestaPlanesSegura({ texto: 'cuéntame más del profe', perfil }) === null);
+  ok('sin precio en la base no inventa', respuestaPlanesSegura({ texto: 'Cuéntame más', perfil: {} }) === null);
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');

@@ -36,7 +36,7 @@ import { invitacionTiquetera, invitacionPlanes, debeInvitarATiquetera } from './
 import { INSTRUCCIONES_PREMIUM } from './premium.js';
 import { prepararTablero, cifrasSospechosas, REGLAS_DE_CIFRAS, REGLAS_DE_CIFRAS_AGENTE, esConteoDeMensualidades, textoMensualidades, totalesNoCuadran } from './cifras.js';
 import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUCCIONES_INFORME_TRANQUI } from './informes.js';
-import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
+import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, respuestaPlanesSegura, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
 import { ENLACE_RECEPCION, conRecepcion, enlaceRecepcion } from './recepcion.js';
 import { hoyBogota, conFechas, textoHorarios, traeListaDeHoras } from './horarios.js';
 import { rutaPagina as rutaWompiPagina, recibirEvento as recibirEventoWompi, cobrarSuscripciones as cobrarSuscripcionesWompi } from './wompi.js';
@@ -3409,6 +3409,11 @@ async function opinionWA(request, env, origen) {
       transcrito = await transcribirAudioWA(env, au[1]).catch(() => null);
       texto = transcrito ? `(nota de voz) ${transcrito}` : null;
     }
+    // 29 dic: una reacción, un sticker o una imagen no es una nota de voz: no se contesta (igual que en ventas y en el asistente).
+    if (!texto && !au) {
+      await rpc(env, 'wa_cerrar_mensaje', { p_id: m.id, p_estado: 'ignorado' }).catch(() => {});
+      return json({ ok: true, sin_texto: true }, 200, origen);
+    }
     // Tope: 4 respuestas del bot por opinión. Pasado eso solo se guarda.
     if (Number(op.turnos || 0) >= 4) {
       await rpc(env, 'wa_opinion_turno', { p_opinion: op.id, p_mensaje: m.id,
@@ -3596,7 +3601,14 @@ async function ventasWA(request, env, origen) {
     }
 
     let respuesta = j && j.respuesta ? String(j.respuesta).trim() : '';
-    const g = guardarRespuestaVentas(respuesta, perfil);
+    let g = guardarRespuestaVentas(respuesta, perfil);
+    // 29 dic: a quien toca «Cuéntame más» se le cuentan los planes, aunque el modelo falle o quiera pasarla a recepción.
+    const planes = !g.ok || (j && j.pasar_a_recepcion) ? respuestaPlanesSegura({ texto, perfil, objetivo: chat.objetivo }) : null;
+    if (planes) {
+      console.log('ventas planes seguros', g.ok ? 'pasaba a recepción' : g.motivo);
+      j = { respuesta: planes, cerrar: false, interes: 'medio', resumen: 'Pidió que le contaran los planes' };
+      respuesta = planes; g = { ok: true, texto: planes };
+    }
     let pasar = !!(j && j.pasar_a_recepcion);
     let motivo = (j && j.motivo) || '';
     let resultado = (j && j.resultado) || '';

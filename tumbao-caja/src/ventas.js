@@ -302,6 +302,31 @@ export const RESPUESTA_SEGURA_VENTAS =
   'Eso prefiero que lo confirme una persona de recepción para no darte información equivocada 🙌 ' +
   `Escríbeles aquí y te ayudan de una 👉 ${ENLACE_RECEPCION}`;
 
+/**
+ * 29 dic: quien toca «Cuéntame más» (o cualquier botón que pide información) quiere que le cuenten los planes. Si lo del modelo
+ * no pasa la baranda dos veces, no se manda a recepción: el código contesta con los datos de la base. Pasó las 2 veces que lo
+ * tocaron (12 y 29 dic) y se perdieron. Devuelve null si no es ese caso o si faltan datos (ahí sí, recepción).
+ */
+export function respuestaPlanesSegura({ texto, perfil, objetivo } = {}) {
+  if (!/^\s*(cu[eé]ntame (m[aá]s|c[oó]mo)|mu[eé]strame los planes)\s*[.!]?\s*$/iu.test(String(texto || ''))) return null;
+  const p = perfil || {};
+  const valor = Number(p.valor_mensualidad);
+  if (!(valor > 0)) return null;
+  const op = opcionesDeVenta(p, objetivo);
+  const horas = [op.mensualidad_7am && '7 am', op.mensualidad_6pm && '6 pm', op.mensualidad_7pm && '7 pm'].filter(Boolean);
+  const lineas = [];
+  if (horas.length) lineas.push(`• Mensualidad: $${miles(valor)}, con tu cupo fijo. Hoy hay cupo a las ${horas.join(', ').replace(/, ([^,]*)$/, ' y $1')}.`);
+  for (const q of Array.isArray(p.paquetes_tiquetera) ? p.paquetes_tiquetera : []) {
+    if (Number(q.clases) > 0 && Number(q.precio_cop) > 0) {
+      lineas.push(`• Tiquetera de ${q.clases} clases: $${miles(q.precio_cop)}${Number(q.vigencia_dias) > 0 ? `, vigente ${q.vigencia_dias} días` : ''}. Vienes cuando quieras.`);
+    }
+  }
+  if (!lineas.length) return null;
+  const hola = p.nombre ? `¡Claro, ${String(p.nombre).trim().split(/\s+/)[0]}! 🧡` : '¡Claro! 🧡';
+  const t = `${hola} Te cuento:\n\n${lineas.join('\n')}\n\nLos ves y los compras aquí 👉 ${ENLACE_PAGINA}\n\n¿En qué horario te queda mejor venir?`;
+  return guardarRespuestaVentas(t, p).ok ? t : null;
+}
+
 /** Ordena lo que el modelo necesita saber de lo que se puede ofrecer hoy. */
 export function opcionesDeVenta(perfil, objetivo) {
   const c = (perfil && perfil.cupos_mensualidad) || {};
