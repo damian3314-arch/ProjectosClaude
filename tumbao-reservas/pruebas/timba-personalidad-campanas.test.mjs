@@ -41,6 +41,13 @@ ok('las tres de ventas son MARKETING con UN solo botón de acción y la baja', [
 ok('el aviso de receso es UTILITY, sin botones ni oferta', /category: 'UTILITY'/.test(bloque('receso_fin_de_ano')) && !/BUTTONS/.test(bloque('receso_fin_de_ano')));
 ok('la de cobro automático dice la permanencia y la tarifa de 2026', /permanencia de 3 meses/.test(bloque('timba_segunda_vuelta')) && /\$125\.000/.test(bloque('timba_segunda_vuelta')));
 
+{
+  const b = bloque('timba_dia_despues'), m = mig('0281_timba_dia_despues_de_clase.sql');
+  ok('día después: texto aprobado, sin precio ni palabras prohibidas, con botón de baja', /Qué rico tenerte \{\{2\}\} en clase/.test(b) && !/\$\d|promo|descuento|gratis|regalo/i.test(b) && /No quiero más mensajes/.test(b));
+  ok('día después: solo a quien vino de verdad, sin plan, sin deuda, sin baja y una vez por persona', /from asistencias a where a\.reserva_id = r\.id/.test(m) && /reserva_por_cobrar/.test(m) && /wa_bajas/.test(m) && /'dia_despues:' \|\|/.test(m) && /membresias/.test(m));
+  ok('Timba sabe contestar sus dos botones', /«Quiero repetir»[\s\S]*«Muéstrame los planes» →/.test(INSTRUCCIONES_ASISTENTE));
+}
+
 titulo('3. Migraciones aditivas');
 const m0 = mig('0250_campanas_calientes_y_medicion.sql'), m1 = mig('0251_campanas_calientes_tope_3.sql'), m2 = mig('0252_campanas_calendario_propuesto.sql');
 ok('no borran nada', ![m0, m1, m2].some(m => /\bdrop\s+(table|function|column)|\bdelete\s+from|\btruncate\b/i.test(m)));

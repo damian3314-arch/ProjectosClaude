@@ -1534,6 +1534,31 @@ const PLANTILLAS_WA = [
     ],
   },
   {
+    // El día después de la clase suelta, a quien no tiene plan (timba_dia_despues, 0281). Una sola vez por persona. Texto aprobado por
+    // Damián el 28 dic 2026. {{2}} = «ayer» o «el lunes 28 de diciembre».
+    name: 'timba_dia_despues',
+    language: 'es',
+    category: 'MARKETING',
+    components: [
+      {
+        type: 'BODY',
+        text:
+          'Hola {{1}} 🧡 Soy Timba, de Tumbao. ¡Qué rico tenerte {{2}} en clase! ¿Cómo te sentiste?\n\n' +
+          'Si te quedaron ganas de repetir, te ayudo a escoger tu próxima clase o el plan que mejor te quede.',
+        example: { body_text: [['Laura', 'ayer']] },
+      },
+      { type: 'FOOTER', text: "Tumbao · Baila pa' sanar" },
+      {
+        type: 'BUTTONS',
+        buttons: [
+          { type: 'QUICK_REPLY', text: 'Quiero repetir' },
+          { type: 'QUICK_REPLY', text: 'Muéstrame los planes' },
+          { type: 'QUICK_REPLY', text: 'No quiero más mensajes' },
+        ],
+      },
+    ],
+  },
+  {
     // Ex alumnas con última clase hace 21-60 días (caliente_ex_21_60). {{2}} = semanas desde su última clase. Sin oferta: solo volver.
     name: 'timba_vuelve_semanas',
     language: 'es',
