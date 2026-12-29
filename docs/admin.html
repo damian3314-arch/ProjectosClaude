@@ -8176,13 +8176,17 @@ const CONFIG = {
       </div>`;
 
     const linea = (k, v) => `<span>${k}</span><b>${v}</b>`;
+    // 29 dic: el ingreso es lo que entró al banco + el efectivo. La parte del banco se deja a la vista: es la que se compara con el extracto.
+    const partes = (v) => v.banco_cop == null ? '' :
+      `<div class="bajo">Banco ${esc(pesos(v.banco_cop))} · Efectivo ${esc(pesos(v.efectivo_cop))}</div>`;
 
     $('#fichas-resumen').innerHTML = [
       tarjeta('Hoy',   pesos(dia.ingreso_cop), cDia),
       tarjeta('Semana', pesos(entroSem), cSem,
               parcial(r.semana_antes_parcial, rango(semAntes))),
       tarjeta('Mes',   pesos(entroMes), cMes,
-              parcial(r.mes_antes_parcial, rango(mesAntes))).replace('<div class="ficha">', '<div class="ficha ancha">'),
+              parcial(r.mes_antes_parcial, rango(mesAntes))).replace('<div class="ficha">', '<div class="ficha ancha">')
+        .replace(/<\/div>\s*$/, partes(mes) + '</div>'),
       // 29 oct (Damián): lo que sale y lo que «queda» se mira en la Tesorería, abierta a propósito. Aquí solo se vende.
 
       `<details class="ficha ancha detalle">
@@ -8192,6 +8196,7 @@ const CONFIG = {
            ${linea('Personas en la semana', esc(String(sem.personas || 0)))}
            ${linea('Personas en el mes', esc(String(mes.personas || 0)))}
            ${linea('Mensualidades del mes', esc(String(mes.mensualidades_n || 0)))}
+           ${Number(mes.wompi_por_llegar_cop) > 0 ? linea('Wompi por llegar al banco', esc(pesos(mes.wompi_por_llegar_cop))) : ''}
          </div>
        </details>`,
     ].join('');
@@ -8301,6 +8306,7 @@ const CONFIG = {
     $('#tes-fichas').innerHTML = [
       `<div class="ficha"><div class="cab">Entró</div>
          <div class="gordo">${esc(pesos(entro))}</div>
+         ${ent.banco_cop == null ? '' : `<div class="bajo">Banco ${esc(pesos(ent.banco_cop))} · Efectivo ${esc(pesos(ent.efectivo_cop))}</div>`}
          <div class="vs"><span class="delta ${cDelta.clase}">${esc(cDelta.txt)}</span></div></div>`,
       `<div class="ficha"><div class="cab">Salió</div>
          <div class="gordo">${esc(pesos(d.salidas_cop))}</div>

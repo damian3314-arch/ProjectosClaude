@@ -66,7 +66,7 @@ create temp table dias as
 create temp table cotejo as
   select d.d,
          (caja_del_dia(pg_temp.tk(), d.d)) as hoja,
-         (ventas_entre(d.d, d.d))          as tarjeta
+         (ventas_registradas(d.d, d.d))          as tarjeta
     from dias d;
 
 select pg_temp.chk('ningún día discrepa en plata',
@@ -109,12 +109,12 @@ select pg_temp.chk('ningún día discrepa en cuenta de personas',
 -- contradirían entre ellas y ninguna de las dos sería comprobable.
 
 select pg_temp.chk('el rango largo suma lo que suman los días sueltos',
-  ((ventas_entre((select min(d) from dias), (select max(d) from dias)))->>'ingreso_cop')::int,
-  (select sum(((ventas_entre(d, d))->>'ingreso_cop')::int) from dias)::int);
+  ((ventas_registradas((select min(d) from dias), (select max(d) from dias)))->>'ingreso_cop')::int,
+  (select sum(((ventas_registradas(d, d))->>'ingreso_cop')::int) from dias)::int);
 
 select pg_temp.chk('y lo mismo con los gastos',
-  ((ventas_entre((select min(d) from dias), (select max(d) from dias)))->>'egreso_cop')::int,
-  (select sum(((ventas_entre(d, d))->>'egreso_cop')::int) from dias)::int);
+  ((ventas_registradas((select min(d) from dias), (select max(d) from dias)))->>'egreso_cop')::int,
+  (select sum(((ventas_registradas(d, d))->>'egreso_cop')::int) from dias)::int);
 
 -- La gente NO tiene por qué sumar igual: una persona que entra el lunes
 -- y el jueves son dos visitas, y eso está bien en las dos escalas. Se
@@ -126,16 +126,16 @@ select pg_temp.chk('y lo mismo con los gastos',
 
 select pg_temp.chk('queda_cop es exactamente ingreso menos egreso',
   (select count(*) from dias d
-    where ((ventas_entre(d.d, d.d))->>'queda_cop')::int
-       <> ((ventas_entre(d.d, d.d))->>'ingreso_cop')::int
-        - ((ventas_entre(d.d, d.d))->>'egreso_cop')::int), 0::bigint);
+    where ((ventas_registradas(d.d, d.d))->>'queda_cop')::int
+       <> ((ventas_registradas(d.d, d.d))->>'ingreso_cop')::int
+        - ((ventas_registradas(d.d, d.d))->>'egreso_cop')::int), 0::bigint);
 
 select pg_temp.chk('el desglose de dónde viene la plata suma el total',
   (select count(*) from dias d
-    where ((ventas_entre(d.d, d.d))->>'ingreso_cop')::int
-       <> ((ventas_entre(d.d, d.d))->>'de_caja_cop')::int
-        + ((ventas_entre(d.d, d.d))->>'de_pagina_cop')::int
-        + ((ventas_entre(d.d, d.d))->>'a_mano_cop')::int), 0::bigint);
+    where ((ventas_registradas(d.d, d.d))->>'ingreso_cop')::int
+       <> ((ventas_registradas(d.d, d.d))->>'de_caja_cop')::int
+        + ((ventas_registradas(d.d, d.d))->>'de_pagina_cop')::int
+        + ((ventas_registradas(d.d, d.d))->>'a_mano_cop')::int), 0::bigint);
 
 \echo ''
 \echo '-- 4. El comparativo compara ventanas del mismo tamaño --------------'

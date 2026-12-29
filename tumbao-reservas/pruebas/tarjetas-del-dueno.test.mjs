@@ -174,6 +174,10 @@ ok('la semana, que sí es comparable, no lleva ese aviso',
 
 /* ═══════════ 4. entró menos salió, y las salidas ═══════════ */
 
+{
+  const m = (await import('node:fs')).readFileSync(new URL('../supabase/migrations/0284_ingreso_es_lo_que_entro_al_banco.sql', import.meta.url), 'utf8');
+  ok('el ingreso es banco + efectivo y Wompi sin consignar no se suma (29 dic)', /v_ing := v_antes \+ v_banco \+ v_efe;/.test(m) && /= 6588225/.test(m));
+}
 ok('NO dice lo que queda del mes: eso vive en la Tesorería (29 oct)', !/\$6\.440\.000/.test(t) && !/queda/i.test(t), t);
 ok('sin la resta escrita al lado', !/\$6\.560\.000 − \$120\.000/.test(t), t);
 ok('sin la explicación de qué no cuenta como gasto',
