@@ -323,6 +323,16 @@ titulo('6. Reservar por el chat: el modelo propone, la persona TOCA un botón');
   ok('cierra la conversación con resultado «reservo» y anota qué tocó', t.usos('asistente_turno')[0].b.p_cerrar === true && t.usos('asistente_turno')[0].b.p_resultado === 'reservo' && /Sí, autorizo/.test(t.usos('asistente_turno')[0].b.p_texto_entrante));
 }
 {
+  // 0289 · CON MENSUALIDAD: reserva sin cobrar ni mandar QR
+  const t = await correr({ msg: TOQUE('si'), chat: { datos: PEND() },
+    rpcs: { asistente_confirmar: () => ({ ok: true }),
+            asistente_reservar: () => ({ ok: true, con_plan: true, codigo: 'PL4N22', reserva_id: 'r2',
+              info: { clase: 'Clase dúo 7:00 pm', fecha_texto: 'miércoles 30 de diciembre', hora_texto: '7:00 pm' } }) } });
+  ok('con mensualidad: confirma con el código, sin QR ni comprobante ni valor', t.enviados.length === 1 && /PL4N22/.test(t.enviados[0]) && /no pagas nada/.test(t.enviados[0]) && t.imagenes.length === 0 && !/comprobante|\$/.test(t.enviados[0]));
+  const p = textoPropuesta({ nombre: 'Ana', clase: 'Clase', fecha_texto: 'miércoles 30 de diciembre', hora_texto: '7:00 pm', precio_cop: 15000, con_plan: true });
+  ok('con mensualidad: el resumen no muestra precio', !/15\.000/.test(p) && /no pagas nada/.test(p));
+}
+{
   // UNA PALABRA ESCRITA NO RESERVA
   for (const palabra of ['sí', 'Sí.', 'dale', 'listo', 'ok', 'de una', 'confirmo', 'acepto']) {
     const t = await correr({ msg: { texto: palabra }, chat: { datos: PEND() }, rpcs: { asistente_proponer: PROPONE() } });

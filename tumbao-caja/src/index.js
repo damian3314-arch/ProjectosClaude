@@ -43,7 +43,7 @@ import { rutaPagina as rutaWompiPagina, recibirEvento as recibirEventoWompi, cob
 import { INSTRUCCIONES_INGRESOS, leerRapido, interpretarIngresos, textoPreguntaIngresos, textoIngresosVerificados } from './ingresos.js';
 import { INSTRUCCIONES_SALIDAS, CATEGORIAS_SALIDA, esLuego, esOtraConsulta, pideVerLaSalida, interpretarSalida, textoPreguntaSalida, textoSalidaRegistrada, textoSalidaDescartada, aclaracionesSeguidas } from './salidas.js';
 import { esRedes, INSTRUCCIONES_REDES, PLAN_CONTENIDO, guardarRespuestaRedes, RESPUESTA_REDES_SEGURA } from './redes.js';
-import { repiteMensaje, INSTRUCCIONES_ASISTENTE, MAX_TURNOS_ASISTENTE, RESPUESTA_SEGURA_ASISTENTE, guardarRespuestaAsistente, esAfirmativo, esNegativo, limpiarNombre, textoPropuesta, textoReservaHecha, textoPideComprobanteNueva, textoSinResumen, textoNoReserve, textoNoAutoriza, textoPreguntaFaltante, textoErrorReserva, textoImagenSinReserva, botonesPropuesta, leerBoton, textoToqueElBoton, textoBotonViejo, textoSinBotones, BOTON_SI, BOTON_NO } from './asistente.js';
+import { repiteMensaje, INSTRUCCIONES_ASISTENTE, MAX_TURNOS_ASISTENTE, RESPUESTA_SEGURA_ASISTENTE, guardarRespuestaAsistente, esAfirmativo, esNegativo, limpiarNombre, textoPropuesta, textoReservaHecha, textoReservaConPlan, textoPideComprobanteNueva, textoSinResumen, textoNoReserve, textoNoAutoriza, textoPreguntaFaltante, textoErrorReserva, textoImagenSinReserva, botonesPropuesta, leerBoton, textoToqueElBoton, textoBotonViejo, textoSinBotones, BOTON_SI, BOTON_NO } from './asistente.js';
 import { INSTRUCCIONES_PAGO, MAX_TURNOS_PAGO, RESPUESTA_SEGURA_PAGO, guardarRespuestaPago, textoDatosDePago, textoPideComprobante, textoComprobanteIlegible, textoSoloImagen, textoSoporteRecibido, textoPagoConfirmado, textoEnRevision, textoPagoNoValidado, textoEfectivo, esProblemaDePago, dicePuestoApartado, textoPuestoApartado, textoEfectivoNoDisponible, textoSinCupo, textoRecepcionPago, pagadoEnDeHora, leerMarcaDeImagen, validarComprobante, textoComprobanteNoCuadra, textoComprobanteRevisaEquipo, MAX_INTENTOS_COMPROBANTE } from './pago.js';
 
 const PERMITIDOS = new Set([
@@ -4096,7 +4096,7 @@ async function asistenteWA(request, env, origen) {
     // Muestra el resumen y la autorización de datos con los botones «Sí, autorizo» / «No autorizo» (el id lleva la clave de ESTA propuesta).
     const proponerConBotones = async (r, { prefijo = null, entrante = null, resumen = null } = {}) => {
       if (prefijo) await responderYGuardar(env, tel, prefijo);
-      const cuerpo = textoPropuesta({ nombre: r.nombre, clase: r.clase, fecha_texto: r.fecha_texto, hora_texto: r.hora_texto, precio_cop: r.precio_cop });
+      const cuerpo = textoPropuesta({ nombre: r.nombre, clase: r.clase, fecha_texto: r.fecha_texto, hora_texto: r.hora_texto, precio_cop: r.precio_cop, con_plan: r.con_plan === true });
       try {
         const idMsg = await enviarBotonesWA(env, tel, cuerpo, botonesPropuesta(r.token));
         await rpc(env, 'wa_guardar_saliente', { p_tel: tel, p_texto: `${cuerpo}\n[Botones: ${BOTON_SI} · ${BOTON_NO}]`, p_wa_msg_id: idMsg });
@@ -4115,6 +4115,11 @@ async function asistenteWA(request, env, origen) {
       const r = await rpc(env, 'asistente_reservar', { p_chat: chat.id });
       if (r && r.ok === true) {
         const info = r.info || {};
+        if (r.con_plan === true) {
+          await hablar(textoReservaConPlan({ nombre: (pend && pend.nombre) || nombre, info, codigo: r.codigo }),
+            { entrante, cerrar: true, resultado: 'reservo', resumen: `Reservó ${info.clase || 'una clase'} con su mensualidad por el chat` });
+          return json({ ok: true, reservo: true, con_plan: true, codigo: r.codigo }, 200, origen);
+        }
         const minutos = Math.max(1, Math.round((Date.parse(r.expira_en) - Date.now()) / 60000)) || 15;
         await responderYGuardar(env, tel, textoReservaHecha({ nombre: (pend && pend.nombre) || nombre, info, codigo: r.codigo, minutos }));
         const pie = textoDatosDePago(info, pago);

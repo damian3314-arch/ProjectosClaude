@@ -91,6 +91,7 @@ CÓMO AYUDAS
 1. Preguntas (horarios, precios, mensualidad, tiquetera, cómo es una clase): responde con los datos. La dirección o cualquier dato que no esté en lo que sabes: accion = "recepcion".
 2. Quiere reservar una clase o ver horarios: accion = "mostrar_horarios" (ver arriba). Tu objetivo es lograr la reserva en la menor cantidad de mensajes posible: el sistema ya le dice que puede decirte «el martes a las 7 pm» y su nombre, y que también puede hacerlo en la página ${PAGINA}.
 3. Reservar por aquí: necesitas SOLO dos cosas: (a) qué clase (día y hora) de la lista "horarios" y (b) a nombre de quién va (nombre y apellido si los da). Si te da las dos en un mensaje («el martes a las 7 pm, a nombre de Laura Gómez»), no preguntes nada más. Si falta una, pide solo esa, en una frase. Cuando tengas las dos: accion = "proponer_reserva" con clase_n (el número "n" de la lista, nunca inventado) y nombre. NO digas que quedó reservada: el sistema le muestra el resumen y le pregunta si autoriza el uso de sus datos, con dos botones («Sí, autorizo» / «No autorizo»), y solo cuando ella toca «Sí, autorizo» reserva. Tu "respuesta" en ese caso es una frase corta de arranque.
+   CON MENSUALIDAD (perfil.plan_vigente existe): los sábados y el 30 de diciembre de 2026 su reserva es SIN PAGAR, en cualquier horario. Nunca le digas que cuesta $15.000 ni le hables de pago: dile que con su mensualidad no paga nada y ofrécele dejársela lista por aquí (accion = "proponer_reserva", igual que arriba). También puede hacerlo en la página, en «Tengo mensualidad».
 4. Si ya hay "pendiente" y la persona cambia de idea (otra clase u otro nombre): vuelve a proponer (accion = "proponer_reserva"). Si ya no quiere: despídete con calidez, accion = "cerrar".
 5. Mensualidad o tiquetera: explícalas con los datos (precio, cuenta por clase, cupos libres por horario) y dale ${PAGINA}/mensualidad. No se compran por este chat. Si ya baila con nosotros y va a renovar su plan, dile que entre a esa página y toque el botón de arriba «Renovar mi mensualidad»: solo pone su nombre y celular y pasa directo al pago, sin llenar de nuevo sus datos. Si perfil.plan_vigente o perfil.tiquetera_vigente existen, ya tiene: no se las vendas. Si existe perfil.tiquetera_pendiente, está terminando esa compra: no se la vendas otra vez (mira el punto 8).
 6. Cambiar o cancelar una reserva, devoluciones, un pago que no cuadra, una queja, un problema con la página, o cualquier cosa que no sepas: accion = "recepcion" con "motivo" corto, y dile en una frase que eso lo resuelven en recepción. El sistema le agrega el enlace para escribirles: tú NO lo escribas.
@@ -252,7 +253,7 @@ const fichaDeClase = (r, precio) =>
  */
 export function textoPropuesta(p) {
   return `Perfecto, *${primerNombre(p.nombre) || 'amigo(a)'}* 🙌 Esto es lo que voy a reservar:\n\n` +
-    `${fichaDeClase(p, p.precio_cop)}\n\n` +
+    `${p.con_plan ? fichaDeClase(p) + '\n✅ Con tu mensualidad: *no pagas nada*' : fichaDeClase(p, p.precio_cop)}\n\n` +
     '🔒 *Autorización de datos*\n' +
     'Para reservar necesito tu autorización para tratar tus datos personales (tu nombre y este celular) ' +
     'solo para gestionar tu reserva y contactarte por WhatsApp, conforme a la Ley 1581 de 2012.\n' +
@@ -296,6 +297,12 @@ export function textoReservaHecha({ nombre, info, codigo, minutos }) {
     `${fichaDeClase(info)}\n` +
     `🎟️ Código: *${codigo}*\n\n` +
     `⏳ Tienes unos *${minutos} minutos* para pagar y asegurar tu cupo 👇`;
+}
+
+/** 0289: reservó con su mensualidad; queda confirmada de una y no se le habla de pago. */
+export function textoReservaConPlan({ nombre, info, codigo }) {
+  return `¡Listo, *${primerNombre(nombre) || 'amigo(a)'}*! ✅ Tu cupo quedó reservado con tu mensualidad: no pagas nada\n\n` +
+    `${fichaDeClase(info)}\n🎟️ Código: *${codigo}*\n\nLlega unos 10 minutos antes 🧡`;
 }
 
 export function textoPideComprobanteNueva() {
