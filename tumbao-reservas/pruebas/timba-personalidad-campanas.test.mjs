@@ -18,8 +18,8 @@ for (const [n, p] of [['ventas', INSTRUCCIONES_VENTAS], ['asistente', INSTRUCCIO
   ok(`${n}: tiene la sección PERSONALIDAD DE TIMBA con ejemplos BUENO/MALO`, /PERSONALIDAD DE TIMBA/.test(p) && /BUENO:/.test(p) && /MALO:/.test(p));
   ok(`${n}: cálido, frases cortas, recuerda, celebra, una pregunta, invita sin presionar, emojis con moderación, cierra con el siguiente paso`,
      /CÁLIDO Y CERCANO/.test(p) && /FRASES CORTAS/.test(p) && /RECUERDAS/.test(p) && /CELEBRAS/.test(p) && /UNA PREGUNTA A LA VEZ/.test(p) && /INVITAS, NO PRESIONAS/.test(p) && /EMOJIS CON MODERACIÓN/.test(p) && /SABES CERRAR/.test(p));
-  ok(`${n}: barandas intactas (sin 2027, sin descuentos, cobro automático $125.000 x 3 meses con permanencia, Ley 2300)`,
-     /jamás menciones valores de 2027/.test(p) && /no inventes descuentos/.test(p) && /\$125\.000 al mes por 3 meses hasta el 31 de diciembre de 2026/.test(p) && /permanencia de 3 meses/.test(p) && /Ley 2300/.test(p));
+  ok(`${n}: barandas intactas (sin 2027, sin descuentos, solo Bre-B y transferencia, sin débito automático ni tarjeta, Ley 2300)`,
+     /jamás menciones valores de 2027/.test(p) && /no inventes descuentos/.test(p) && /SOLO por Bre-B o transferencia a Bancolombia/.test(p) && /NO existe débito automático, cobro automático ni pago con tarjeta/.test(p) && !/permanencia de 3 meses|activa el cobro automático|mensualidad con cobro automático/.test(p) && /Ley 2300/.test(p));
   ok(`${n}: no inventa recuerdos`, /jamás inventes un recuerdo/.test(p));
 }
 ok('asistente: sabe contestar a quien toca los botones de las campañas calientes (punto 10)', /Cuéntame cómo[\s\S]{0,400}Sí, arma mi plan/.test(INSTRUCCIONES_ASISTENTE) && /\n10\. /.test(INSTRUCCIONES_ASISTENTE));

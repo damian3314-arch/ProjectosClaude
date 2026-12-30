@@ -2388,7 +2388,8 @@ const CONFIG = {
       <!-- Cuántas mensualidades caben por hora. Solo el propietario. -->
       <!-- 12 dic: cobro automático con tarjeta (Wompi). Quién está inscrito y el botón para cancelarle el cobro cuando la persona lo pide.
            Si aún no completa su permanencia (3 cobros), la cancelación queda solicitada y se cumple sola al completarla. -->
-      <details id="mens-wompi">
+      <!-- 29 dic: oculto, el débito automático está apagado (0288). -->
+      <details id="mens-wompi" hidden>
         <summary>Cobro automático (tarjeta)</summary>
         <div id="wompi-admin" class="wompi-admin"><p class="suave">Cargando…</p></div>
       </details>
