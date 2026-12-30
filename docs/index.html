@@ -69,10 +69,10 @@ const CONFIG = {
       corto: 'Horario especial: solo 6:30 pm.'
     },
     '2026-12-30': {
-      emoji: '🥂', titulo: 'Gran remate del 2026', hasta: '2026-12-31T00:00:00-05:00',
-      texto: 'Solo dos clases: <b>7:00 a. m.</b> y <b>7:00 p. m.</b>, con <b>clase dúo de Fabián + Nagle</b>. Trae tu six pack y brindemos por todo lo bailado. Si tienes mensualidad, <b>reserva también</b>: no pagas nada y aseguras tu lugar. El jueves <b>31</b> no hay clase y del <b>1 al 5 de enero</b> estamos de receso. <b>Volvemos el miércoles 6 de enero.</b>',
+      emoji: '🧡', titulo: 'Hoy ya no hay cupo', hasta: '2026-12-31T00:00:00-05:00',
+      texto: '¡Gracias! La última clase del año se llenó. Si ya reservaste, te esperamos a las <b>7:00 p. m.</b> con la <b>clase dúo de Fabián + Nagle</b>. El jueves <b>31</b> no hay clase y del <b>1 al 5 de enero</b> estamos de receso. <b>Volvemos el miércoles 6 de enero.</b>',
       opcional: 'Gracias por bailar con nosotros este año.',
-      corto: 'Última clase del año: volvemos el miércoles 6 de enero.'
+      corto: 'La última clase del año se llenó: volvemos el miércoles 6 de enero.'
     },
     '2026-12-22': {
       emoji: '🎅', titulo: 'Novena bailable', hasta: '2026-12-23T00:00:00-05:00',
@@ -3162,7 +3162,7 @@ const CONFIG = {
 <script>
 /* ═══ Temporada: Nochebuena, cierre de año, Año Nuevo y Reto de 21 días ═══
    Todo por fecha, hora de Bogotá. Sin precios nuevos ni promociones nuevas: solo avisos y la invitación a bailar.
-   Para ver una temporada antes de tiempo: ?temp=nochebuena | navidad | cierre | lleno | nochevieja | receso | reto  (?temp=0 la quita). */
+   Para ver una temporada antes de tiempo: ?temp=nochebuena | navidad | cierre | lleno | finlleno | nochevieja | receso | reto  (?temp=0 la quita). */
 (function(){try{
   var el = document.getElementById('temporada'); if (!el) return;
   var ms = function(f){ return Date.parse(f + 'T00:00:00-05:00'); };
@@ -3173,7 +3173,8 @@ const CONFIG = {
   else if (hoy === '2026-12-24') t = 'nochebuena';
   else if (hoy === '2026-12-25') t = 'navidad';
   else if (hoy === '2026-12-28') t = 'lleno';   // Damián, 28 dic 5 pm: la clase de hoy se llenó
-  else if (hoy >= '2026-12-26' && hoy <= '2026-12-30') t = 'cierre';
+  else if (hoy === '2026-12-30') t = 'finlleno';   // Damián, 30 dic: se cerraron los cupos de la última clase
+  else if (hoy >= '2026-12-26' && hoy <= '2026-12-29') t = 'cierre';
   else if (hoy === '2026-12-31') t = 'nochevieja';
   else if (hoy >= '2027-01-01' && hoy <= '2027-01-05') t = 'receso';
   else if (hoy >= '2027-01-06' && hoy <= '2027-01-26') t = 'reto';
@@ -3191,6 +3192,8 @@ const CONFIG = {
     lleno: { ceja:'🧡 ¡Gracias!', tit:'Hoy ya <em>no hay cupo</em>',
       txt:'La clase de hoy se llenó. Quedan los dos últimos días: <b>mañana martes</b>, 6:30 pm, y <b>miércoles 30</b>, 7:00 am y 7:00 pm. Reserva de una vez, también si tienes mensualidad (sin pagar).', chips:'',
       extra:'<button type="button" class="t-btn" data-dia="2026-12-29">Reservar mañana martes</button><button type="button" class="t-btn" style="margin-top:.6rem" data-dia="2026-12-30">Reservar el miércoles 30</button>' },
+    finlleno: { ceja:'🧡 ¡Gracias!', tit:'Hoy ya <em>no hay cupo</em>',
+      txt:'La última clase del año se llenó. Si ya reservaste, te esperamos hoy a las <b>7:00 pm</b> con la clase dúo de Fabián + Nagle. Gracias por bailar con nosotros este año: <b>volvemos el miércoles 6 de enero</b>.', chips:sinClase, extra:plan45 },
     nochevieja: { ceja:'🥂 31 de diciembre', tit:'Despedimos el año <em>con música</em>',
       txt:'Hoy no hay clase. Gracias por cada paso, cada risa y cada sudada de este año. Descansa y celebra: <b>volvemos el miércoles 6 de enero</b>.', chips:sinClase, extra:plan45 },
     receso: { ceja:'🎆 ¡Feliz Año Nuevo!', tit:'Estamos de receso, <em>volvemos pronto</em>',
