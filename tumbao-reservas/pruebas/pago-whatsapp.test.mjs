@@ -18,7 +18,7 @@
 import { readFileSync } from 'node:fs';
 import {
   guardarRespuestaPago, INSTRUCCIONES_PAGO, RESPUESTA_SEGURA_PAGO, MAX_TURNOS_PAGO,
-  textoDatosDePago, textoEfectivo, esProblemaDePago, textoSoporteRecibido, textoPagoConfirmado, textoEnRevision,
+  textoDatosDePago, textoEfectivo, esProblemaDePago, dicePuestoApartado, textoPuestoApartado, textoSoporteRecibido, textoPagoConfirmado, textoEnRevision,
   pagadoEnDeHora, leerMarcaDeImagen, textoRecepcionPago,
   validarComprobante, destinoEsTumbao, textoComprobanteNoCuadra, textoComprobanteRevisaEquipo, MAX_INTENTOS_COMPROBANTE,
 } from '../../tumbao-caja/src/pago.js';
@@ -398,6 +398,9 @@ titulo('6b. Rescatar con efectivo: un problema para pagar no se manda a recepci�
   ok('con el comprobante ya cargado (verificando) no se rescata con efectivo', t.usos('pago_efectivo').length === 0);
 }
 {
+  ok('dicePuestoApartado: otra persona ya le reservó → sí', ['Ya me lo habían apartado gracias', 'Mi amiga ya me reservó', 'ya nos apartaron'].every(dicePuestoApartado));
+  ok('dicePuestoApartado: pregunta, negación o pedir cupo → no', ['¿Ya me lo apartaron?', 'no me lo han apartado', 'quiero que me aparten un cupo', 'ya reservé y pagué', 'me reservas un puesto'].every(m => !dicePuestoApartado(m)));
+  ok('a quien ya le apartaron el puesto no se le dice que se llenó ni que está confirmado', !/llen|confirmad/i.test(textoPuestoApartado({ nombre: 'Ana' })) && /Ana/.test(textoPuestoApartado({ nombre: 'Ana' })));
   ok('esProblemaDePago: error, «no puede», QR o cuenta que falla → sí', [
     'Necesita ayuda porque no puede completar el pago por transferencia ni con el QR', 'Tiene un error en la cuenta y no puede pagar', 'La app del banco falla al transferir',
     'No le funciona el QR', 'Sin saldo en la cuenta para pagar', 'Intentó pagar y el banco rechazó la transferencia',

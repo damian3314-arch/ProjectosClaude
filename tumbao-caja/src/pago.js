@@ -226,6 +226,21 @@ export function esProblemaDePago(motivo) {
   return falla && pago && !sinProblema;
 }
 
+/**
+ * 30 dic: «Ya me lo habían apartado, gracias». El puesto estaba hecho desde el celular de una amiga y el bot, mirando solo la reserva
+ * vencida de este celular, contestó que la clase se había llenado. Si dice que otra persona se lo apartó, no se habla de cupos.
+ */
+export function dicePuestoApartado(texto) {
+  const t = String(texto || '');
+  if (/[?¿]/.test(t)) return false;
+  return /(?<!\p{L})(?<!no\s+)(?:me|nos)\s+(?:(?:lo|la|los|las)\s+)?(?:(?:hab[ií]an?|han?)\s+)?(?:apart|reserv)(?:ado|aron|ó)(?!\p{L})/iu.test(t);
+}
+
+export function textoPuestoApartado({ nombre } = {}) {
+  return `¡Qué bueno, ${hola(nombre)}! 🙌 Si alguien ya te apartó el puesto, vale esa reserva y no necesitas hacer otra. ` +
+    `Si quieres verificarla, escríbenos a recepción 👉 ${ENLACE_RECEPCION}`;
+}
+
 export function textoEfectivoNoDisponible(error) {
   if (error === 'ya_tiene_efectivo') {
     return `Ya tienes otra reserva en efectivo pendiente, así que esta la tendrías que pagar por transferencia 🙏 Si quieres, te paso el QR y los datos. Si prefieres hablar con recepción: ${ENLACE_RECEPCION}`;

@@ -44,7 +44,7 @@ import { INSTRUCCIONES_INGRESOS, leerRapido, interpretarIngresos, textoPreguntaI
 import { INSTRUCCIONES_SALIDAS, CATEGORIAS_SALIDA, esLuego, esOtraConsulta, pideVerLaSalida, interpretarSalida, textoPreguntaSalida, textoSalidaRegistrada, textoSalidaDescartada, aclaracionesSeguidas } from './salidas.js';
 import { esRedes, INSTRUCCIONES_REDES, PLAN_CONTENIDO, guardarRespuestaRedes, RESPUESTA_REDES_SEGURA } from './redes.js';
 import { repiteMensaje, INSTRUCCIONES_ASISTENTE, MAX_TURNOS_ASISTENTE, RESPUESTA_SEGURA_ASISTENTE, guardarRespuestaAsistente, esAfirmativo, esNegativo, limpiarNombre, textoPropuesta, textoReservaHecha, textoPideComprobanteNueva, textoSinResumen, textoNoReserve, textoNoAutoriza, textoPreguntaFaltante, textoErrorReserva, textoImagenSinReserva, botonesPropuesta, leerBoton, textoToqueElBoton, textoBotonViejo, textoSinBotones, BOTON_SI, BOTON_NO } from './asistente.js';
-import { INSTRUCCIONES_PAGO, MAX_TURNOS_PAGO, RESPUESTA_SEGURA_PAGO, guardarRespuestaPago, textoDatosDePago, textoPideComprobante, textoComprobanteIlegible, textoSoloImagen, textoSoporteRecibido, textoPagoConfirmado, textoEnRevision, textoPagoNoValidado, textoEfectivo, esProblemaDePago, textoEfectivoNoDisponible, textoSinCupo, textoRecepcionPago, pagadoEnDeHora, leerMarcaDeImagen, validarComprobante, textoComprobanteNoCuadra, textoComprobanteRevisaEquipo, MAX_INTENTOS_COMPROBANTE } from './pago.js';
+import { INSTRUCCIONES_PAGO, MAX_TURNOS_PAGO, RESPUESTA_SEGURA_PAGO, guardarRespuestaPago, textoDatosDePago, textoPideComprobante, textoComprobanteIlegible, textoSoloImagen, textoSoporteRecibido, textoPagoConfirmado, textoEnRevision, textoPagoNoValidado, textoEfectivo, esProblemaDePago, dicePuestoApartado, textoPuestoApartado, textoEfectivoNoDisponible, textoSinCupo, textoRecepcionPago, pagadoEnDeHora, leerMarcaDeImagen, validarComprobante, textoComprobanteNoCuadra, textoComprobanteRevisaEquipo, MAX_INTENTOS_COMPROBANTE } from './pago.js';
 
 const PERMITIDOS = new Set([
   'https://tumbaobaila.com',
@@ -3889,6 +3889,10 @@ async function pagoWA(request, env, origen) {
     const conversacion = (Array.isArray(m.historial) ? m.historial : [])
       .map((h) => `${h.direccion === 'saliente' ? 'Tumbao' : 'Cliente'}: ${/^\[imagen:/.test(h.texto || '') ? '(envió una imagen)' : h.texto}`)
       .concat(`Cliente: ${texto}`).join('\n');
+    if (['pendiente_pago', 'expirada'].includes(reserva.estado) && dicePuestoApartado(texto)) {
+      await hablar(textoPuestoApartado({ nombre }), { entrante, cerrar: true, resumen: 'Dice que otra persona ya le apartó el puesto' });
+      return json({ ok: true, puesto_apartado: true }, 200, origen);
+    }
     const salida = await redactar(env, INSTRUCCIONES_PAGO, JSON.stringify({
       nombre,
       turno: Number(chat.turnos || 0) + 1,
