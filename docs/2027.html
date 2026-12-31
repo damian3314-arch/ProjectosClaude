@@ -111,6 +111,9 @@
   .barra .btn{width:auto;padding:.8rem 1.2rem;font-size:1rem;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.eq i,.flecha b{animation:none}.puntos i{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
+<!-- 31 dic 2026: la cara de 2027 y la noche de fin de año. Todo por fecha en anio-2027.js; los estilos van después para ganarle a lo anterior. -->
+<link rel="stylesheet" href="anio-2027.css">
+<script src="anio-2027.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -160,7 +163,7 @@
     <a class="plan t" href="mensualidad.html?pase=8" data-ir="8">
       <span class="sello">Mejor precio</span>
       <span class="a"><small>TIQUETERA</small><b>8 clases</b><span id="t-xc">$12.000 por clase</span></span>
-      <span class="p"><b id="t-precio">$96.000</b><i>30 días</i></span>
+      <span class="p"><b id="t-precio">$96.000</b><i id="t-dias">30 días</i></span>
     </a>
   </section>
 
@@ -188,7 +191,7 @@
   var pesos = function(n){ return '$' + Math.round(n).toLocaleString('es-CO'); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var precio = { m: 125000, t8: 96000 };   // solo respaldo para la cuenta; lo que se muestra sale del sistema
+  var precio = { m: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 138000 : 125000), t8: 96000 };   // solo respaldo para la cuenta; lo que se muestra sale del sistema
   var dias = 0, veces = 3;
   var refR = new URLSearchParams(location.search).get('r');
   var enl = function(u){ return /^\d{1,9}$/.test(refR || '') ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + refR : u; };
@@ -199,6 +202,7 @@
   if (dias < 1) dias = 0;
   /* Ya empezó el año: la cuenta regresiva pasa a ser el Reto de 21 días (sin precios nuevos ni promociones). */
   var reto = hoy >= '2027-01-01';
+  if (!reto) $('#t-dias').textContent = '45 días';   // promo de fin de año: compras hasta el 31 de diciembre
   if (reto) {
     dias = 21;
     document.title = 'Empieza el año bailando · Tumbao';
@@ -208,7 +212,7 @@
     document.querySelector('.res .l').innerHTML = 'clases en <b>tus 21 días</b>';
     document.querySelector('.ruta').innerHTML = '<span>Día 1</span><span>Día 21</span>';
     $('#barra-t').firstChild.nodeValue = 'Tu reto de 21 días';
-    ['#m-precio', '#t-precio'].forEach(function(q){ $(q).textContent = ''; });   // el precio vigente lo trae el sistema
+    $('#m-xc').textContent = ''; ['#m-precio', '#t-precio'].forEach(function(q){ $(q).textContent = ''; });   // el precio vigente lo trae el sistema
   }
 
   /* número que sube */

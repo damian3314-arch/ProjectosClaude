@@ -23,6 +23,8 @@
   var qs = location.search;
   var q = (qs.match(/[?&]promo=(\d)/) || [])[1];
   if (q === '0') return;
+  // 31 dic: con la noche de fuegos artificiales la promo va en la portada; el pop-up taparía los fuegos. ?promo=1 lo fuerza.
+  if (modo === 'pop' && q !== '1' && window.TUMBAO_ANIO && window.TUMBAO_ANIO.fiesta) return;
 
   function hoyBogota() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date()); }
   var hoy = hoyBogota();

@@ -1308,6 +1308,9 @@ const CONFIG = {
   .tem-link{display:block;text-align:center;margin:1.1rem 0 0;font-size:1rem}
   @media (max-width:360px){.temporada .t-tit{font-size:1.7rem}h2{font-size:1.55rem}}
 </style>
+<!-- 31 dic 2026: la cara de 2027 y la noche de fin de año. Todo por fecha en anio-2027.js; los estilos van después para ganarle a lo anterior. -->
+<link rel="stylesheet" href="anio-2027.css">
+<script src="anio-2027.js" data-portada></script>
 <script>
 /* Navidad 2026: la capa navideña se enciende sola del 1 de noviembre al 6 de enero (hora de Bogotá). ?navidad=1 la fuerza, ?navidad=0 la quita. */
 (function(){try{
@@ -1380,7 +1383,7 @@ const CONFIG = {
 
   <!-- ═══════ 0 · ¿Cómo vienes? ═══════ -->
   <section id="s0" class="on" aria-labelledby="t0">
-    <h2 id="t0">¿Cómo vienes?</h2>
+    <h2 id="t0">¿Cómo <em>vienes?</em></h2>
     <p class="sub">Cuéntanos cómo vienes y te acompañamos paso a paso.</p>
     <div class="opciones">
       <button class="opcion" type="button" data-tipo="miembro">
@@ -3211,7 +3214,7 @@ const CONFIG = {
     C.reto = { ceja:'💃 Reto de 21 días', tit:'Empieza el año <em>bailando</em>',
       txt:'Hoy es el <b>día ' + d + ' de 21</b>. Una clase tras otra, y bailar se vuelve parte de tu semana. Tú pones las ganas, nosotros la música.',
       chips:'<div class="t-dias" aria-hidden="true">' + pts + '</div>',
-      extra:'<button type="button" class="t-btn" id="temp-ir">Quiero mi clase de hoy</button><a class="t-btn sec" href="mensualidad.html">Conocer la mensualidad</a>' };
+      extra:'<button type="button" class="t-btn" id="temp-ir">Reservar mi clase</button><a class="t-btn sec" href="mensualidad.html">Conocer la mensualidad</a>' };
   }
   var pintar = function(){
   var c = t && C[t];
