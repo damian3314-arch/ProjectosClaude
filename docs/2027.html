@@ -183,7 +183,7 @@
 (function(){try{
   var API_M = 'https://tumbao-caja.damian3314.workers.dev/tumbao/mensualidad';
   var API_T = 'https://tumbao-caja.damian3314.workers.dev/tumbao/tiquetera';
-  var SUELTA = 15000, SEMANAS_MES = 4.33;
+  var SUELTA = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 16000 : 15000), SEMANAS_MES = 4.33;
   var $ = function(s){ return document.querySelector(s); };
   var pesos = function(n){ return '$' + Math.round(n).toLocaleString('es-CO'); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };

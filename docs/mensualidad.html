@@ -34,7 +34,7 @@ const CONFIG = {
   MINUTOS_ESPERA_TIQ: 3,
   // Solo para el "ahorras $X" de las tarjetas de entrada. El precio real
   // de cada clase lo decide la clase que se reserve, no esto.
-  PRECIO_SUELTA_REF: 15000,
+  PRECIO_SUELTA_REF: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 16000 : 15000),
   // Para decir «alrededor de $X por clase»: clases de un mes de lunes a sábado (23-26). Igual a ajustes.mensualidad_clases_mes.
   CLASES_MES_REF: 25,
   /* Premio por constancia (la dueña lo aprobó el 1 nov): quien cumple TODAS las clases de su tiquetera recibe clases
@@ -1381,7 +1381,7 @@ const CONFIG = {
   let horas = [];          // los cupos que devolvió el servidor
   let horaElegida = null;  // 'HH:MM'
   // Precio de respaldo si el servidor no contesta: el del año que corre (sube el 1 de enero de 2027).
-  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 139000 : 125000);
+  const VALOR_BASE = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 138000 : 125000);
   let valorCop = VALOR_BASE;
   let solicitud = null;    // { id, estado }
   // 29 oct: «nueva» = primera vez (registro completo) · «renovacion» = ya es alumna (nombre, celular y a pagar).

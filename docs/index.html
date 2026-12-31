@@ -2892,7 +2892,7 @@ const CONFIG = {
      vuelve al texto de la tiquetera; si nada carga, se queda el texto de siempre. */
   async function pintarFranjaPromo(){
     let mejor = null;
-    const ref = 15000;
+    const ref = (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 16000 : 15000);
     try{
       const r = await fetch(`${CONFIG.CAJA_BASE}/tumbao/tiquetera/paquetes`, { headers:{ Accept:'application/json' } });
       const d = await r.json();
@@ -2945,7 +2945,7 @@ const CONFIG = {
     $('#oferta-tiq-ceja').textContent = frecuente ? 'Para ti que vienes seguido' : 'Para tu próxima clase';
     // Primero se ve con el texto general; si los precios cargan, la línea dice cuánto sale cada clase.
     try{
-      const ref = (elegida && elegida.precio_cop) || 15000;
+      const ref = (elegida && elegida.precio_cop) || (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 16000 : 15000);
       try{
         if (!paquetesTiq){
           const r = await fetch(`${CONFIG.CAJA_BASE}/tumbao/tiquetera/paquetes`, { headers:{ Accept:'application/json' } });
