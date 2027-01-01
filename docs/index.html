@@ -3163,9 +3163,9 @@ const CONFIG = {
 <script src="promo-fin-de-ano.js" data-modo="pop" defer></script>
 
 <script>
-/* ═══ Temporada: Nochebuena, cierre de año, Año Nuevo y Reto de 21 días ═══
+/* ═══ Temporada: Nochebuena, cierre de año, Año Nuevo y Esta hora es mía ═══
    Todo por fecha, hora de Bogotá. Sin precios nuevos ni promociones nuevas: solo avisos y la invitación a bailar.
-   Para ver una temporada antes de tiempo: ?temp=nochebuena | navidad | cierre | lleno | finlleno | ultimos | nochevieja | receso | reto  (?temp=0 la quita). */
+   Para ver una temporada antes de tiempo: ?temp=nochebuena | navidad | cierre | lleno | finlleno | ultimos | nochevieja | receso | mia  (?temp=0 la quita). */
 (function(){try{
   var el = document.getElementById('temporada'); if (!el) return;
   var ms = function(f){ return Date.parse(f + 'T00:00:00-05:00'); };
@@ -3179,8 +3179,7 @@ const CONFIG = {
   else if (hoy === '2026-12-30') t = 'finlleno';   // 30 dic: si la API dice que quedan cupos, abajo cambia solo a «ultimos»
   else if (hoy >= '2026-12-26' && hoy <= '2026-12-29') t = 'cierre';
   else if (hoy === '2026-12-31') t = 'nochevieja';
-  else if (hoy >= '2027-01-01' && hoy <= '2027-01-05') t = 'receso';
-  else if (hoy >= '2027-01-06' && hoy <= '2027-01-26') t = 'reto';
+  else if (hoy >= '2027-01-01' && hoy <= '2027-01-31') t = 'mia';   // 1 ene (Damián): «Esta hora es mía», la campaña de enero
 
   var sinClase = '<div class="t-chips"><span>25 dic</span><span>26 dic</span><span>31 dic</span><span>Receso 1–5 ene</span><span class="v">Volvemos mié 6 ene</span></div>';
   var plan45 = '<p class="t-txt">Hasta el 31 de diciembre, tu mensualidad o tiquetera dura <b>45 días</b> (tarifa 2026).</p>' +
@@ -3203,26 +3202,18 @@ const CONFIG = {
     nochevieja: { ceja:'🥂 31 de diciembre', tit:'Despedimos el año <em>con música</em>',
       txt:'Hoy no hay clase. Gracias por cada paso, cada risa y cada sudada de este año. Descansa y celebra: <b>volvemos el miércoles 6 de enero</b>.', chips:sinClase, extra:plan45 },
     receso: { ceja:'🎆 ¡Feliz Año Nuevo!', tit:'Estamos de receso, <em>volvemos pronto</em>',
-      txt:'Que este año te traiga salud, alegría y muchas ganas de bailar. Del <b>1 al 5 de enero</b> descansamos. <b>Volvemos el miércoles 6 de enero</b> con el Reto de 21 días.',
+      txt:'Que este año te traiga salud, alegría y muchas ganas de bailar. Del <b>1 al 5 de enero</b> descansamos. <b>Volvemos el miércoles 6 de enero</b>.',
       chips:'<div class="t-chips"><span>Receso 1–5 ene</span><span class="v">Volvemos mié 6 ene</span></div>', extra:'' },
-    reto: null
+    mia: { ceja:'Enero en Tumbao', tit:'Esta hora <em>es mía</em>',
+      txt:'El día se te va en el trabajo, la casa y los demás. Recupera una hora para ti: <b>12 clases en 30 días</b>, tres por semana. No tienes que saber bailar.', chips:'',
+      extra:'<a class="t-btn" href="mensualidad.html?pase=mensualidad">Quiero mi hora</a><a class="t-btn sec" href="2027.html">Mira cómo funciona</a>' }
   };
-  var ya = false;
-  if (t === 'reto'){
-    var d = Math.max(1, Math.min(21, Math.round((ms(q ? '2027-01-06' : hoy) - ms('2027-01-06')) / 864e5) + 1));
-    var pts = ''; for (var i = 1; i <= 21; i++) pts += '<i class="' + (i < d ? 'on' : i === d ? 'hoy' : '') + '"></i>';
-    C.reto = { ceja:'💃 Reto de 21 días', tit:'Empieza el año <em>bailando</em>',
-      txt:'Hoy es el <b>día ' + d + ' de 21</b>. Una clase tras otra, y bailar se vuelve parte de tu semana. Tú pones las ganas, nosotros la música.',
-      chips:'<div class="t-dias" aria-hidden="true">' + pts + '</div>',
-      extra:'<button type="button" class="t-btn" id="temp-ir">Reservar mi clase</button><a class="t-btn sec" href="mensualidad.html">Conocer la mensualidad</a>' };
-  }
   var pintar = function(){
   var c = t && C[t];
   if (c){
     el.innerHTML = '<span class="t-ceja">' + c.ceja + '</span><b class="t-tit">' + c.tit + '</b><p class="t-txt">' + c.txt + '</p>' + c.chips + c.extra;
+    el.classList.toggle('mia', t === 'mia');
     el.hidden = false;
-    var ir = document.getElementById('temp-ir');
-    if (ir) ir.addEventListener('click', function(){ var s0 = document.getElementById('t0'); if (s0) s0.scrollIntoView({behavior:'smooth', block:'start'}); });
     [].forEach.call(el.querySelectorAll('[data-dia]'), function(b){ b.addEventListener('click', function(){
       window.DIA_PREFERIDO = b.getAttribute('data-dia');
       var s0 = document.getElementById('t0'); if (s0) s0.scrollIntoView({behavior:'smooth', block:'start'});
@@ -3239,8 +3230,8 @@ const CONFIG = {
   } else pintar();
   // El enlace discreto a /2027 cambia de frase cuando el año ya empezó.
   if (hoy >= '2027-01-01'){
-    var a = document.querySelector('a[href="2027.html"]');
-    if (a) a.innerHTML = '✨ <b>Empieza el año con el hábito hecho</b> · mira cómo';
+    var a = document.querySelector('.reprog-link a[href="2027.html"]');
+    if (a) a.innerHTML = '<b>Esta hora es mía</b> · 12 clases en 30 días, mira cómo';
   }
 }catch(e){}})();
 </script>

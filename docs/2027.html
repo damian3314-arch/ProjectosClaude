@@ -110,6 +110,13 @@
   .barra .t{flex:1;min-width:0;font-weight:800;line-height:1.1}.barra .t small{display:block;font-weight:500;color:var(--tx-2);font-size:.78rem}
   .barra .btn{width:auto;padding:.8rem 1.2rem;font-size:1rem;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.eq i,.flecha b{animation:none}.puntos i{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+  .dudas [hidden]{display:none}
+  .mia{padding:1.5rem 0 .5rem}
+  .mia h2{font-size:clamp(1.9rem,8vw,2.6rem);text-wrap:balance}
+  .mia dl{margin:1.2rem 0 0}
+  .mia dl div{padding:1rem 0;border-top:1px solid var(--line)}
+  .mia dt{font-weight:600;font-size:1.15rem;line-height:1.3}
+  .mia dd{margin:.35rem 0 0;color:var(--tx-2);font-size:1rem;line-height:1.5}
 </style>
 <!-- 31 dic 2026: la cara de 2027 y la noche de fin de año. Todo por fecha en anio-2027.js; los estilos van después para ganarle a lo anterior. -->
 <link rel="stylesheet" href="anio-2027.css">
@@ -128,6 +135,16 @@
     </div>
     <a class="flecha" href="#sim"><b aria-hidden="true">↓</b>Calcúlalo</a>
   </header>
+
+  <!-- 1 ene 2027: lo que de verdad frena a la gente, dicho con sus palabras -->
+  <section class="mia" id="mia" hidden aria-labelledby="t-mia">
+    <h2 id="t-mia">Todo el día es para los demás. Una hora, para ti.</h2>
+    <dl>
+      <div><dt>«No me queda tiempo»</dt><dd>Tres ratos a la semana. Si un día no puedes, vienes al siguiente.</dd></div>
+      <div><dt>«Yo no sé bailar»</dt><dd>Dile al profe que es tu primera vez y ve a tu ritmo.</dd></div>
+      <div><dt>«Siempre empiezo y lo dejo»</dt><dd>Una semana floja no te saca: sigues donde ibas.</dd></div>
+    </dl>
+  </section>
 
   <!-- el simulador: un toque y se mueve todo -->
   <section class="sim" id="sim" aria-labelledby="t-sim">
@@ -200,18 +217,20 @@
   var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
   dias = Math.round((Date.parse('2027-01-01T12:00:00-05:00') - Date.parse(hoy + 'T12:00:00-05:00')) / 86400000);
   if (dias < 1) dias = 0;
-  /* Ya empezó el año: la cuenta regresiva pasa a ser el Reto de 21 días (sin precios nuevos ni promociones). */
+  /* Ya empezó el año: la cuenta regresiva pasa a ser «Esta hora es mía», 12 clases en 30 días (sin premios ni promociones). */
   var reto = hoy >= '2027-01-01';
   if (!reto) $('#t-dias').textContent = '45 días';   // promo de fin de año: compras hasta el 31 de diciembre
   if (reto) {
-    dias = 21;
-    document.title = 'Empieza el año bailando · Tumbao';
-    $('#dias-t').textContent = 'días de reto';
-    document.querySelector('.lema').innerHTML = 'Empieza el año <span class="g">bailando</span>';
+    dias = 30;
+    document.title = 'Esta hora es mía · Tumbao';
+    $('#dias-t').textContent = 'clases en 30 días';
+    $('#mia').hidden = false;
+    ['#t-dudas', '#chips', '#resp'].forEach(function(q){ $(q).hidden = true; });   // lo que frena ya se responde arriba
+    document.querySelector('.lema').innerHTML = 'Esta hora <span class="g">es mía</span>';
     $('#t-sim').textContent = '¿Cuántas veces a la semana vas a bailar?';
-    document.querySelector('.res .l').innerHTML = 'clases en <b>tus 21 días</b>';
-    document.querySelector('.ruta').innerHTML = '<span>Día 1</span><span>Día 21</span>';
-    $('#barra-t').firstChild.nodeValue = 'Tu reto de 21 días';
+    document.querySelector('.res .l').innerHTML = 'clases en <b>tus 30 días</b>';
+    document.querySelector('.ruta').innerHTML = '<span>Día 1</span><span>Día 30</span>';
+    $('#barra-t').firstChild.nodeValue = 'Esta hora es mía';
     $('#m-xc').textContent = ''; ['#m-precio', '#t-precio'].forEach(function(q){ $(q).textContent = ''; });   // el precio vigente lo trae el sistema
   }
 
@@ -230,7 +249,7 @@
   var eq = $('#eq');
   for (var i = 0; i < 30; i++) { var b = document.createElement('i'); b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's'; b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's'; eq.appendChild(b); }
   $('#dias-n').textContent = '0';
-  cuenta($('#dias-n'), dias, 1100);
+  cuenta($('#dias-n'), reto ? 12 : dias, 1100);
   if (dias === 1 && !reto) $('#dias-t').textContent = 'día para 2027';
 
   /* botones de veces por semana */
@@ -244,7 +263,7 @@
   });
 
   function pintar(animar){
-    var clases = Math.max(0, Math.round(dias / 7 * veces));
+    var clases = Math.max(0, reto ? Math.floor(dias / 7 * veces) : Math.round(dias / 7 * veces));
     cuenta($('#r-n'), clases, animar ? 500 : 900);
     var p = $('#puntos'), tope = 48, ver = Math.min(clases, tope), html = '';
     for (var k = 0; k < ver; k++) html += '<i style="--i:' + k + '"' + (k === ver - 1 ? ' class="fin"' : '') + '></i>';
@@ -266,7 +285,7 @@
     otro.hidden = false;
     otro.href = enl('mensualidad.html?pase=' + (tiq ? 'mensualidad' : '8'));
     otro.innerHTML = tiq ? 'o la <b>mensualidad</b>, todo el mes' : 'o la <b>tiquetera de 8</b>, sin horario fijo';
-    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 8' : 'Mensualidad') + '<small>' + (reto ? clases + ' clases en tus 21 días' : pesos(tiq ? precio.t8 : precio.m) + ' · ' + clases + ' clases a 2027') + '</small>';
+    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 8' : 'Mensualidad') + '<small>' + (reto ? clases + ' clases en tus 30 días' : pesos(tiq ? precio.t8 : precio.m) + ' · ' + clases + ' clases a 2027') + '</small>';
     $('#barra-ir').textContent = 'Lo quiero';
     $('#barra-ir').href = cta.href;
   }

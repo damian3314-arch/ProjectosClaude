@@ -50,7 +50,7 @@
   .f-rec dl>div{grid-template-columns:18.5rem 1fr;align-items:baseline;gap:1rem}
 }
 /* con la noche encendida, la cabecera de siempre no se repite */
-html.fiesta .guirnalda,html.fiesta body:not(.en-flujo) header .marca,html.fiesta #temporada,html.fiesta #especial{display:none!important}
+html.fiesta .guirnalda,html.fiesta body:not(.en-flujo) header .marca,html.fiesta #temporada:not(.mia),html.fiesta #especial{display:none!important}
 html.fiesta.navidad::before,html.fiesta.navidad::after{display:none}
 html.fiesta.navidad body{padding-top:0}
 html.fiesta .wrap>header::before,html.fiesta .wrap>header::after{display:none}

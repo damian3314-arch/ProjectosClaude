@@ -83,8 +83,11 @@ titulo('5. Página del 2027 y /mensualidad directo a elegir pase');
   ok('/mensualidad abre ya con el pase que trae ?pase= (mensualidad, 8 o 4)', /new URLSearchParams\(location\.search\)\.get\('pase'\)/.test(men) && /mostrarDetalle\(i, false\)/.test(men));
   ok('la página del 2027 usa los cupos y precios reales de la API', /tumbao\/mensualidad/.test(p27) && /tiquetera/.test(p27) && /libres/.test(p27));
   ok('la página del 2027 no promete descuentos, regalos ni premios', !/descuento|obsequio|regalo|gratis|gana un premio|recompensa/i.test(p27));
-  ok('la página del 2027 casi no tiene texto (la gente no lee): menos de 130 palabras fijas',
-     p27.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length < 130);
+  const palabras = (h) => h.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const mia = (p27.match(/<section class="mia"[\s\S]*?<\/section>/) || [''])[0];
+  ok('la página del 2027 casi no tiene texto (la gente no lee): menos de 130 palabras fijas, y lo que frena a la gente en menos de 70', palabras(p27.replace(mia, '')) < 130 && mia && palabras(mia) < 70, String(palabras(mia)));
+  ok('1 ene: «Esta hora es mía» reemplaza al Reto de 21 días, en enero y sin prometer premio', !/21 d[ií]as/.test(p27) && !/reto de 21/i.test(idx) && /hoy >= '2027-01-01' && hoy <= '2027-01-31'\) t = 'mia'/.test(idx)
+     && /12 clases en 30 días/.test(idx) && !/premio|gratis|gana /i.test(mia));
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');
