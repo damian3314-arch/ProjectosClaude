@@ -30,8 +30,8 @@ ok('la tiquetera sale con 45 días mientras dure la promo y vuelve sola después
    /promo_vigencia_fin_anio/.test(mig) && /"vigencia_dias":45/.test(mig) && /greatest\(\(e\.paq->>'vigencia_dias'\)::int/.test(mig) && /between \(a\.valor::jsonb->>'desde'\)::date and \(a\.valor::jsonb->>'hasta'\)::date/.test(mig));
 ok('los días de cierre entran como festivos (para que no se abran clases) y no se borra nada',
    /'2026-12-26'/.test(mig) && /'2026-12-31'/.test(mig) && /'2027-01-02'/.test(mig) && /'2027-01-05'/.test(mig) && !/\bdrop\s+(table|function|index|column|constraint)|\bdelete\s+from/i.test(mig));
-ok('Timba (asistente, ventas y agente del dueño) conoce la promo y sus fechas',
-   ['asistente.js', 'ventas.js', 'index.js'].every(f => /PROMOCIÓN DE FIN DE AÑO[\s\S]{0,400}45 días calendario[\s\S]{0,700}15 de enero[\s\S]{0,200}14 de febrero/.test(leer('../../tumbao-caja/src/' + f))));
+ok('Timba (asistente, ventas y agente del dueño) ya no ofrece 45 días, pero respeta los de quien compró en la promo',
+   ['asistente.js', 'ventas.js', 'index.js'].every(f => /comprada desde el 1 de enero de 2027 dura 30 días[\s\S]{0,200}45 días calendario[\s\S]{0,200}15 de enero[\s\S]{0,100}14 de febrero/.test(leer('../../tumbao-caja/src/' + f))));
 ok('/admin: la tiquetera apuntada a mano nace con 45 días durante la promo', /tiq-vigencia"\)\.value="45"/.test(adm) && /"2026-11-24"/.test(adm));
 {
   const m16 = leer('../supabase/migrations/0216_constancia_solo_hasta_el_30_de_noviembre.sql').replace(/--.*$/gm, '');

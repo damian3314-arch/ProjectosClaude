@@ -22,7 +22,7 @@ ok('el bloque de la franja ya no está en la página', !/id="franja"/.test(html)
 ok('no promete rebajas, regalos ni sorpresas', !/(descuento|rebaja|regalo|gratis|sorpresa|disfraz|2x1)/i.test(franja));
 
 titulo('2. Timba');
-ok('Halloween terminó: Timba ya no habla de la temporada (pasó a Navidad)', [INSTRUCCIONES_VENTAS, INSTRUCCIONES_ASISTENTE].every(t => !/TEMPORADA DE HALLOWEEN/.test(t) && /TEMPORADA DE NAVIDAD/.test(t)));
+ok('Halloween terminó: Timba ya no habla de la temporada (y Navidad tampoco: ya es enero)', [INSTRUCCIONES_VENTAS, INSTRUCCIONES_ASISTENTE].every(t => !/TEMPORADA DE HALLOWEEN/.test(t) && !/TEMPORADA DE NAVIDAD/.test(t) && /ENERO \(empezar el año bailando\)/.test(t)));
 
 titulo('4. La página navideña')
 for (const [n, h] of [['index', html], ['mensualidad', mens]]) {

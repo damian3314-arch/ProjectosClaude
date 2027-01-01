@@ -31,7 +31,7 @@ ok('el movimiento respeta a quien pide menos movimiento', /prefers-reduced-motio
 titulo('2. Timba');
 for (const [n, t] of [['ventas', INSTRUCCIONES_VENTAS], ['asistente', INSTRUCCIONES_ASISTENTE]]) {
   ok(`${n}: conoce el premio por constancia: 1 con la de 4 y 2 con la de 8, solo tiquetera`, /PREMIAMOS LA CONSTANCIA/.test(t) && /UNA clase con la tiquetera de 4/.test(t) && /DOS clases con la de 8/.test(t) && /Es solo para tiquetera/.test(t));
-  ok(`${n}: no inventa descuentos ni otras promociones`, /NO prometas nada distinto/.test(t) && /Sin descuentos ni promociones de Navidad/.test(t));
+  ok(`${n}: no inventa descuentos ni otras promociones`, /NO prometas nada distinto/.test(t) && /Sin descuentos ni ofertas: lo único que se ofrece son los planes de siempre/.test(t));
 }
 
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);

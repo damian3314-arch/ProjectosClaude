@@ -21,13 +21,6 @@
   window.TUMBAO_ANIO = { hoy: hoy, a27: a27, fiesta: fiesta && portada };
   var tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.content = fiesta && portada ? '#1D0B33' : a27 ? '#FBFAF8' : tc.content;
-  // Los valores escritos en la página son solo respaldo mientras responde el sistema: en 2027 el respaldo también es el de 2027.
-  if (hoy >= '2027-01-01') document.addEventListener('DOMContentLoaded', function () {
-    ['#monto', '#precio', '#pago-monto'].forEach(function (q) {
-      var e = document.querySelector(q), t = e && e.textContent.trim();
-      if (t === '$125.000') e.textContent = '$138.000'; else if (t === '$15.000') e.textContent = '$16.000';
-    });
-  });
   if (!(fiesta && portada)) return;
 
   var MEDIANOCHE = Date.parse('2027-01-01T00:00:00-05:00');

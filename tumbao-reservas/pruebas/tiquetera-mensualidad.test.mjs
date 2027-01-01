@@ -135,7 +135,7 @@ titulo('1. Las tres tarjetas de entrada');
   ok('y dice los 30 días, sin tener que buscarlo',
      /30 días/i.test(texto4), texto4.replace(/\n/g, ' '));
   ok('trae el ahorro real contra clase suelta',
-     /ahorras \$8\.000/i.test(texto4), texto4.replace(/\n/g, ' '));
+     /ahorras \$12\.000/i.test(texto4), texto4.replace(/\n/g, ' '));
 
   const texto8 = await verPase(p, '8');
   ok('la de 8 también avisa la vigencia', /30 días/i.test(texto8));

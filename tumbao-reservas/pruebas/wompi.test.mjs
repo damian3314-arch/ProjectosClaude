@@ -230,7 +230,7 @@ titulo('5. La mensualidad sube a $140.000 el 1 de enero de 2027 (0229)');
   ok('el asistente conoce el valor de 2027 y puede decirlo (0229, ajustado en 0232 por orden de la dueña del 12 dic)', /'mensualidad_desde_2027_cop', 140000/.test(m) && /< date '2027-01-01'/.test(m));
   ok('precios_oficiales no la puede llamar el público', /revoke all on function public\.precios_oficiales\(\) from public, anon, authenticated/.test(m));
   const w = leer('../../tumbao-caja/src/index.js');
-  ok('el asistente NO anuncia cifras de 2027 ni subidas (asusta); solo dice «atrapa la tarifa 2026» y, si le preguntan por enero, no da cifras (dice que rige la tarifa vigente en ese momento); no inventa precio de la clase suelta', /NO menciones por tu cuenta ningún valor de 2027 ni que la mensualidad vaya a subir/.test(w) && /si te preguntan cuánto vale en enero, no des cifras/.test(w) && !/será \$140\.000/.test(w) && /NO menciones ni insinúes un precio nuevo de la clase suelta/.test(w));
+  ok('desde el 1 de enero de 2027 el asistente del dueño da la tarifa nueva ($138.000 y $16.000) y ya no ofrece la de 2026', /desde el 1 de enero de 2027, \$138\.000 al mes/.test(w) && /La clase suelta vale \$16\.000 desde el 1 de enero de 2027/.test(w) && !/puedes atrapar la tarifa 2026/.test(w));
 }
 
 titulo('6. Lo que ve el cliente: tarifa 2026 y precio de enero, con calidez');
