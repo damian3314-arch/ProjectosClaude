@@ -28,7 +28,7 @@ Una por día. Cada video deja un espacio vacío al final, entre el título y los
 | Lunes 4 de enero, 6 pm | `historia-video-2-que-te-frena.mp4` | Encuesta: «No me queda tiempo» / «No sé bailar» / «Me da pena» / «Nada, ya voy» |
 | Martes 5 de enero, 6 pm | `historia-video-3-uno-dos-tres.mp4` | Enlace a tumbaobaila.com, con el texto «Quiero mi hora» |
 
-La música es propia: no hay que agregarle canción de Instagram ni pedir permisos.
+La música ya va en el video («Brass Heat», hecha en ElevenLabs): no hay que agregarle canción de Instagram.
 
 Las `historia-1`, `2` y `3` en imagen quedan de repuesto.
 
