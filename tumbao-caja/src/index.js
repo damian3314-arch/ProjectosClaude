@@ -427,6 +427,9 @@ const ADMIN = {
   // 0190 · La meta del mes (cuánto falta por vender), quién ya tiene plan (fuera del ranking) y cambiar la meta.
   'meta-mes': { fn: 'admin_meta_mes', args: () => ({}) },
   gerencia: { fn: 'admin_gerencia', args: () => ({}) },
+  // 0294 · marcar como hecho (o devolver) un paso del plan anual.
+  'plan-marcar': { fn: 'admin_plan_marcar',
+                args: (b) => (Number.isInteger(+b.id) && +b.id > 0 ? { p_id: +b.id, p_hecho: b.hecho !== false } : { _error: 'PASO' }) },
   // 2 nov: el Worker de opiniones le pregunta a este quién es el dueño de un token del panel (solo rol), para abrir la sección «Opina».
   'quien-soy': { fn: 'admin_quien_soy', args: () => ({}) },
   'planes-vigentes': { fn: 'admin_telefonos_con_plan', args: () => ({}) },
@@ -3314,6 +3317,23 @@ function esLunesBogota() {
     .format(new Date()) === 'Mon';
 }
 
+/* Gerencia (0294): a lo que cuentan por WhatsApp se le suma lo que escriben en Opina. Sin nombres ni celulares:
+ * lo que importa es qué dicen. Si Opina no contesta, queda lo de WhatsApp. */
+export async function sumarOpina(env, voz) {
+  const v = { para_mejorar: [], elogios: 0, elogio: null, ...(voz || {}) };
+  v.para_mejorar = v.para_mejorar.map((x) => ({ ...x, de: 'Timba' }));
+  try {
+    if (!env.OPINA) return v;
+    const d = await (await env.OPINA.fetch('https://interno.tumbao/interno/semana?dias=60')).json();
+    const l = d && d.ok ? d.conversaciones : [];
+    const util = l.filter((x) => x.resumen && ['queja', 'sugerencia', 'mixto', 'mixta'].includes(x.tipo));
+    v.para_mejorar = [...v.para_mejorar, ...util.map((x) => ({ texto: String(x.resumen).slice(0, 320), cuando: x.cuando || null, urgente: !!x.urgente, de: 'Opina' }))]
+      .sort((a, b) => (b.urgente - a.urgente) || String(b.cuando || '').localeCompare(String(a.cuando || ''))).slice(0, 6);
+    v.elogios += l.filter((x) => x.tipo === 'elogio').length;
+  } catch (e) { console.log('opina gerencia', e && e.message); }
+  return v;
+}
+
 async function vozDeLaSemana(env) {
   const voz = { opina: null, whatsapp: null };
   try {
@@ -5176,6 +5196,7 @@ export default {
           await soltarVencidos(env);
         }
         r = await rpc(env, cual.fn, { p_token: token, ...args });
+        if (cual.fn === 'admin_gerencia' && r && r.ok && r.radar) r.radar.voz = await sumarOpina(env, r.radar.voz);
 
       // Lo que ve el panel: la lista de espera y quién dijo que ya pagó.
       // Sin esto los datos que recoge la página no llegarían a nadie, que

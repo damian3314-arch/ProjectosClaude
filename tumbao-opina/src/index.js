@@ -1564,8 +1564,10 @@ export default {
        * este hostname solo puede venir del binding. Solo lee: no marca
        * en_hoja, el correo de n8n sigue igual mientras exista. */
       if (ruta === '/interno/semana' && url.hostname === 'interno.tumbao') {
-        await completarAbandonadas(env, 8);
-        const desde = new Date(Date.now() - 7 * 86400000).toISOString();
+        // 1 ene 2027: Gerencia pide más días (?dias=60) y solo lee: sin dias sigue siendo el reporte del lunes.
+        const dias = Math.min(90, Math.max(0, Math.trunc(Number(url.searchParams.get('dias')) || 0)));
+        if (!dias) await completarAbandonadas(env, 8);
+        const desde = new Date(Date.now() - (dias || 7) * 86400000).toISOString();
         const { results } = await env.DB.prepare(
           `select nombre, tipo, resumen, urgente, motivo_urgente, empezada_at
              from conversaciones
@@ -1579,6 +1581,7 @@ export default {
             nombre: String(r.nombre || '').trim().split(/\s+/)[0] || null,
             tipo: r.tipo, resumen: r.resumen,
             urgente: !!r.urgente, motivo_urgente: r.motivo_urgente || null,
+            cuando: String(r.empezada_at || '').slice(0, 10),
           })),
         });
       }

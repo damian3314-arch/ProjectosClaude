@@ -28,9 +28,22 @@ const G = {
   plata: { sin_deposito: { n: 11, cop: 576000 }, sin_dueno: { n: 1, cop: 125000 } },
   proximas: [clase('2027-01-06', '07:00', 21, 1, 13), clase('2027-01-06', '18:00', 16, 16, 18), clase('2027-01-09', '08:00', 34, 0, 0)],
   acciones: [['2 reservas sin pagar o por validar', 'pendientes', 'Ir a Por validar'], ['6 mensualidades pagadas sin procesar', 'mensualidad', 'Ir a Mensualidad'],
-    ['Confirma $576.000 en el banco', 'caja', 'Ir a Caja'], ['El horario de 7:00 am va flojo', 'gerencia-retencion', 'Ver a quién escribir']]
+    ['Confirma $576.000 en el banco', 'caja', 'Ir a Caja']]
     .map(([titulo, destino, boton]) => ({ titulo, destino, boton, detalle: 'Detalle de la tarea, en una o dos líneas para saber qué hacer.' })),
-  acciones_total: 4,
+  acciones_total: 3,
+  radar: {
+    plan: { mes: '2027-01', campana: 'Volver a bailar', que: 'Reto de 21 días y tres tribus piloto que bailan en el mismo horario.', numero: '45 mensualidades', meta: 45, van: 0,
+      pasos: [{ id: 1, fecha: '2027-01-08', quien: 'Damián', tarde: false, texto: 'Decidir si va el Reto de 21 días y qué gana quien trae a una amiga' }, { id: 2, fecha: '2027-01-08', quien: 'Tania', tarde: true, texto: 'Elegir a las capitanas de las tres tribus piloto' },
+        { id: 3, fecha: '2027-01-12', quien: 'Tania', tarde: false, texto: 'Arranca el Reto de 21 días (el lunes 11 es festivo)' }], hechos: [], sigue: { mes: '2027-02', campana: 'Camiseta Tumbao' } },
+    observaciones: [['3 de cada 10 personas nuevas volvieron en 14 días', '30 de 93 que vinieron por primera vez en los últimos dos meses. La meta es 45 %.', 'Que el profe pregunte quién viene por primera vez y las ubique donde vean bien.'],
+      ['3 personas nuevas pidieron lo mismo: ir más despacio', 'Se pierden cuando el paso cambia de repente. Lo dijeron en la encuesta después de su primera clase.', 'Un bloque para principiantes al empezar, o una clase básica al mes.'],
+      ['De 46 con mensualidad, 17 no tienen ninguna asistencia marcada', 'En los últimos 30 días. Hoy solo se marca a quien llega con reserva, y la mensualidad no reserva.', 'Marcarlas al llegar. Es la única forma de ver quién afloja antes de que se vaya.'],
+      ['El lunes 11 es festivo', 'Ese día no hay clases.', 'Avisarlo en clase la semana antes y proponer otro horario esa semana.']].map(([titulo, dato, idea]) => ({ tipo: 'x', titulo, dato, idea })),
+    voz: { elogios: 28, elogio: 'Le encantó la alegría y el ambiente cálido de la clase.', para_mejorar: [{ texto: 'Sugiere mostrar los movimientos <b>más despacio</b>.', cuando: '2026-12-21', urgente: false, de: 'Timba' }, { texto: 'Pide más ventilación en la clase de las 7.', cuando: '2026-12-10', urgente: true, de: 'Opina' }] },
+    fechas: [{ fecha: '2027-01-06', nombre: 'Regreso a clases', idea: 'La primera canción del año la escogen ellas: una votación rápida al llegar.', dias: 5 }, { fecha: '2027-02-06', nombre: 'Sábado de Carnaval de Barranquilla', idea: 'Clase de cumbia, mapalé y champeta. Que vengan con flores o antifaz.', dias: 36 }],
+    celebrar: [{ clase: 30, nombre: 'Persona Prueba' }],
+    ideas: [{ titulo: 'Clases con tema', que_pasa: 'Una hora de un solo artista o de los 2000 está llenando listas de espera en otros estudios.', en_tumbao: 'Un sábado al mes con tema.', fuente: 'Inspire360', url: 'https://www.inspire360.com/blog/' }, { titulo: 'Mala', que_pasa: 'x', en_tumbao: 'y', fuente: 'z', url: 'javascript:alert(1)' }],
+  },
 };
 const srv = createServer(async (q, s) => {
   try { const u = q.url.split('?')[0]; const f = RAIZ + (u === '/' ? 'admin.html' : u.slice(1)); const c = await readFile(f);
@@ -44,6 +57,7 @@ async function abrir(g, ancho = 390, rol = 'propietario') {
   const json = (o) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
   await p.route('**/api/**', r => { p.pedidas.push(r.request().url().split('/api/admin/')[1]); r.fulfill(json({ ok: true, dias: [], reservas: [], pagos_libres: [], movimientos: [], resumen_conceptos: [], salidas: [], solas: [], cuantas: 0 })); });
   await p.route('**/api/admin/gerencia', r => { p.pedidas.push('gerencia'); r.fulfill(json(g)); });
+  await p.route('**/api/admin/plan-marcar', r => { p.marcado = r.request().postDataJSON(); r.fulfill(json({ ok: true })); });
   await p.addInitScript((rl) => localStorage.setItem('tumbao_admin_token', JSON.stringify({ token: 'x', rol: rl, nombre: 'Prueba' })), rol);
   await p.goto('http://localhost:8147/', { waitUntil: 'load' }); await p.waitForTimeout(900);
   return p;
@@ -52,21 +66,27 @@ const txt = async (p, s) => (await p.locator(s).innerText()).replace(/\s+/g, ' '
 for (const ancho of [360, 1280]) {
   const p = await abrir(G, ancho);
   if (process.env.CAPTURAS) await p.screenshot({ path: `${process.env.CAPTURAS}/gerencia-${ancho}.png`, fullPage: true });
-  ok(`${ancho}: el dueño arranca en Gerencia y lo primero es qué hacer hoy`, await p.evaluate(() => document.querySelector('#ger-grid').firstElementChild.id) === 'ger-hoy');
-  ok(`${ancho}: salen todas las tareas, no solo tres`, await p.locator('#ger-hoy .ger-tareas li').count() === 4);
+  ok(`${ancho}: el dueño arranca en Gerencia y lo primero es el siguiente paso del plan`, await p.evaluate(() => document.querySelector('#ger-grid').firstElementChild.id) === 'ger-plan');
+  const pl = await txt(p, '#ger-plan');
+  ok(`${ancho}: el plan dice campaña, número, paso, fecha y quién`, /Enero/.test(pl) && /Volver a bailar/.test(pl) && /0 de 45 mensualidades/.test(pl) && /El siguiente paso 8 ene\.? Decidir si va el Reto/.test(pl) && /ya pasó la fecha/.test(pl) && /En febrero viene: Camiseta Tumbao/.test(pl), pl);
+  ok(`${ancho}: el panel no manda a escribirle a nadie ni lista a quién contactar`, await p.evaluate(() => !document.querySelector('#ger-grid a[href*="wa.me"]') && !/escr[ií]b(e|ele|eles|ir)\b|enfri/i.test(document.querySelector('#ger-grid').innerText)) && !/Persona (Cero|Uno|Dos)/.test(await txt(p, '#ger-grid')));
+  ok(`${ancho}: lo que se escapa trae el dato y qué hacer en el estudio`, await p.locator('#ger-ojo article').count() === 4 && /30 de 93/.test(await txt(p, '#ger-ojo')));
+  const vz = await txt(p, '#ger-voz');
+  ok(`${ancho}: los comentarios de Timba y de Opina se ven, sin HTML`, /por Timba/.test(vz) && /Urgente · .*por Opina/.test(vz) && /28 personas contaron/.test(vz) && await p.locator('#ger-voz p b').count() === 0, vz);
+  ok(`${ancho}: fechas para una clase especial y a quién celebrar`, /6 feb\.? Sábado de Carnaval/.test(await txt(p, '#ger-fechas')) && /clase número 30/.test(await txt(p, '#ger-celebrar')));
+  ok(`${ancho}: las ideas citan la fuente y solo enlazan https`, await p.locator('#ger-ideas a').count() === 1);
   ok(`${ancho}: nada se sale de la pantalla`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const v = await txt(p, '#ger-ventas');
   ok(`${ancho}: antes del primer día de clase no dice que va atrás`, /Arranca el mes/.test(v) && !/atrás|deberías/.test(v), v);
   ok(`${ancho}: la ruta a la meta dice cuánto falta de cada cosa`, /Mensualidades 0 de 70 · faltan 70/.test(v) && /Clases sueltas 0 de 300/.test(v) && /Tiqueteras 0 de 22/.test(v), v);
-  const r = await txt(p, '#ger-retencion');
-  ok(`${ancho}: a quien vence se le ve el aviso de Timba`, /Sin aviso de Timba/.test(r) && /Pidió no recibir mensajes/.test(r) && /lo leyó/.test(r) && /no le llegó/.test(r), r);
-  ok(`${ancho}: la renovación dice de cuántas personas sale`, /23 %/.test(r) && /De 26 personas .* 6 siguen/.test(r), r);
-  ok(`${ancho}: los nombres no se interpretan como HTML`, await p.locator('#ger-retencion .q b b').count() === 0);
+  ok(`${ancho}: la renovación y los cupos siguen a la vista`, /23 % renovó/.test(await txt(p, '#ger-cupos')) && /43 cupos por vender/.test(await txt(p, '#ger-cupos')));
   const c = await txt(p, '#ger-proximas');
   ok(`${ancho}: próximas clases con día, hora y puestos`, /miércoles,? 6 · 7:00 am 20 libres/.test(c) && /Llena/.test(c) && /1 reserva de 21 · además 13 de mensualidad/.test(c), c);
   const d = await txt(p, '#ger-plata');
   ok(`${ancho}: la plata anotada sin ver en el banco no cuenta como ingreso`, /\$576\.000 11 pagos anotados .* No cuentan como ingreso/.test(d) && /\$125\.000 1 depósito que llegó/.test(d), d);
-  ok(`${ancho}: los botones de tareas se pueden tocar (44 px)`, await p.evaluate(() => [...document.querySelectorAll('#ger-hoy .btn')].every(x => x.getBoundingClientRect().height >= 43.5)));
+  ok(`${ancho}: los botones de tareas se pueden tocar (44 px)`, await p.evaluate(() => [...document.querySelectorAll('#ger-hoy .btn, #ger-plan .btn')].every(x => x.getBoundingClientRect().height >= 43.5)));
+  await p.click('#ger-plan .sig .btn'); await p.waitForTimeout(250);
+  ok(`${ancho}: «Hecho» marca ese paso y vuelve a leer`, p.marcado && p.marcado.id === 1 && p.marcado.hecho === true && p.pedidas.filter(x => x === 'gerencia').length >= 2, JSON.stringify(p.marcado));
   await p.click('#ger-hoy [data-ger-ir="caja"]'); await p.waitForTimeout(200);
   ok(`${ancho}: el botón de la tarea lleva a donde se hace`, await p.locator('#p-caja').evaluate(x => x.classList.contains('on')));
   ok(`${ancho}: sin errores de JS`, p.errs.length === 0, p.errs.join(' | '));
@@ -76,7 +96,7 @@ for (const ancho of [360, 1280]) {
   const p = await abrir({ ...G, ventas: { ...G.ventas, vendido_cop: 2000000, pct: 13, pct_esperado: 40, ritmo_cop_dia: 250000, proyeccion_cop: 5250000 } });
   ok('con días de clase ya pasados sí avisa el atraso y la proyección', /Muy atrás/.test(await txt(p, '#ger-ventas')) && /cierras el mes en \$5\.250\.000/.test(await txt(p, '#ger-ventas')));
   await p.close();
-  const { ruta, proximas, plata, renovacion, ...viejo } = G;
+  const { ruta, proximas, plata, renovacion, radar, ...viejo } = G;
   const q = await abrir(viejo);
   ok('si la base aún responde como antes, la pantalla no se rompe', q.errs.length === 0 && await q.locator('#ger-ventas').isVisible(), q.errs.join());
   await q.close();
@@ -86,5 +106,7 @@ for (const ancho of [360, 1280]) {
 }
 const sql = readFileSync(new URL('../supabase/migrations/0293_gerencia_para_gestionar.sql', import.meta.url), 'utf8');
 ok('0293: sin borrar datos y cerrada al público', !/\b(delete from|drop |truncate)/i.test(sql) && /revoke all on function public\.gerencia_extra\(\) from public, anon, authenticated/.test(sql));
+const s94 = readFileSync(new URL('../supabase/migrations/0294_radar_del_estudio.sql', import.meta.url), 'utf8');
+ok('0294: sin borrar datos, tablas con RLS y funciones cerradas', !/\b(delete from|drop |truncate)/i.test(s94) && (s94.match(/enable row level security/g) || []).length === 4 && /revoke all on function public\.radar_estudio\(\)/.test(s94) && /revoke all on function public\.admin_plan_marcar/.test(s94));
 await b.close(); srv.close();
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien'); process.exit(fallos ? 1 : 0);
