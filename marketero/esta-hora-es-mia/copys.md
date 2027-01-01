@@ -18,13 +18,20 @@ Aparta la tuya en tumbaobaila.com
 
 *(Después del 6 de enero, quita la frase «Volvemos el miércoles 6 de enero».)*
 
-## Historias (en orden, el mismo día)
+## Historias en video (con música, listas para subir)
 
-1. **historia-1** · ¿En qué parte de tu día estás tú? Sin sticker.
-2. **historia-2** · ¿Qué te frena para venir a bailar? Sticker de **encuesta** en el espacio vacío: «No me queda tiempo» / «No sé bailar» / «Me da pena» / «Nada, ya voy».
-3. **historia-3** · Esta hora es mía. Sticker de **enlace** en el espacio vacío: tumbaobaila.com, con el texto «Quiero mi hora».
+Una por día. Cada video deja un espacio vacío al final, entre el título y los bailarines, para el sticker.
 
-## Cuándo subirlas
+| Día | Archivo | Sticker |
+|---|---|---|
+| Domingo 3 de enero, 7 pm | `historia-video-1-todo-el-dia.mp4` | Enlace a tumbaobaila.com, con el texto «Quiero mi hora» |
+| Lunes 4 de enero, 6 pm | `historia-video-2-que-te-frena.mp4` | Encuesta: «No me queda tiempo» / «No sé bailar» / «Me da pena» / «Nada, ya voy» |
+| Martes 5 de enero, 6 pm | `historia-video-3-uno-dos-tres.mp4` | Enlace a tumbaobaila.com, con el texto «Quiero mi hora» |
 
-- Carrusel: lunes 4 de enero, 7 pm.
-- Historias: martes 5 de enero, 6 pm, la víspera del regreso.
+La música es propia: no hay que agregarle canción de Instagram ni pedir permisos.
+
+Las `historia-1`, `2` y `3` en imagen quedan de repuesto.
+
+## Cuándo subir el carrusel
+
+Lunes 4 de enero, 7 pm.

@@ -1,3 +1,4 @@
+// Versión anterior (barras). El carrusel y las historias vigentes salen de tumbao-videos/esta-hora-es-mia: correr esto pisa el carrusel.
 // «Esta hora es mía» (ene 2027): carrusel 1080x1350 e historias 1080x1920. Uso: node marketero/esta-hora-es-mia/generar.cjs
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const DOCS = path.resolve(__dirname, '../../docs');
