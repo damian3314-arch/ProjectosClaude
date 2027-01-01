@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu 2027 en clases · Tumbao</title>
-<meta name="description" content="Calcula cuántas clases de baile llevas cuando llegue 2027 y cuánto ahorras con tu plan. Mensualidad o tiquetera de 8 en Tumbao, Barrancabermeja.">
+<meta name="description" content="Calcula cuántas clases de baile llevas cuando llegue 2027 y cuánto ahorras con tu plan. Mensualidad o tiquetera de 9 en Tumbao, Barrancabermeja.">
 <meta name="theme-color" content="#0b0710">
 <link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="¿Con cuántas clases llegas a 2027? · Tumbao">
@@ -87,6 +87,8 @@
   .plan .a small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--tx-2)}
   .plan .a b{display:block;font-size:1.7rem;line-height:1.05;letter-spacing:-.04em}
   .plan .a span{font-size:.9rem;color:var(--tx-2)}
+  .plan .a #t-diez{display:block;margin-top:.25rem}
+  .plan.t{padding-top:3.2rem}
   .plan .p{text-align:right}
   .plan .p b{display:block;font-size:1.6rem;letter-spacing:-.03em}
   .plan .p i{font-style:normal;display:inline-block;margin-top:.3rem;padding:.2rem .6rem;border-radius:99px;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.12)}
@@ -140,7 +142,7 @@
   <section class="mia" id="mia" hidden aria-labelledby="t-mia">
     <h2 id="t-mia">Todo el día es para los demás. Una hora, para ti.</h2>
     <dl>
-      <div><dt>«No me queda tiempo»</dt><dd>Tres ratos a la semana. Si un día no puedes, vienes al siguiente.</dd></div>
+      <div><dt>«No me queda tiempo»</dt><dd>Dos o tres ratos a la semana. Si un día no puedes, vienes al siguiente.</dd></div>
       <div><dt>«Yo no sé bailar»</dt><dd>Dile al profe que es tu primera vez y ve a tu ritmo.</dd></div>
       <div><dt>«Siempre empiezo y lo dejo»</dt><dd>Una semana floja no te saca: sigues donde ibas.</dd></div>
     </dl>
@@ -177,10 +179,10 @@
       <span class="a"><small>MENSUALIDAD</small><b>Todo el mes</b><span id="m-xc">≈ $5.000 por clase</span></span>
       <span class="p"><b id="m-precio">$125.000</b><i id="m-cupos">cupos limitados</i></span>
     </a>
-    <a class="plan t" href="mensualidad.html?pase=8" data-ir="8">
+    <a class="plan t" href="mensualidad.html?pase=9" data-ir="9">
       <span class="sello">Mejor precio</span>
-      <span class="a"><small>TIQUETERA</small><b>8 clases</b><span id="t-xc">$12.000 por clase</span></span>
-      <span class="p"><b id="t-precio">$96.000</b><i id="t-dias">30 días</i></span>
+      <span class="a"><small>TIQUETERA</small><b>9 clases</b><span id="t-xc">$13.000 por clase</span><span id="t-diez">Completa las 9 y nosotros ponemos la 10</span></span>
+      <span class="p"><b id="t-precio">$117.000</b><i id="t-dias">30 días</i></span>
     </a>
   </section>
 
@@ -195,7 +197,7 @@
 </div>
 
 <div class="barra" id="barra" aria-hidden="true">
-  <div class="t" id="barra-t">Tu 2027 en clases<small>Mensualidad o tiquetera de 8</small></div>
+  <div class="t" id="barra-t">Tu 2027 en clases<small>Mensualidad o tiquetera de 9</small></div>
   <a class="btn" id="barra-ir" href="#sim">Calcular</a>
 </div>
 
@@ -208,7 +210,7 @@
   var pesos = function(n){ return '$' + Math.round(n).toLocaleString('es-CO'); };
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var precio = { m: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 138000 : 125000), t8: 96000 };   // solo respaldo para la cuenta; lo que se muestra sale del sistema
+  var precio = { m: (Date.now() >= Date.parse('2027-01-01T00:00:00-05:00') ? 138000 : 125000), t9: 117000 };   // solo respaldo para la cuenta; lo que se muestra sale del sistema
   var dias = 0, veces = 3;
   var refR = new URLSearchParams(location.search).get('r');
   var enl = function(u){ return /^\d{1,9}$/.test(refR || '') ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + refR : u; };
@@ -217,7 +219,7 @@
   var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
   dias = Math.round((Date.parse('2027-01-01T12:00:00-05:00') - Date.parse(hoy + 'T12:00:00-05:00')) / 86400000);
   if (dias < 1) dias = 0;
-  /* Ya empezó el año: la cuenta regresiva pasa a ser «Esta hora es mía», 12 clases en 30 días (sin premios ni promociones). */
+  /* Ya empezó el año: la cuenta regresiva pasa a ser «Esta hora es mía», 10 clases en 30 días; con la tiquetera de 9, la clase 10 la pone Tumbao. */
   var reto = hoy >= '2027-01-01';
   if (!reto) $('#t-dias').textContent = '45 días';   // promo de fin de año: compras hasta el 31 de diciembre
   if (reto) {
@@ -249,7 +251,7 @@
   var eq = $('#eq');
   for (var i = 0; i < 30; i++) { var b = document.createElement('i'); b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's'; b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's'; eq.appendChild(b); }
   $('#dias-n').textContent = '0';
-  cuenta($('#dias-n'), reto ? 12 : dias, 1100);
+  cuenta($('#dias-n'), reto ? 10 : dias, 1100);
   if (dias === 1 && !reto) $('#dias-t').textContent = 'día para 2027';
 
   /* botones de veces por semana */
@@ -270,22 +272,22 @@
     p.innerHTML = html;
 
     var mes = veces * SEMANAS_MES;              // clases al mes
-    var tiq = veces <= 2;                       // 2 por semana: la tiquetera de 8 le cuadra al mes; de 3 en adelante, la mensualidad
-    var porClase = tiq ? precio.t8 / 8 : precio.m / mes;
-    var ahorro = tiq ? Math.max(8 * SUELTA - precio.t8, 0) : Math.max(mes * SUELTA - precio.m, 0);
+    var tiq = veces <= 2;                       // 2 por semana: la tiquetera de 9 le cuadra al mes; de 3 en adelante, la mensualidad
+    var porClase = tiq ? precio.t9 / 9 : precio.m / mes;
+    var ahorro = tiq ? Math.max(9 * SUELTA - precio.t9, 0) : Math.max(mes * SUELTA - precio.m, 0);
     $('#s-clase').textContent = '≈ ' + pesos(Math.round(porClase / 100) * 100);
     $('#s-ahorro').textContent = ahorro > 0 ? '≈ ' + pesos(Math.round(ahorro / 1000) * 1000) : '—';
 
-    $('#plan-chip').textContent = 'Tu plan: ' + (tiq ? 'Tiquetera de 8' : 'Mensualidad');
+    $('#plan-chip').textContent = 'Tu plan: ' + (tiq ? 'Tiquetera de 9' : 'Mensualidad');
     var cta = $('#plan-cta');
-    cta.href = enl('mensualidad.html?pase=' + (tiq ? '8' : 'mensualidad'));
-    cta.textContent = tiq ? 'Quiero mi tiquetera de 8 →' : 'Quiero mi mensualidad →';
+    cta.href = enl('mensualidad.html?pase=' + (tiq ? '9' : 'mensualidad'));
+    cta.textContent = tiq ? 'Quiero mi tiquetera de 9 →' : 'Quiero mi mensualidad →';
     cta.className = 'btn' + (tiq ? ' rosa' : '');
     var otro = $('#plan-otro');
     otro.hidden = false;
-    otro.href = enl('mensualidad.html?pase=' + (tiq ? 'mensualidad' : '8'));
-    otro.innerHTML = tiq ? 'o la <b>mensualidad</b>, todo el mes' : 'o la <b>tiquetera de 8</b>, sin horario fijo';
-    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 8' : 'Mensualidad') + '<small>' + (reto ? clases + ' clases en tus 30 días' : pesos(tiq ? precio.t8 : precio.m) + ' · ' + clases + ' clases a 2027') + '</small>';
+    otro.href = enl('mensualidad.html?pase=' + (tiq ? 'mensualidad' : '9'));
+    otro.innerHTML = tiq ? 'o la <b>mensualidad</b>, todo el mes' : 'o la <b>tiquetera de 9</b>, sin horario fijo';
+    $('#barra-t').innerHTML = (tiq ? 'Tiquetera de 9' : 'Mensualidad') + '<small>' + (reto ? clases + ' clases en tus 30 días' : pesos(tiq ? precio.t9 : precio.m) + ' · ' + clases + ' clases a 2027') + '</small>';
     $('#barra-ir').textContent = 'Lo quiero';
     $('#barra-ir').href = cta.href;
   }
@@ -336,7 +338,7 @@
   fetch(API_T + '/paquetes').then(function(r){ return r.json(); }).then(function(d){
     if (!d || !d.ok) return;
     (d.paquetes || []).forEach(function(p){
-      if (Number(p.clases) === 8 && Number(p.precio_cop) > 0) { precio.t8 = Number(p.precio_cop); $('#t-precio').textContent = pesos(precio.t8); $('#t-xc').textContent = pesos(precio.t8 / 8) + ' por clase'; }
+      if (Number(p.clases) === 9 && Number(p.precio_cop) > 0) { precio.t9 = Number(p.precio_cop); $('#t-precio').textContent = pesos(precio.t9); $('#t-xc').textContent = pesos(precio.t9 / 9) + ' por clase'; }
     });
     pintar(false);
   }).catch(function(){});

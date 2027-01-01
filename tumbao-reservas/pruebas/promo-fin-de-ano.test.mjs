@@ -36,9 +36,9 @@ ok('/admin: la tiquetera apuntada a mano nace con 45 días durante la promo', /t
 {
   const m16 = leer('../supabase/migrations/0216_constancia_solo_hasta_el_30_de_noviembre.sql').replace(/--.*$/gm, '');
   ok('la clase adicional por constancia solo cuenta para tiqueteras pagadas hasta el 30 de noviembre (las ya compradas la conservan)',
-     /pase_constancia_hasta', '2026-11-30'/.test(m16) && /coalesce\(t\.pagado_en, t\.creada_en\)/.test(m16) && /CAMPANA: \{ activa: true, desde: '2026-11-01', hasta: '2026-11-30' \}/.test(men));
-  ok('Timba no ofrece la constancia en compras nuevas desde el 1 de diciembre',
-     ['asistente.js', 'ventas.js'].every(f => /SOLO PARA TIQUETERAS COMPRADAS HASTA EL 30 DE NOVIEMBRE DE 2026/.test(leer('../../tumbao-caja/src/' + f))));
+     /pase_constancia_hasta', '2026-11-30'/.test(m16) && /coalesce\(t\.pagado_en, t\.creada_en\)/.test(m16));
+  ok('las tiqueteras compradas en diciembre no tienen clase adicional y Timba lo sabe',
+     ['asistente.js', 'ventas.js'].every(f => /compradas hasta el 30 de noviembre de 2026 conservan[^\n]*las compradas en diciembre no lo tienen/.test(leer('../../tumbao-caja/src/' + f))));
 }
 console.log(`\n${fallos ? '✗ ' + fallos + ' con problemas' : '✓ todo bien'}`);
 process.exit(fallos ? 1 : 0);

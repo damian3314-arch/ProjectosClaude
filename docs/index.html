@@ -3205,8 +3205,8 @@ const CONFIG = {
       txt:'Que este año te traiga salud, alegría y muchas ganas de bailar. Del <b>1 al 5 de enero</b> descansamos. <b>Volvemos el miércoles 6 de enero</b>.',
       chips:'<div class="t-chips"><span>Receso 1–5 ene</span><span class="v">Volvemos mié 6 ene</span></div>', extra:'' },
     mia: { ceja:'Enero en Tumbao', tit:'Esta hora <em>es mía</em>',
-      txt:'El día se te va en el trabajo, la casa y los demás. Recupera una hora para ti: <b>12 clases en 30 días</b>, tres por semana. No tienes que saber bailar.', chips:'',
-      extra:'<a class="t-btn" href="mensualidad.html?pase=mensualidad">Quiero mi hora</a><a class="t-btn sec" href="2027.html">Mira cómo funciona</a>' }
+      txt:'El día se te va en el trabajo, la casa y los demás. Recupera una hora para ti: <b>10 clases en 30 días</b>, dos o tres por semana. No tienes que saber bailar.', chips:'',
+      extra:'<a class="t-btn" href="mensualidad.html">Quiero mi hora</a><a class="t-btn sec" href="2027.html">Mira cómo funciona</a>' }
   };
   var pintar = function(){
   var c = t && C[t];
@@ -3231,7 +3231,7 @@ const CONFIG = {
   // El enlace discreto a /2027 cambia de frase cuando el año ya empezó.
   if (hoy >= '2027-01-01'){
     var a = document.querySelector('.reprog-link a[href="2027.html"]');
-    if (a) a.innerHTML = '<b>Esta hora es mía</b> · 12 clases en 30 días, mira cómo';
+    if (a) a.innerHTML = '<b>Esta hora es mía</b> · 10 clases en 30 días, mira cómo';
   }
 }catch(e){}})();
 </script>

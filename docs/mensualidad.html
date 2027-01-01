@@ -39,12 +39,12 @@ const CONFIG = {
   CLASES_MES_REF: 25,
   /* Premio por constancia (la dueña lo aprobó el 1 nov): quien cumple TODAS las clases de su tiquetera recibe clases
      más como premio. Solo tiquetera. Sin fecha de fin: `hasta` solo existe para apagarla a mano. */
-  CAMPANA: { activa: true, desde: '2026-11-01', hasta: '2026-11-30' },  // 24 nov (Damián): no convive con la promo de 45 días, que empieza el 1 de diciembre para esta oferta
-  // Clases adicionales al completar la tiquetera (Damián, 25 oct): 1 en la de 4 clases, 2 en la de 8. Aplica a todas, nuevas o viejas.
-  EXTRA: (clases) => (Number(clases) >= 8 ? 2 : 1),
+  CAMPANA: { activa: true, desde: '2027-01-01', hasta: '2099-12-31' },  // 1 ene 2027 (Damián): solo la tiquetera de 9; quien la completa recibe la clase 10 (migración 0297)
+  // Clases adicionales al completar la tiquetera: 1 en la de 9 y ninguna en la de 4.
+  EXTRA: (clases) => (Number(clases) === 9 ? 1 : 0),
   // Fotos de fondo de cada pase (opcional). Ruta dentro de docs/, p. ej. 'img/pase-4.jpg'. Vacío = arte gráfico.
-  // Ideal: fotos reales de la clase (4 personas bailando para la de 4, el grupo para la de 8, el salón lleno para la mensualidad).
-  FOTOS: { mensualidad: '', '4': 'img/pase-4.jpg', '8': 'img/pase-8.jpg' },
+  // Ideal: fotos reales de la clase (4 personas bailando para la de 4, el grupo para la de 9, el salón lleno para la mensualidad).
+  FOTOS: { mensualidad: '', '4': 'img/pase-4.jpg', '9': 'img/pase-8.jpg' },
   PAGO: {
     qr:      'img/qr-breb.png',
     llave:   '1096803067',
@@ -1040,7 +1040,7 @@ const CONFIG = {
   <section class="esp rv" id="esp-regalo" hidden>
     <p class="k">🎁 Regala Tumbao</p>
     <h3>Regala movimiento esta Navidad</h3>
-    <p>Compra una tiquetera de 4 u 8 clases para esa persona que quiere moverse más. Tú pagas y le mandas el código por WhatsApp: ella o él reserva cuando quiera, durante 30 días.</p>
+    <p>Compra una tiquetera de 4 o 9 clases para esa persona que quiere moverse más. Tú pagas y le mandas el código por WhatsApp: ella o él reserva cuando quiera, durante 30 días.</p>
     <button class="btn" type="button" id="btn-regalo">Regalar una tiquetera</button>
   </section>
   <div class="faq" id="faq"></div>
@@ -1305,7 +1305,7 @@ const CONFIG = {
     <p class="sub" id="tiq-sub2"></p>
     <div class="monto">
       <small>Tiquetera</small>
-      <b id="tiq-monto">$52.000</b>
+      <b id="tiq-monto">$56.000</b>
       <span class="ojo">Transfiere exactamente este valor</span>
     </div>
     <div id="tiq-pago-wompi" hidden></div>
@@ -1942,7 +1942,6 @@ const CONFIG = {
     const c = CONFIG.CAMPANA, h = hoyBogota();
     return !!(c && c.activa && h >= c.desde && h <= c.hasta);
   };
-  const extraTxt = (clases) => { const n = CONFIG.EXTRA(clases); return `${n} ${n === 1 ? 'clase más' : 'clases más'}`; };
 
   /* ═══ Navidad: «Regala Tumbao» ═══
      Aparece sola por fecha (hora de Bogotá). ?regala=1 la fuerza y =0 la quita. */
@@ -1988,7 +1987,7 @@ const CONFIG = {
       ].filter(Boolean),
       cta: `Quiero la mensualidad · ${pesos(valorCop)}`, foto: CONFIG.FOTOS.mensualidad,
     }];
-    // Orden (Damián, 25 oct): mensualidad, la de 8 clases y luego la de 4.
+    // Orden (Damián, 25 oct): mensualidad, la de 9 clases y luego la de 4.
     for (const p of [...tiqPaquetes].sort((a, b) => Number(b.clases) - Number(a.clases))) {
       const clases = Number(p.clases) || 0, precio = Number(p.precio_cop) || 0;
       const ahorro = Math.max(clases * CONFIG.PRECIO_SUELTA_REF - precio, 0);
@@ -2000,7 +1999,7 @@ const CONFIG = {
           'Úsala en <b>cualquier horario y los días que quieras</b>: reservas cada clase en la página con tu código.',
           `Tienes <b>${esc(String(p.vigencia_dias))} días</b> desde la compra para usar tus ${clases} clases. Cuando se acaben, ya no puedes entrar.`,
           ahorro > 0 ? `Ahorras <b>${pesos(ahorro)}</b> frente a pagar clase suelta.` : '',
-          camp ? `<span class="extra-li">Completa tus ${clases} clases y <b>premiamos tu constancia</b> con ${extraTxt(clases)}.</span>` : '',
+          camp && CONFIG.EXTRA(clases) ? `<span class="extra-li">Completa tus ${clases} clases en esos ${esc(String(p.vigencia_dias))} días y <b>premiamos tu constancia</b> con la clase ${clases + 1}.</span>` : '',
         ].filter(Boolean),
         cta: `Quiero la de ${clases} clases · ${pesos(precio)}`, foto: CONFIG.FOTOS[String(clases)] || '',
       });
@@ -2095,7 +2094,7 @@ const CONFIG = {
        'Por transferencia, desde aquí mismo: eliges tu pase, dejas tus datos y te mostramos los datos de pago. Apenas confirmamos el pago queda activo (con la tiquetera te llega tu código).'],
     ];
     if (camp) preguntas.push(['¿Cómo premian mi constancia?',
-      'Cuando completas <b>todas</b> las clases de tu tiquetera, <b>premiamos tu constancia</b>: 1 clase más con la tiquetera de 4 y 2 clases más con la de 8. Te avisamos por WhatsApp y valen 30 días. Aplica a todas las tiqueteras, nuevas o ya compradas.']);
+      'Cuando vienes a las <b>9 clases</b> de tu tiquetera antes de que se venza, <b>premiamos tu constancia</b> con la clase 10. Te avisamos por WhatsApp y vale 30 días. Es para las tiqueteras de 9 clases compradas desde el 1 de enero de 2027.']);
     preguntas.push(['¿Tengo más dudas?',
       `Escríbenos por <a href="${waUrl('Hola Tumbao, tengo una duda sobre los pases.')}" target="_blank" rel="noopener">WhatsApp</a> y te ayudamos.`]);
     $('#faq').innerHTML = '<h3>Preguntas frecuentes</h3>' +
@@ -2107,7 +2106,7 @@ const CONFIG = {
     paseActivo = -1;
     const camp = campanaActiva() && tiqPaquetes.length;
     $('#campana').hidden = !camp;
-    if (camp) $('#campana').innerHTML = '✨ Cumple todas las clases de tu tiquetera y <b>premiamos tu constancia</b>.';
+    if (camp) $('#campana').innerHTML = '✨ Completa tu tiquetera de 9 y <b>premiamos tu constancia</b> con la clase 10.';
     const cont = $('#tarjetas-eleccion');
     cont.innerHTML = pasesActuales.map(htmlPase).join('');
     $('#pager').innerHTML = pasesActuales.map(() => '<i></i>').join('');
@@ -2127,9 +2126,10 @@ const CONFIG = {
     }
     mostrarDetalle(0, false);
     pintarFaq();
-    // 20 nov: la página de 2027 manda a la persona con el pase que le conviene ya al frente (?pase=mensualidad | 8 | 4).
+    // 20 nov: la página de 2027 manda a la persona con el pase que le conviene ya al frente (?pase=mensualidad | 9 | 4). Los enlaces viejos con 8 llevan a la de 9.
     try {
-      const q = new URLSearchParams(location.search).get('pase');
+      let q = new URLSearchParams(location.search).get('pase');
+      if (q === '8' && !pasesActuales.some(x => String(x.num) === '8')) q = '9';
       if (q) {
         const i = pasesActuales.findIndex(x => (q === 'mensualidad' ? x.tipo === 'mensualidad' : String(x.num) === q));
         if (i > 0) { cajas[i].scrollIntoView({ block: 'nearest', inline: 'center' }); mostrarDetalle(i, false); }

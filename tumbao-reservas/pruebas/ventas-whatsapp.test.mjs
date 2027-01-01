@@ -217,8 +217,8 @@ const m175 = readFileSync(new URL('../supabase/migrations/0175_ventas_tiquetera_
      /estado = 'anulada'/.test(m153) && /lista_espera_horas_para_pagar/.test(m153) && /v_ocup > v_tope/.test(m153));
   ok('0153: corre a las 9:10 am Bogotá de lunes a sábado y se apaga con wa_lista_espera_auto', /'10 14 \* \* 1-6'/.test(m153) && /wa_lista_espera_auto/.test(m153));
   ok('0153: sin DROP ni DELETE', !/\bdrop\b/i.test(m153) && !/\bdelete\b/i.test(m153));
-  ok('prompt: «solo puedo la mitad del mes / 15 días» → tiquetera de 8 con la cuenta y el enlace en el mismo mensaje, sin inventar un plan de 15 días',
-     /la mitad del mes/.test(INSTRUCCIONES_VENTAS) && /clases = 8/.test(INSTRUCCIONES_VENTAS) && /en ESE mismo mensaje/.test(INSTRUCCIONES_VENTAS) && /NUNCA inventes un plan de «15 días»/.test(INSTRUCCIONES_VENTAS));
+  ok('prompt: «solo puedo la mitad del mes / 15 días» → tiquetera de 9 con la cuenta y el enlace en el mismo mensaje, sin inventar un plan de 15 días',
+     /la mitad del mes/.test(INSTRUCCIONES_VENTAS) && /clases = 9/.test(INSTRUCCIONES_VENTAS) && /en ESE mismo mensaje/.test(INSTRUCCIONES_VENTAS) && /NUNCA inventes un plan de «15 días»/.test(INSTRUCCIONES_VENTAS));
   ok('prompt: con ganas de comprar, el enlace va de una y se dice que el equipo está pendiente',
      /Cuando la persona muestra ganas de comprar/.test(INSTRUCCIONES_VENTAS) && /el equipo estará pendiente/.test(INSTRUCCIONES_VENTAS));
   ok('baranda: la tiquetera de 8 con su cuenta ($12.000 por clase contra $15.000) y el enlace pasa',

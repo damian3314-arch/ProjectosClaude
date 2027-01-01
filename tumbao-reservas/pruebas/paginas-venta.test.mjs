@@ -79,15 +79,22 @@ titulo('5. Página del 2027 y /mensualidad directo a elegir pase');
   ok('/mensualidad ya no abre con la cabecera del 2027, el ticker, «dolor» ni «ruta»', !/id="hero"|class="ticker"|id="dolor"|id="ruta"/.test(men));
   ok('/mensualidad abre directo en elegir pase', men.indexOf('id="el-titulo"') > 0 && men.indexOf('id="tarjetas-eleccion"') > men.indexOf('id="el-titulo"'));
   ok('la página del 2027 es un simulador: eliges cuántas veces por semana y ves tus clases a 2027, lo que ahorras y tu plan, con enlace directo al pase',
-     /id="veces"/.test(p27) && /mensualidad\.html\?pase=mensualidad/.test(p27) && /mensualidad\.html\?pase=8/.test(p27) && /TIQUETERA/.test(p27) && /MENSUALIDAD/.test(p27));
-  ok('/mensualidad abre ya con el pase que trae ?pase= (mensualidad, 8 o 4)', /new URLSearchParams\(location\.search\)\.get\('pase'\)/.test(men) && /mostrarDetalle\(i, false\)/.test(men));
+     /id="veces"/.test(p27) && /mensualidad\.html\?pase=mensualidad/.test(p27) && /mensualidad\.html\?pase=9/.test(p27) && /TIQUETERA/.test(p27) && /MENSUALIDAD/.test(p27));
+  ok('/mensualidad abre ya con el pase que trae ?pase= (mensualidad, 9 o 4)', /new URLSearchParams\(location\.search\)\.get\('pase'\)/.test(men) && /mostrarDetalle\(i, false\)/.test(men));
   ok('la página del 2027 usa los cupos y precios reales de la API', /tumbao\/mensualidad/.test(p27) && /tiquetera/.test(p27) && /libres/.test(p27));
   ok('la página del 2027 no promete descuentos, regalos ni premios', !/descuento|obsequio|regalo|gratis|gana un premio|recompensa/i.test(p27));
   const palabras = (h) => h.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const mia = (p27.match(/<section class="mia"[\s\S]*?<\/section>/) || [''])[0];
   ok('la página del 2027 casi no tiene texto (la gente no lee): menos de 130 palabras fijas, y lo que frena a la gente en menos de 70', palabras(p27.replace(mia, '')) < 130 && mia && palabras(mia) < 70, String(palabras(mia)));
   ok('1 ene: «Esta hora es mía» reemplaza al Reto de 21 días, en enero y sin prometer premio', !/21 d[ií]as/.test(p27) && !/reto de 21/i.test(idx) && /hoy >= '2027-01-01' && hoy <= '2027-01-31'\) t = 'mia'/.test(idx)
-     && /12 clases en 30 días/.test(idx) && !/premio|gratis|gana /i.test(mia));
+     && /10 clases en 30 días/.test(idx) && !/premio|gratis|gana /i.test(mia));
+  const m297 = readFileSync(new URL('../supabase/migrations/0297_tiquetera_de_9_y_clase_10.sql', import.meta.url), 'utf8');
+  const adm = readFileSync(new URL('../../docs/admin.html', import.meta.url), 'utf8');
+  ok('1 ene: tiquetera de 4 en $56.000 y de 9 en $117.000, igual en la base, la página y el panel',
+     /"clases":4,"precio_cop":56000/.test(m297) && /"clases":9,"precio_cop":117000/.test(m297) && /\{ 4: 56000, 9: 117000 \}/.test(adm) && /t9: 117000/.test(p27) && !/96\.?000|52\.?000/.test(p27 + men));
+  ok('la clase 10 solo se ofrece con la de 9, y un enlace viejo con pase=8 abre la de 9',
+     /EXTRA: \(clases\) => \(Number\(clases\) === 9 \? 1 : 0\)/.test(men) && /camp && CONFIG\.EXTRA\(clases\)/.test(men) && /if \(q === '8'/.test(men));
+  ok('ninguna página dice que los precios suben', !/(subi[óe]|sube|aument[óa]).{0,25}(precio|tarifa)|(precio|tarifa).{0,25}(subi[óe]|sube|aument[óa])/i.test(p27 + men.replace(/<script[\s\S]*?<\/script>/g, '')));
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');
