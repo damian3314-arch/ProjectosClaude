@@ -35,7 +35,7 @@
 import { invitacionTiquetera, invitacionPlanes, debeInvitarATiquetera } from './oferta.js';
 import { INSTRUCCIONES_PREMIUM } from './premium.js';
 import { prepararTablero, cifrasSospechosas, REGLAS_DE_CIFRAS, REGLAS_DE_CIFRAS_AGENTE, esConteoDeMensualidades, textoMensualidades, totalesNoCuadran } from './cifras.js';
-import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUCCIONES_INFORME_TRANQUI } from './informes.js';
+import { estiloDelInforme, notaDeAgenda, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUCCIONES_INFORME_TRANQUI } from './informes.js';
 import { esRespuestaAutomatica, esImagenDeChat, RESPUESTA_IMAGEN_VENTAS, INSTRUCCIONES_VENTAS, MAX_TURNOS_VENTAS, RESPUESTA_SEGURA_VENTAS, respuestaPlanesSegura, guardarRespuestaVentas, opcionesDeVenta, textoSeguimientoVentas, conEnlaceDeChat, llevaEnlaceDeCompra, textoRecepcionEnlace } from './ventas.js';
 import { ENLACE_RECEPCION, conRecepcion, enlaceRecepcion } from './recepcion.js';
 import { hoyBogota, conFechas, textoHorarios, traeListaDeHoras } from './horarios.js';
@@ -3105,7 +3105,7 @@ LA PLATA SALE DEL CIERRE DE CAJA
 
 Si "tipo" es "manana", es el DEBRIEF DE LAS 6 AM: CORTO, máximo 10 líneas, que se lea en 20 segundos.
 1. Una línea de saludo con el día y la fecha.
-2. *Hoy*: las clases en una o dos líneas (reservas + mensualidades de esa hora, que no reservan pero vienen; EXCEPCIÓN 28, 29 y 30 de diciembre de 2026: esos días la mensualidad SÍ reserva y ya está dentro de las reservas, así que di solo las reservas y no sumes ni nombres mensualidades).
+2. *Hoy*: si viene "hoy_sin_clases", di SOLO eso, sin nombrar horas ni mensualidades. Si no, las clases en una o dos líneas (reservas + mensualidades de esa hora, que no reservan pero vienen; EXCEPCIÓN 28, 29 y 30 de diciembre de 2026: esos días la mensualidad SÍ reserva y ya está dentro de las reservas, así que di solo las reservas y no sumes ni nombres mensualidades).
 3. *Para vender hoy*: renovaciones que vencen hoy y mañana (nombres de pila y hora), lista de espera o reservas pendientes de pago solo si hay.
 4. *Meta*: si hay meta del mes ("ventas.mes"), cuánto falta y cuánto hay que vender hoy.
 5. *Acción del día*: UNA, concreta, la que más plata mueve.
@@ -3117,7 +3117,7 @@ Si "tipo" es "noche", es el CIERRE DE LAS 10 PM (cómo fue el día):
 2. *Ventas de hoy* ("ventas.hoy"): el total; cuántas personas en clase suelta y cuánto; cuántas mensualidades y cuánto; otros si hay; tiqueteras vendidas si hay ("tiqueteras_n"/"tiqueteras_cop", ya incluidas en "total_cop": nómbralas aparte, p. ej. "2 tiqueteras, $104.000"). Las clases que alguien toma con su tiquetera no suman plata ese día: ya se pagaron el día que la compró. Compáralo con "promedio_mismo_dia_4_semanas_cop".
 3. *Banco*: entró X; cruzado en el cierre Y; pendiente por cruzar Z (pagos adelantados o de clientes que aún no se identifican). Si el cierre no se ha hecho, dilo. Si "efectivo_diferencia_cop" no es 0, di la diferencia del efectivo; si es 0, "el efectivo cuadró".
 4. *El mes*: ventas del mes contra el mismo tramo del mes anterior con % de cambio; mensualidades y personas en suelta. Si hay meta: cuánto falta y cuánto hay que vender por día en los días con clase que quedan.
-5. *Próxima clase* ("clases_manana" es el próximo día con clase, ver "proximo_dia_con_clase_semana"; si hoy es sábado es el lunes): cómo viene la agenda (reservas + mensualidades de esa hora; el 28, 29 y 30 de diciembre de 2026 solo las reservas, que ya incluyen la mensualidad).
+5. *Próxima clase* (si viene "manana_sin_clases", dilo primero) ("clases_manana" es el próximo día con clase, ver "proximo_dia_con_clase_semana"; si hoy es sábado es el lunes): cómo viene la agenda (reservas + mensualidades de esa hora; el 28, 29 y 30 de diciembre de 2026 solo las reservas, que ya incluyen la mensualidad).
 6. *Insight* (1 o 2): lo que ellos no ven a simple vista. Crúzalo de "para_insights" y del resto del JSON: franjas con puestos vacíos o llenas (asistencia + mensualidades contra aforo), cuántos clientes nuevos vuelven y si mejora o empeora contra el mes anterior, clientes de suelta frecuentes que ya gastan más de lo que les costaría una tiquetera ("tiquetera_paquetes" vs "precio_suelta_cop"), renovaciones en juego en plata, cómo respondió la gente a las campañas de WhatsApp. Cada insight: el dato, qué significa y UNA acción concreta con su impacto estimado en personas o en plata. Prioriza el de mayor impacto en plata; nada obvio, genérico ni de impacto mínimo. Ojo con la tiquetera: a quien ya paga sueltas le sale más barata, así que NO es plata nueva; su valor es asegurar el pago por adelantado y que venga más veces (y es plata nueva cuando la compra alguien que venía poco o no venía). Nunca sumes "si todos compran" como ingreso adicional.
 
 REGLAS
@@ -3147,6 +3147,7 @@ async function redactarInforme(env, tableroBruto, esfuerzo, estilo = 'completo')
     rpc(env, 'renovaciones_en_juego', { p_dias: 7 }).catch(() => null),
   ]);
   const tablero = prepararTablero(tableroBruto, precios, renov);
+  Object.assign(tablero, notaDeAgenda(tableroBruto));
   if (tranqui) { tablero.estilo = 'tranqui'; tablero.alertas = alertasDelDia(tableroBruto); }
   let texto = await redactar(env, instrucciones, JSON.stringify(tablero), esfuerzo);
   let sosp = cifrasSospechosas(texto, tablero);

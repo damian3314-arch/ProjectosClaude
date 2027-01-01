@@ -11,7 +11,7 @@
  *   node informes-tranqui.test.mjs
  */
 import { readFileSync } from 'node:fs';
-import { estiloDelInforme, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUCCIONES_INFORME_TRANQUI }
+import { estiloDelInforme, notaDeAgenda, alertasDelDia, esPedidoDeDetalle, modoPedido, INSTRUCCIONES_INFORME_TRANQUI }
   from '../../tumbao-caja/src/informes.js';
 
 let fallos = 0;
@@ -72,6 +72,18 @@ titulo('4. El prompt tranqui y el cableado');
   ok('«detalle» arma el completo en el momento y avisa que se está armando', /esPedidoDeDetalle\(m\.texto\)/.test(w) && /'completo'\);/.test(w) && /armo el detalle/.test(w));
   ok('el modo se cambia por una función de la base, validada', /informe_modo_cambiar/.test(w) && /p_modo not in \('mixto', 'tranqui', 'completo'\)/.test(sql) && /'informe_modo', 'mixto'/.test(sql));
   ok('0160: sin DROP ni DELETE', !/\bdrop\b/i.test(sql) && !/\bdelete\b/i.test(sql));
+}
+
+titulo('Receso: un día sin clases no se llena con las del próximo día (1 ene 2027)');
+{
+  const t = { tipo: 'manana', fecha: '2027-01-01', clases_hoy: [], clases_manana: [{ hora: '07:00' }], proximo_dia_con_clase: '2027-01-06', proximo_dia_con_clase_semana: 'miércoles' };
+  const n = notaDeAgenda(t);
+  ok('en la mañana dice que hoy no hay clases y cuándo es la próxima', n.hoy_sin_clases === 'Hoy no hay clases. La próxima clase es el miércoles 6 de enero.', n.hoy_sin_clases);
+  ok('y quita la agenda del otro día de lo que lee el modelo', !/clases_manana/.test(JSON.stringify({ ...t, ...n })));
+  ok('en la noche dice que mañana no hay clases', /^Mañana no hay clases\. La próxima/.test(notaDeAgenda({ ...t, tipo: 'noche' }).manana_sin_clases || ''));
+  ok('la noche del 5 de enero sí muestra las del 6', !notaDeAgenda({ ...t, tipo: 'noche', fecha: '2027-01-05' }).manana_sin_clases);
+  ok('un día normal no cambia nada', Object.keys(notaDeAgenda({ ...t, clases_hoy: [{ hora: '07:00' }] })).length === 0);
+  ok('los dos prompts usan la nota', /hoy_sin_clases/.test(INSTRUCCIONES_INFORME_TRANQUI) && /hoy_sin_clases/.test(readFileSync(new URL('../../tumbao-caja/src/index.js', import.meta.url), 'utf8')));
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');
