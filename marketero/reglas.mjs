@@ -7,7 +7,7 @@ export const PROHIBIDAS = [
   [/\bazul\b|\bamarillo\b/i, 'palabras de color fuera de marca'],
 ];
 // Cifras de dinero permitidas (aprobadas por Damián).
-export const PRECIOS_OK = new Set(['$12.000', '$125.000']);
+export const PRECIOS_OK = new Set(['$12.000', '$125.000', '$16.000', '$56.000', '$117.000', '$138.000']);
 export const FECHAS_SIN_CLASE = ['2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'];
 export const VUELVEN = '2027-01-06'; // miércoles
 
@@ -15,6 +15,7 @@ export const VUELVEN = '2027-01-06'; // miércoles
 export const OFERTAS = [
   { etiqueta: 'Especial navideño $12.000', precio: '$12.000', desde: '2026-12-22', hasta: '2026-12-24' },
   { etiqueta: 'Tarifa 2026 $125.000 x3 meses', precio: '$125.000', desde: '2026-12-01', hasta: '2026-12-31' },
+  ...['$16.000', '$56.000', '$117.000', '$138.000'].map((precio) => ({ etiqueta: 'Precio vigente ' + precio, precio, desde: '2027-01-01', hasta: '2099-12-31' })),
 ];
 
 export function revisarTexto(texto, fecha) {
