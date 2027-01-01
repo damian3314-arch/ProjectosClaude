@@ -1307,6 +1307,23 @@ const CONFIG = {
   .temporada .t-dias i.hoy{box-shadow:0 0 0 3px #2A1145,0 0 0 5px #ff6fb1;background:var(--grad-marca)}
   .tem-link{display:block;text-align:center;margin:1.1rem 0 0;font-size:1rem}
   @media (max-width:360px){.temporada .t-tit{font-size:1.7rem}h2{font-size:1.55rem}}
+
+  /* el puesto en la pista, dentro de la reserva de la mensualidad */
+  #sp .salon{position:relative;width:100%;max-width:30rem;margin:0 auto;aspect-ratio:662/824;background:#fff;border:2px solid #2A1145;border-radius:18px}
+  #sp .rot{position:absolute;font-size:.74rem;text-align:center;color:#5A4678;background:#EDE7FB;border-radius:7px;padding:.18rem 0}
+  #sp .colu{position:absolute;width:3.9%;height:5.3%;background:#5A4678;border-radius:3px}
+  #sp .salon button{position:absolute;width:10.6%;aspect-ratio:1;margin:-.6% 0 0 -.6%;padding:0;border:2px solid #9C86C9;border-radius:10px;background:#F3EEFC;color:#1F0F33;font-family:inherit;font-weight:700;font-size:.95rem}
+  #sp .salon button::after{content:'';position:absolute;inset:-5px}
+  #sp .salon button:disabled{background:#DAD3E4;border-color:#DAD3E4;color:#77708A;font-weight:500;cursor:default}
+  #sp .salon button[aria-pressed=true]{background:#C4177A;border-color:#C4177A;color:#fff}
+  body.en-puesto #burbuja,body.en-puesto #burbuja-pista{display:none}
+  .sp-ley{display:flex;gap:1.2rem;justify-content:center;margin:.7rem 0 1rem;font-size:.9rem;color:var(--tx-2)}
+  .sp-ley i{display:inline-block;width:1rem;height:1rem;border-radius:4px;vertical-align:-.15rem;margin-right:.35rem;background:#F3EEFC;border:2px solid #9C86C9}
+  .sp-ley .o{background:#DAD3E4;border-color:#DAD3E4}.sp-ley .m{background:#C4177A;border-color:#C4177A}
+  .ok-puesto{margin:1.2rem 0;padding:1.1rem;border-radius:var(--r);background:#2A1145;color:#fff;text-align:center}
+  .ok-puesto b{display:block;font-size:3rem;line-height:1.1;font-weight:800}
+  #ok-otros{margin:1.2rem 0}#ok-otros .sp-dias{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.7rem 0 1rem}
+  #ok-otros .sp-dias button{min-height:2.9rem;padding:.5rem 1rem;border:2px solid #9C86C9;border-radius:999px;background:#fff;color:#1F0F33;font-family:inherit;font-size:1rem;font-weight:600}
 </style>
 <!-- 31 dic 2026: la cara de 2027 y la noche de fin de año. Todo por fecha en anio-2027.js; los estilos van después para ganarle a lo anterior. -->
 <link rel="stylesheet" href="anio-2027.css">
@@ -1377,7 +1394,7 @@ const CONFIG = {
     <li data-paso="0" aria-current="step"><span class="n">1</span> Tú</li>
     <li data-paso="1"><span class="n">2</span> Horario</li>
     <li data-paso="2"><span class="n">3</span> Datos</li>
-    <li data-paso="3" id="chip-pago"><span class="n">4</span> Pago</li>
+    <li data-paso="3" id="chip-pago"><span class="n">4</span> <span id="chip-pago-tx">Pago</span></li>
     <li data-paso="5"><span class="n" id="chip-fin">5</span> Listo</li>
   </ol>
 
@@ -1390,7 +1407,7 @@ const CONFIG = {
         <svg class="ico" aria-hidden="true" focusable="false"><use href="#ph-calendar-check"/></svg>
         <span>
           <span class="tit">Tengo mensualidad</span>
-          <span class="des">Plan o media mensualidad activa. No pagas nada.</span>
+          <span class="des">Eliges tu clase y tu puesto en la pista. No pagas nada.</span>
         </span>
       </button>
       <button class="opcion" type="button" data-tipo="suelta">
@@ -1419,9 +1436,9 @@ const CONFIG = {
     </div>
     <p class="reprog-link" style="margin-top:1rem"><a href="2027.html">✨ <b>Llega a 2027 con el hábito hecho</b> · mira cómo</a></p>
     <div class="aviso info" style="margin-top:1.2rem" id="nota-mensualidad">
-      Si tienes mensualidad, tus clases <b>entre semana</b> ya están cubiertas:
-      no necesitas reservar, solo llegar. El <b>sábado</b> sí hay que apartar cupo.
-      <br><a href="mi-puesto.html"><b>Aparta tu puesto en la pista</b></a> y trae a un amigo una vez al mes.
+      Si tienes mensualidad, toca <b>Tengo mensualidad</b> y aparta tu puesto en la pista.
+      Entre semana tu lugar ya está cubierto, aunque no escojas puesto. El <b>sábado</b> sí hay que reservar.
+      <br><a href="mi-puesto.html">Cambiar mi puesto o traer a un amigo</a>
     </div>
 
   </section>
@@ -1436,6 +1453,17 @@ const CONFIG = {
     </div>
     <div id="err1"></div>
     <button class="btn-ghost" type="button" data-volver="0" style="margin-top:1rem">← Atrás</button>
+  </section>
+
+  <!-- ═══════ Puesto en la pista (solo mensualidad; 1 ene 2027) ═══════ -->
+  <section id="sp" aria-labelledby="tp">
+    <h2 id="tp">Escoge tu puesto</h2>
+    <p class="sub" id="sp-sub"></p>
+    <div id="sp-mapa"></div>
+    <p class="sp-ley"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span><span><i class="m"></i>Tuyo</span></p>
+    <div id="sp-err" role="alert"></div>
+    <button class="btn" type="button" id="sp-ok" disabled>Toca un puesto</button>
+    <button class="btn-ghost" type="button" id="sp-saltar">Escogerlo al llegar</button>
   </section>
 
   <!-- ═══════ 2 · Datos ═══════ -->
@@ -1654,12 +1682,14 @@ const CONFIG = {
       <h2 id="t5" style="margin-top:0">¡Tu cupo está apartado!</h2>
       <p class="sub" id="ok-detalle"></p>
 
+      <div class="ok-puesto" id="ok-puesto" hidden></div>
       <div class="codigo">
         <small>Tu código</small>
         <b id="ok-codigo">······</b>
       </div>
 
       <p class="sub" id="ok-mensaje"></p>
+      <div id="ok-otros" hidden></div>
       <!-- Solo con varios cupos: un código para todos, y quiénes son. -->
       <div class="ok-grupo" id="ok-grupo" hidden></div>
 
@@ -1878,16 +1908,18 @@ const CONFIG = {
 
   /* ---------- navegación ---------- */
   function irA(n){
-    ['s0','s1','s2','s3','s4','s5'].forEach((id,i) => $('#'+id).classList.toggle('on', i === n));
+    const paso = n === 6 ? 3 : n;   // 6 es «Puesto» (solo mensualidad): ocupa el lugar de «Pago»
+    ['s0','s1','s2','s3','s4','s5','sp'].forEach((id,i) => $('#'+id).classList.toggle('on', i === n));
     $('#franja-promo').hidden = n !== 0;
     // 22 dic (Damián): las tarjetas de precio/temporada son para la portada; ya iniciada la reserva no se imponen.
     document.body.classList.toggle('en-flujo', n !== 0);
+    document.body.classList.toggle('en-puesto', n === 6);
     if (nuevaVisible) $('#nueva-clase').hidden = n !== 0;
     $$('#pasos li').forEach(li => {
       const p = +li.dataset.paso;
       li.removeAttribute('aria-current');
-      if (p === n || (n === 4 && p === 3)) li.setAttribute('aria-current','step');
-      li.classList.toggle('hecho', p < n);
+      if (p === paso || (n === 4 && p === 3)) li.setAttribute('aria-current','step');
+      li.classList.toggle('hecho', p < paso);
     });
     window.scrollTo({ top:0, behavior:'smooth' });
   }
@@ -1908,12 +1940,13 @@ const CONFIG = {
     tipo = b.dataset.tipo;
     const esMiembro = tipo === 'miembro';
     const esTiquetera = tipo === 'tiquetera';
-    $('#chip-pago').hidden = esMiembro || esTiquetera;
-    $('#chip-fin').textContent = (esMiembro || esTiquetera) ? '4' : '5';
+    $('#chip-pago').hidden = esTiquetera;
+    $('#chip-pago-tx').textContent = esMiembro ? 'Puesto' : 'Pago';
+    $('#chip-fin').textContent = esTiquetera ? '4' : '5';
     $('#sub-horario').textContent = esMiembro
       ? (todosReservan()
         ? 'Del 28 al 30 de diciembre escoge la clase que quieras, sin importar el horario de tu plan. No pagas nada.'
-        : 'Tus clases entre semana ya están cubiertas. Aquí apartas el sábado.')
+        : 'Elige tu clase y después escoges tu puesto en la pista. No pagas nada.')
       : esTiquetera
       ? 'Elige el día y la hora. Tu cupo queda confirmado sin pagar otra vez.'
       : 'Elige el día y la hora. Después pagas y tu cupo queda confirmado.';
@@ -2089,8 +2122,10 @@ const CONFIG = {
     if (!dia) return;
     avisoPopDelDia(fecha);
 
+    // Entre semana la mensualidad ya tiene su lugar contado: que la clase salga llena no la puede frenar.
+    const conLugar = tipo === 'miembro' && new Date(fecha + 'T12:00:00Z').getUTCDay() !== 6;
     $('#clases').innerHTML = dia.clases.map(c => {
-      const libres = Math.max(c.cupos_disponibles, 0);
+      const libres = conLugar ? 99 : Math.max(c.cupos_disponibles, 0);
       const cls = libres === 0 ? 'cero' : (libres <= 3 ? 'pocos' : '');
       const txt = libres === 0 ? 'Agotada' : (libres <= 3 ? `¡Solo ${libres}!` : `${libres} cupos`);
       const tit = tituloClase(c);
@@ -2098,7 +2133,7 @@ const CONFIG = {
       return `<button class="clase" type="button" data-id="${esc(c.clase_id)}" ${libres === 0 ? 'disabled' : ''}>
                 <span class="hora">${esc(c.hora)}</span>
                 <span class="info">${tit ? `<span class="nom">${esc(tit)}${esNueva(c) ? '<span class="etq-nueva">Nueva</span>' : ''}${(tipo === 'suelta' && claseConPromo(fecha, c) && Date.now() < Date.parse(CONFIG.PROMO_DOS.hasta_visible)) ? '<span class="dia-promo">2×$24.000</span>' : ''}</span>` : ''}<span class="meta">${esc(meta)}</span></span>
-                <span class="cupos ${cls}">${txt}</span>
+                ${conLugar ? '' : `<span class="cupos ${cls}">${txt}</span>`}
               </button>`;
     }).join('');
 
@@ -2292,7 +2327,8 @@ const CONFIG = {
   // y cuánto: «Apartar mi cupo y pagar» a secas hacía pensar que se apartaba
   // uno solo, sin importar lo que se hubiera elegido.
   function textoEnviar(){
-    if (tipo === 'miembro' || tipo === 'tiquetera') return 'Apartar mi cupo';
+    if (tipo === 'miembro') return 'Continuar';
+    if (tipo === 'tiquetera') return 'Apartar mi cupo';
     const total = elegida ? totalGrupo() : 0;
     const monto = total ? ' ' + pesos(total) : '';
     return cuantos > 1 ? `Reservar los ${cuantos} cupos y pagar${monto}` : `Reservar y pagar${monto}`;
@@ -2430,7 +2466,7 @@ const CONFIG = {
 
     enviando = true;
     $('#enviar').disabled = true;
-    $('#enviar').textContent = 'Apartando tu cupo…';
+    $('#enviar').textContent = tipo === 'miembro' ? 'Un momento…' : 'Apartando tu cupo…';
     if (tipo === 'suelta') pedirAvisoNavegador();
     aviso('#err2','');
 
@@ -2483,8 +2519,13 @@ const CONFIG = {
           arrancarCupo(data.expira_en);
           irA(3);
         } else {
-          mostrarResultado('confirmada', data);
+          if (tipo !== 'miembro' || !await irAlPuesto(celular, data)) mostrarResultado('confirmada', data);
         }
+      } else if (tipo === 'miembro' && data.error === 'PLAN_YA_CUBRE'){
+        // Su mensualidad ya le tiene el lugar: no hay reserva que crear, solo el puesto por escoger.
+        reserva = null; grupoActual = null;
+        const d = { cubierta: true };
+        if (!await irAlPuesto(celular, d)) mostrarResultado('confirmada', d);
       } else {
         // Los mensajes del servidor ya vienen redactados para el alumno.
         aviso('#err2', esc(data.mensaje || 'No pudimos apartar el cupo.') +
@@ -2499,6 +2540,79 @@ const CONFIG = {
       $('#enviar').disabled = false;
       $('#enviar').textContent = textoEnviar();
     }
+  });
+
+  /* ---------- el puesto en la pista (mensualidad) ----------
+     Sale después de los datos. Si algo falla o ya se cerró la hora, la reserva sigue su camino: nunca la frena. */
+  let pu = null;   // { tel, d: resultado de la reserva, clases, puesto }
+  const diaHora = (f, op) => new Date(f).toLocaleString('es-CO', { timeZone: 'America/Bogota', ...op });
+  async function pedirPuesto(que, cuerpo){
+    const res = await fetch(`${CONFIG.CAJA_BASE}/tumbao/puesto/${que}`, {
+      method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(cuerpo) });
+    return res.json();
+  }
+  async function irAlPuesto(tel, d){
+    pu = null;
+    try{
+      if (!window.mapaPuestos) await new Promise((si, no) => {
+        const j = document.createElement('script'); j.src = 'puestos.js'; j.onload = si; j.onerror = no; document.head.appendChild(j); });
+      const r = await pedirPuesto('ver', { celular: tel });
+      const c = r.ok && r.clases.find(x => x.id === elegida.clase_id);
+      if (!c) return false;
+      pu = { tel, d, clases: r.clases, puesto: c.mio };
+      if (c.cerrada){ d.puesto = c.mio; d.puestoCerrado = !c.mio; d.cubierta = !d.codigo; return false; }
+      aviso('#sp-err', ''); pintarPuesto(); irA(6);
+      return true;
+    }catch(err){ console.error('[tumbao] puesto:', err); return false; }
+  }
+  const clasePuesto = () => pu.clases.find(x => x.id === elegida.clase_id);
+  function pintarPuesto(){
+    const c = clasePuesto();
+    $('#sp-sub').textContent = `${cap(elegida.etiqueta)}, ${elegida.hora}. Puedes escogerlo o cambiarlo hasta las ${diaHora(c.hasta, { hour:'numeric', minute:'2-digit' })} de ese día.`;
+    $('#sp-mapa').innerHTML = window.mapaPuestos((n, pos) => { const o = c.ocupados.includes(n);
+      return `<button type="button" style="${pos}" data-p="${n}" aria-pressed="${n === pu.puesto}" aria-label="Puesto ${n}${o ? ', ocupado' : ''}"${o ? ' disabled' : ''}>${n}</button>`; });
+    $('#sp-ok').disabled = !pu.puesto;
+    $('#sp-ok').textContent = !pu.puesto ? 'Toca un puesto' : pu.puesto === c.mio ? `Seguir con el puesto ${c.mio}` : `Apartar el puesto ${pu.puesto}`;
+    $('#sp-saltar').hidden = !!c.mio;
+  }
+  $('#sp-mapa').addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    pu.puesto = +b.dataset.p; aviso('#sp-err', ''); pintarPuesto();
+    $(`#sp-mapa [data-p="${pu.puesto}"]`).focus({ preventScroll:true });
+    $('#sp-ok').scrollIntoView({ block:'nearest', behavior:'smooth' });
+  });
+  const finPuesto = (puesto) => mostrarResultado('confirmada', { ...pu.d, puesto, cubierta: !pu.d.codigo });
+  $('#sp-saltar').addEventListener('click', () => finPuesto(null));
+  $('#sp-ok').addEventListener('click', async () => {
+    const c = clasePuesto(), n = pu.puesto; if (!n) return;
+    $('#sp-ok').disabled = true;
+    try{
+      const r = await pedirPuesto('apartar', { celular: pu.tel, clase_id: c.id, puesto: n });
+      if (r.ok){ c.mio = n; finPuesto(n); return; }
+      const v = await pedirPuesto('ver', { celular: pu.tel });
+      if (v.ok) pu.clases = v.clases;
+      if (r.error === 'CERRADA' || !clasePuesto()){ pu.d.puestoCerrado = true; finPuesto(null); return; }
+      pu.puesto = clasePuesto().mio; pintarPuesto();
+      aviso('#sp-err', esc(r.mensaje || 'No se guardó. Inténtalo otra vez.'));
+    }catch(err){ pintarPuesto(); aviso('#sp-err', 'Se cayó la conexión. Inténtalo otra vez.'); }
+  });
+  // En la pantalla final: el número grande, los demás días de la semana con un toque, y el amigo del mes.
+  function pintarOkPuesto(d){
+    const caja = $('#ok-puesto'), otros = $('#ok-otros'), mio = tipo === 'miembro' && pu;
+    caja.hidden = !(mio && d.puesto); caja.innerHTML = caja.hidden ? '' : `Tu puesto en la pista<b>${Number(d.puesto)}</b>`;
+    const faltan = mio ? pu.clases.filter(x => !x.cerrada && !x.mio && x.id !== elegida.clase_id) : [];
+    const invita = mio && pu.clases.some(x => x.invita);
+    otros.hidden = !faltan.length && !invita;
+    otros.innerHTML = (faltan.length ? `<b>Aparta tu puesto para otro día</b><div class="sp-dias">${faltan.map(x =>
+        `<button type="button" data-otro="${esc(x.id)}">${esc(cap(diaHora(x.fecha_hora, { weekday:'long', day:'numeric' })))}</button>`).join('')}</div>` : '')
+      + (invita ? '<p class="sub">Este mes puedes traer a un amigo sin pagar nada más. <a href="mi-puesto.html" id="ok-amigo"><b>Invitar a un amigo</b></a></p>' : '');
+  }
+  $('#ok-otros').addEventListener('click', e => {
+    if (e.target.closest('#ok-amigo')){ try { localStorage.setItem('tumbao_mi_puesto', pu.tel); } catch (_) {} return; }
+    const b = e.target.closest('[data-otro]'); if (!b) return;
+    const x = pu.clases.find(c => c.id === b.dataset.otro);
+    elegida = { clase_id: x.id, nombre: '', etiqueta: diaHora(x.fecha_hora, { weekday:'long', day:'numeric', month:'long' }), hora: diaHora(x.fecha_hora, { hour:'numeric', minute:'2-digit' }) };
+    pu.d = {}; pu.puesto = null; aviso('#sp-err', ''); pintarPuesto(); irA(6);
   });
 
   /* ---------- el cupo guardado: aviso al salir y aviso de que venció ---------- */
@@ -2998,6 +3112,8 @@ const CONFIG = {
     $('#ok-detalle').textContent =
       [clase, fecha, (hora && !String(clase).includes(hora)) ? hora : ''].filter(Boolean).join(' · ');
     $('#ok-codigo').textContent  = d.codigo || '······';
+    $('.codigo').hidden = $('#ok-reprog').hidden = !!d.cubierta;
+    pintarOkPuesto(d);
 
     // Con varios cupos hay UN código y varias personas: se dice a quiénes
     // cubre y qué decir en recepción, para que nadie llegue a la puerta con
@@ -3018,6 +3134,9 @@ const CONFIG = {
       ? (tipo === 'tiquetera' && Number.isFinite(d.tiquetera_saldo)
           ? `Tu reserva se completó con éxito. Muestra este código en recepción y llega 10 minutos antes. ` +
             `Te quedan <b>${d.tiquetera_saldo}</b> clase${d.tiquetera_saldo === 1 ? '' : 's'} en tu tiquetera.`
+          : d.cubierta
+          ? (d.puesto ? 'Te lo guardamos hasta que empiece la clase. Llega 10 minutos antes.'
+             : `Tu mensualidad ya te cubre esta clase. ${d.puestoCerrado ? 'Ya se cerró la hora para apartar puesto: escoge' : 'Escoge'} el tuyo al llegar, 10 minutos antes.`)
           : 'Tu reserva se completó con éxito. Muestra este código en recepción y llega 10 minutos antes.')
       : (pendiente
           // Aqui la persona tiene algo QUE HACER, y hay que decirlo sin
@@ -3064,7 +3183,7 @@ const CONFIG = {
     detenerCupo();
     $('#form').reset();
     $$('.err-campo').forEach(p => p.classList.remove('on'));
-    tipo = null; elegida = null; reserva = null; grupoActual = null;
+    tipo = null; elegida = null; reserva = null; grupoActual = null; pu = null;
     cuantos = 1;
     irA(0);
   });

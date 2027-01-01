@@ -173,7 +173,7 @@ console.log('\n── Miembro ──');
 await irInicio();
 await elegirTipo('miembro');
 await p.waitForSelector('.clase:not(:disabled)', { timeout: 8000 });
-ok('el chip de Pago se esconde', await p.locator('#chip-pago').isHidden());
+ok('en vez de Pago dice Puesto', /Puesto/.test(await p.locator('#chip-pago').innerText()));
 
 // 1) su propio horario entre semana -> "tu plan ya te cubre"
 if (await buscarDiaConClase('6:00 pm')) {

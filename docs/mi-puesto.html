@@ -64,6 +64,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <h1 id="hola"></h1>
     <p>Escoge la clase y toca el puesto que quieres.</p>
     <div class="clases" id="clases" role="group" aria-label="Tus clases"></div>
+    <p id="limite" style="margin-top:.5rem"></p>
     <div id="mapa"></div>
     <div class="ley"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span><span><i class="m"></i>Tuyo</span></div>
     <div id="estado" role="status"></div>
@@ -113,7 +114,8 @@ button{font:inherit;cursor:pointer;color:inherit}
     const c=clase();puesto=puesto&&!c.ocupados.includes(puesto)?puesto:c.mio;
     $('#clases').innerHTML=D.clases.map(x=>`<button type="button" data-c="${esc(x.id)}" aria-pressed="${x.id===sel}"><b>${esc(dia(x.fecha_hora))}</b><span>${esc(hora(x.fecha_hora))}${x.mio?' · puesto '+Number(x.mio):''}</span></button>`).join('');
     $('#mapa').innerHTML=mapaPuestos((n,pos)=>{const o=c.ocupados.includes(n);return `<button type="button" style="${pos}" data-p="${n}" aria-pressed="${n===puesto}" aria-label="Puesto ${n}${o?', ocupado':''}"${o||c.cerrada?' disabled':''}>${n}</button>`});
-    $('#estado').innerHTML=c.cerrada?`<div class="aviso">Falta menos de media hora.${c.mio?' Tu puesto es el '+Number(c.mio)+'.':' Escoge tu puesto al llegar.'}</div>`
+    $('#limite').textContent=c.cerrada||!c.hasta?'':`Puedes apartar o cambiar tu puesto hasta el ${dia(c.hasta)}, ${hora(c.hasta)}`;
+    $('#estado').innerHTML=c.cerrada?`<div class="aviso">Ya se cerró la hora para apartar puesto en esta clase.${c.mio?' Tu puesto es el '+Number(c.mio)+'.':' Escoge tu puesto al llegar.'}</div>`
       :c.mio?`<div class="aviso bien">Tu puesto para el ${esc(dia(c.fecha_hora))}, ${esc(hora(c.fecha_hora))}, es el <b>${Number(c.mio)}</b>. Te lo guardamos hasta que empiece la clase.</div>`:'';
     $('#soltar').hidden=!c.mio||c.cerrada;
     const cambia=!c.cerrada&&puesto&&puesto!==c.mio;$('#pie').hidden=!cambia;$('#apartar').disabled=false;$('#apartar').textContent=(c.mio?'Cambiarme al puesto ':'Apartar el puesto ')+puesto;
