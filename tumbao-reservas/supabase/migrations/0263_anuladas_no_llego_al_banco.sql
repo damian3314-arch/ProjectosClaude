@@ -1,0 +1,7 @@
+-- 0263 · 23 dic 2026 (Damián): «si esa plata no entró, no hay que tenerla en cuenta en la suma de ingresos; eso es un engaño».
+-- Corrección de DATOS ya aplicada en vivo (suma de control: ingresos del 1 al 22 dic de $4.247.000 a $3.602.000, o sea −$645.000):
+--  · Las 6 transferencias anotadas a mano el 3, 10 y 15 de dic SIN depósito en el extracto de Bancolombia (1–22 dic) se ANULARON con el motivo
+--    «NO LLEGÓ AL BANCO…» (reversible: si la persona demuestra que pagó, se registra de nuevo enlazada a su depósito). Al estar anuladas
+--    dejan de sumar en TODOS los totales (caja, cierre, tablero, gerencia, tesorería).
+--  · La insistencia diaria a recepción sigue listándolas como «YA NO CUENTAN» hasta que se aclaren.
+--  · Sep–nov: siguen «sin verificar» (no se anulan hasta tener los extractos de esos meses).

@@ -1,0 +1,8 @@
+-- 0264 · 23 dic 2026 (Damián): «si un cliente dice que pagó y no envía comprobante no se marca como completado, ni se cuenta esa plata, hasta que un humano entre al banco y vea que ingresó».
+-- Aplicado en vivo (ver el historial de migraciones de Supabase):
+--  · mensualidad_solicitudes: nuevo estado `por_validar` (+ columna reportado_at, + constraint actualizado). «Ya pagué» (mensualidad_reportar_pago) ya NO la pasa a
+--    `pagada` ni fija pagado_en: queda POR VALIDAR y sigue apartando el cupo. Solo pasa a `pagada` (a) por cruce automático con un depósito real del banco
+--    (mensualidad_cruzar_pagos) o (b) cuando una persona que NO es cajera pulsa «Ya lo vi en el banco» (mensualidad_validar_banco). La bienvenida solo sale al pasar a `pagada`.
+--  · admin_confirmar (reservas): la caja ya no confirma «a mano» sin depósito del banco (SOLO_CON_DEPOSITO); lo hace la administradora/propietario.
+--  · La insistencia diaria a recepción lista a los «por validar» y los avisos de pago sin confirmar los incluyen.
+--  · Las 5 anotaciones duplicadas del 10 y 15 dic quedaron anuladas con el motivo DUPLICADO (los pagos sí llegaron: se anotaron dos veces).

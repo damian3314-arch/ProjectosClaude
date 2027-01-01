@@ -1,0 +1,4 @@
+-- 0266 · 23 dic 2026 (Damián): el iPhone de recepción recibe un SMS del banco por cada ingreso; un atajo lo manda al sistema como SEGUNDO canal de depósitos.
+-- Aplicado en vivo: pagos.sms_id; sms_banco_log; sms_banco_registrar(token,…) (une con el correo por valor ±15 min, o espera); trigger pagos_unir_sms (si el correo llega después);
+-- sms_banco_promover() (cron cada 3 min: sin correo tras 8 min, el SMS crea el depósito vía registrar_pago_y_conciliar con hoja_fila 'sms:<id>');
+-- sms_banco_vigilar() (cron 9:25 Bogotá: avisa si el atajo se cayó o si hubo depósitos solo-SMS). Token: ajustes.sms_banco_token_hash (sha256). Ver tumbao-correo/ATAJO_SMS.md.

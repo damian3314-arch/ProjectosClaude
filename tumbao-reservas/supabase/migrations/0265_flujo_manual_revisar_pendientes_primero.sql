@@ -1,0 +1,6 @@
+-- 0265 · 23 dic 2026 (Damián): reducir lo manual y evitar duplicados.
+--  · La caja SÍ puede confirmar/anotar a mano si tiene la imagen y el código del comprobante (se revierte la restricción de la 0264 en admin_confirmar).
+--  · La lista de depósitos «sin asociar» (para escoger en Caja) pasa de 14 a 60 días: la plata que entró el 1 y se presenta el 5 ya no desaparece.
+--  · caja_registrar: un mismo comprobante no se anota dos veces (COMPROBANTE_REPETIDO); la anotación lleva «cel … · comp …».
+--  · docs/admin.html: al anotar una transferencia sin depósito, PRIMERO se muestran los depósitos sin asociar de ese valor y hay que confirmar que ninguno es;
+--    comprobante y celular son obligatorios; queda «por verificar» en el cierre (recuadro «VERIFICAR EN EL BANCO»).

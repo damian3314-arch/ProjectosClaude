@@ -1,0 +1,63 @@
+[
+ {
+  "id": "vuelven-clases-6-enero",
+  "plantilla": "recordatorio",
+  "formato": "estado",
+  "titular": "Vuelven las clases el *6 de enero*",
+  "subtitulo": "Miércoles, de vuelta al salón. Antes: receso del 1 al 5 de enero.",
+  "cta": "Reserva tu clase",
+  "ctaSmall": "tumbaobaila.com",
+  "fecha": "Miércoles 6 ene",
+  "fotoPos": "50% 50%",
+  "publica": "2027-01-02",
+  "items": [
+   [
+    "25 y 26 dic",
+    "Sin clases"
+   ],
+   [
+    "31 dic",
+    "Sin clases"
+   ],
+   [
+    "1 – 5 ene",
+    "Receso"
+   ],
+   [
+    "Miércoles 6 ene",
+    "¡Volvemos a bailar!"
+   ]
+  ]
+ },
+ {
+  "id": "vuelven-clases-6-enero",
+  "plantilla": "recordatorio",
+  "formato": "post",
+  "titular": "Vuelven las clases el *6 de enero*",
+  "subtitulo": "",
+  "cta": "Reserva tu clase",
+  "ctaSmall": "tumbaobaila.com",
+  "fecha": "",
+  "fotoPos": "50% 50%",
+  "publica": "2027-01-02",
+  "items": [
+   [
+    "25 y 26 dic",
+    "Sin clases"
+   ],
+   [
+    "31 dic",
+    "Sin clases"
+   ],
+   [
+    "1 – 5 ene",
+    "Receso"
+   ],
+   [
+    "Miércoles 6 ene",
+    "¡Volvemos a bailar!"
+   ]
+  ],
+  "tamTitular": 112
+ }
+]

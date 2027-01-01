@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cierra-diciembre",
+  "plantilla": "comunidad",
+  "formato": "estado",
+  "titular": "Cierra *diciembre* bailando",
+  "subtitulo": "Baila los últimos días del año con tu gente. *Nos vemos en el salón.*",
+  "cta": "Escríbenos por WhatsApp",
+  "ctaSmall": "Tumbao · Barrancabermeja",
+  "fecha": "28 – 30 dic",
+  "fotoPos": "42% 55%",
+  "publica": "2026-12-28"
+ },
+ {
+  "id": "cierra-diciembre",
+  "plantilla": "comunidad",
+  "formato": "post",
+  "titular": "Cierra *diciembre* bailando",
+  "subtitulo": "Baila los últimos días del año con tu gente. *Nos vemos en el salón.*",
+  "cta": "Escríbenos por WhatsApp",
+  "ctaSmall": "Tumbao · Barrancabermeja",
+  "fecha": "28 – 30 dic",
+  "fotoPos": "42% 55%",
+  "publica": "2026-12-28"
+ }
+]

@@ -1,0 +1,4 @@
+-- 0267 · 25 dic 2026 (Damián): horario de cierre. Aplicado en vivo.
+--  · 28 y 29 dic: 7:00 am y 6:30 pm. 30 dic: 7:00 am y 7:00 pm (clase dúo Fabián + Nagle). Suelta a $15.000.
+--  · 6 pm / 7 pm del horario normal quedan creadas APAGADAS para que generar_horario (sábado 7 am) no las abra.
+--  · recalcular_cupos: en la única clase de la noche de esos días descuenta las mensualidades de 6 pm Y de 7 pm.

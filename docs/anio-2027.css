@@ -1,0 +1,268 @@
+/* ═══════════════════════════════════════════════════════════════
+   TUMBAO 2027 · el estilo de la camiseta en todas las páginas
+   Papel, violeta noche, fucsia y lavanda. Inter Tight, con el acento en cursiva.
+   Lo enciende anio-2027.js según la fecha: sin la clase .a27 en <html> nada de esto se aplica
+   (salvo la noche de fuegos artificiales, .f-noche).
+   ═══════════════════════════════════════════════════════════════ */
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-style:normal;font-display:swap;src:url(fonts/intertight.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-style:italic;font-display:swap;src:url(fonts/intertight-italic.woff2) format('woff2')}
+#t0 em,#el-titulo em,.tagline em{font-style:normal}
+
+/* ───────── la noche: gracias, recuento y fuegos ───────── */
+.f-noche{position:relative;isolation:isolate;overflow:hidden;color:#fff;font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.5;
+  background:radial-gradient(70rem 34rem at 50% 104%,rgba(196,23,122,.42),transparent 66%),linear-gradient(180deg,#14061F 0,#2A1145 34rem,#45197A 100%);
+  border-radius:0 0 2.2rem 2.2rem}
+.f-noche>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.f-in{position:relative;max-width:66rem;margin:0 auto;padding:calc(1.3rem + env(safe-area-inset-top)) 1.25rem 3rem;display:grid;gap:2.6rem}
+.f-logo{width:5.6rem;height:auto;filter:brightness(0) invert(1);position:relative;z-index:2;pointer-events:none}
+.f-cielo{position:absolute;left:0;right:0;top:0;height:min(46svh,24rem);display:flex;align-items:flex-start;justify-content:flex-end;padding:calc(1.55rem + env(safe-area-inset-top)) 1.25rem;
+  border:0;background:none;color:#CFC6F7;font:600 .9rem/1.2 'Inter Tight',sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.f-cielo[hidden]{display:none}
+.f-cielo span{transition:opacity .3s}
+.f-toco .f-cielo span{opacity:0}
+.f-cielo:focus-visible{outline:3px solid #CFC6F7;outline-offset:-6px;border-radius:1.6rem}
+.f-txt{margin-top:min(26svh,14rem);pointer-events:none;position:relative}
+.f-noche h2.f-t{margin:0;font-size:clamp(3.5rem,17vw,7.2rem);font-weight:500;line-height:.92;letter-spacing:-.055em;color:#fff;text-wrap:balance}
+.f-t em{display:block;font-style:italic;font-weight:300;color:#FF7DBB;font-size:.62em;line-height:1.05;letter-spacing:-.045em;margin-top:.12em}
+.f-p{margin:1.1rem 0 0;max-width:32rem;font-size:1.2rem;line-height:1.45;color:#EDE6FB}
+.f-noche h3{margin:0;font-size:clamp(1.7rem,7vw,2.6rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.f-noche h3 em{font-style:italic;font-weight:300;color:#CFC6F7}
+.f-rec h3{font-size:1.2rem;letter-spacing:-.02em;color:#CFC6F7}
+.f-rec dl{margin:.7rem 0 0}
+.f-rec dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem;padding:.9rem 0;border-top:1px solid rgba(207,198,247,.32)}
+.f-rec dl>div:last-child{border-bottom:1px solid rgba(207,198,247,.32)}
+.f-rec dt{white-space:nowrap;font-size:clamp(2.5rem,11.5vw,2.9rem);font-weight:500;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.f-rec dd{margin:0;font-size:1.05rem;color:#EDE6FB}
+.f-ir p{margin:.7rem 0 0;max-width:32rem;font-size:1.1rem;color:#EDE6FB}
+.f-ir p b{color:#fff;font-weight:700}
+.f-ir p.f-promo{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(207,198,247,.32)}
+.f-ir .f-cuenta{display:flex;align-items:baseline;gap:.6rem}
+.f-cuenta b{font-size:2rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.f-btn{display:flex;align-items:center;justify-content:center;min-height:3.6rem;max-width:26rem;margin-top:1.3rem;padding:.9rem 1.6rem;border-radius:999px;background:#CFC6F7;color:#1B1B1D;
+  font-weight:700;font-size:1.15rem;text-decoration:none;text-align:center;touch-action:manipulation;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.f-btn:active{transform:scale(.97)}
+.f-sec{display:flex;align-items:center;justify-content:center;min-height:3rem;max-width:26rem;margin-top:.3rem;color:#fff;font-weight:600;font-size:1.02rem;text-underline-offset:.25em;text-decoration-color:rgba(255,255,255,.5)}
+.f-btn:focus-visible,.f-sec:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:999px}
+@media (hover:hover) and (pointer:fine){.f-btn:hover{background:#fff}}
+@media (min-width:52rem){
+  .f-in{grid-template-columns:1.15fr 1fr;gap:3rem 4.5rem;padding-inline:2.5rem;padding-bottom:4rem}
+  .f-logo,.f-txt{grid-column:1/-1}.f-txt{margin-top:min(20svh,11rem)}
+  .f-rec dl>div{grid-template-columns:18.5rem 1fr;align-items:baseline;gap:1rem}
+}
+/* con la noche encendida, la cabecera de siempre no se repite */
+html.fiesta .guirnalda,html.fiesta body:not(.en-flujo) header .marca,html.fiesta #temporada,html.fiesta #especial{display:none!important}
+html.fiesta.navidad::before,html.fiesta.navidad::after{display:none}
+html.fiesta.navidad body{padding-top:0}
+html.fiesta .wrap>header::before,html.fiesta .wrap>header::after{display:none}
+body.en-flujo .f-noche{display:none}
+html.f-ahi body:not(.en-flujo) #burbuja,html.f-ahi body:not(.en-flujo) #burbuja-pista{visibility:hidden}   /* el chat no tapa los botones de la noche; vuelve al bajar */
+html.fiesta #t0{scroll-margin-top:1rem}
+
+/* ───────── a27 · base ───────── */
+html.a27{
+  --bg:#FBFAF8;--bg-2:#FFFFFF;--bg-3:#F1EDF7;--surface:#FFFFFF;--surface-2:#F1EDF7;
+  --line:#DDD5EA;--line-2:#8E7FA6;--lav:#4B1D78;
+  --tx:#1B1B1D;--tx-2:#4C4655;--tx-3:#665E72;
+  --gold:#B5126F;--hot:#C4177A;--hot-2:#B5126F;--on-hot:#FFFFFF;
+  --neon:#C4177A;--neon-2:#B5126F;--pink:#C4177A;--lime:#C4177A;--violeta:#4B1D78;
+  --ok:#17683E;--bad:#B0183C;--noche:#2A1145;--lavanda:#CFC6F7;
+  --grad-marca:linear-gradient(#C4177A,#C4177A);
+  --sans:'Inter Tight',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:20px;--r-card:20px;color-scheme:light;background:#FBFAF8;
+}
+html.a27 body{background:#FBFAF8;background-image:none;color:var(--tx);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+html.a27 body::before,html.a27 body::after,html.a27.navidad::before,html.a27.navidad::after,html.a27 .guirnalda,
+html.a27 header::before,html.a27 header::after{display:none!important}
+html.a27.navidad body{padding-top:0}
+html.a27 a:not(.f-btn,.f-sec,.btn,.btn-ghost,.t-btn,.cta,.fda-cta){color:#B5126F}
+html.a27 :focus-visible{outline:3px solid #C4177A;outline-offset:3px}
+html.a27 h1:not(.marca),html.a27 h2{font-weight:500;letter-spacing:-.045em;line-height:1.02;color:var(--tx)}
+html.a27 h3{letter-spacing:-.03em}
+html.a27 .wrap>section>h2,html.a27 #eleccion>h2{font-size:clamp(2.2rem,10vw,3rem)}
+html.a27 #t0 em,html.a27 #el-titulo em,html.a27 .tagline em{font-style:italic;font-weight:400;color:#C4177A}
+html.a27 .marca img,html.a27 header img,html.a27 .hero .logo{filter:brightness(0);opacity:.9}
+html.a27 .tagline{color:var(--tx);letter-spacing:-.015em}
+html.a27 .reprog-link a{color:var(--tx-2);border-bottom:0;text-decoration:none}
+html.a27 .reprog-link b{color:#B5126F;text-decoration:underline;text-underline-offset:.2em}
+
+/* botones */
+html.a27 .btn,html.a27 .mp-btn,html.a27 .promo-pop .cta,html.a27 .temporada .t-btn:not(.sec){background:#C4177A;color:#fff;border-radius:999px;box-shadow:0 14px 26px -16px rgba(196,23,122,.8);transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
+html.a27 .btn:active:not(:disabled),html.a27 .mp-btn:active{transform:scale(.97)}
+html.a27 .btn:disabled{background:#E4DDEE;color:#665E72;box-shadow:none;opacity:1}
+html.a27 .btn-ghost,html.a27 .btn.ghost{background:transparent;color:var(--tx);border:2px solid #1B1B1D;box-shadow:none;border-radius:999px;font-weight:600}
+@media (hover:hover) and (pointer:fine){
+  html.a27 .btn:hover:not(:disabled){background:#A80F66;filter:none;box-shadow:0 14px 26px -16px rgba(196,23,122,.8)}
+  html.a27 .btn-ghost:hover,html.a27 .btn.ghost:hover{background:#2A1145;border-color:#2A1145;color:#fff}
+}
+html.a27 #burbuja{background:#2A1145;color:#CFC6F7;box-shadow:0 12px 26px -12px rgba(42,17,69,.8)}
+html.a27 #burbuja-pista{background:#2A1145;color:#fff;border-color:transparent}
+
+/* tarjetas y elecciones */
+html.a27 .opcion,html.a27 .clase,html.a27 .dia,html.a27 .tarjeta,html.a27 .monto,html.a27 .datos-pago,html.a27 .check,html.a27 .previa,html.a27 .codigo,html.a27 .grupo,html.a27 .cuantos-caja{
+  background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--tx)}
+html.a27 .opcion-plan{border:2px solid #C4177A!important}
+html.a27 .opcion .ico{background:#CFC6F7!important;color:#2A1145!important;border-radius:50%!important;box-shadow:none}
+html.a27 .opcion-plan .ico{background:#C4177A!important;color:#fff!important}
+html.a27 .opcion .tit,html.a27 .clase .nom{font-weight:600;letter-spacing:-.025em}
+html.a27 .opcion .des,html.a27 .clase .meta{color:var(--tx-2)}
+html.a27 .opcion:active,html.a27 .clase:active:not(:disabled),html.a27 .dia:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){
+  html.a27 .opcion:hover,html.a27 .clase:hover:not(:disabled),html.a27 .dia:hover{background:#fff;border-color:#1B1B1D;box-shadow:none;transform:none}
+}
+@media (hover:none){html.a27 .opcion:hover,html.a27 .clase:hover:not(:disabled){transform:none;box-shadow:none;background:#fff}}
+html.a27 .etq-nueva,html.a27 .dia-promo,html.a27 .promo-pop .etq{background:#CFC6F7;color:#1B1B1D}
+html.a27 .clase .hora{color:#B5126F}
+html.a27 .clase:disabled{opacity:1;background:#F5F2F9;color:var(--tx-3)}
+html.a27 .cupos,html.a27 .cupos-vivos .cv{background:#F1EDF7;color:#4B1D78;border-color:transparent}
+html.a27 .cupos.pocos,html.a27 .cupos-vivos .cv.pocos{background:#FBE3F0;color:#9A0C5C;border-color:transparent}
+html.a27 .cupos.cero,html.a27 .cupos-vivos .cv.lleno{background:#EFEBF3;color:#665E72;border-color:transparent}
+html.a27 .dia[aria-pressed="true"],html.a27 .veces button[aria-pressed="true"]{background:#2A1145;border-color:#2A1145;color:#fff;box-shadow:none}
+html.a27 .skel{background:#F1EDF7}
+html.a27 .volver-eleccion{color:var(--tx-2)}
+
+/* pasos */
+html.a27 .pasos li .n{background:#fff;border:2px solid var(--line);color:var(--tx-2)}
+html.a27 .pasos li[aria-current]{background:#F1EDF7;color:var(--tx)}
+html.a27 .pasos li[aria-current] .n{background:#2A1145!important;border-color:#2A1145;color:#fff!important}
+html.a27 .pasos li.hecho .n{border-color:#17683E;color:#17683E}
+
+/* formulario */
+html.a27 input[type=text],html.a27 input[type=tel],html.a27 input[type=email],html.a27 input[type=time],html.a27 input[type=date],html.a27 textarea,html.a27 #codigo,html.a27 #c4,
+html.a27 .comprobante input[type="text"],html.a27 .comprobante input[type="time"]{background:#fff;border:2px solid #B9AECB;color:var(--tx);color-scheme:light}
+html.a27 input:focus,html.a27 textarea:focus,html.a27 .comprobante input:focus{border-color:#C4177A;background:#fff;outline-color:#C4177A}
+html.a27 ::placeholder{color:#756C82;opacity:1}
+html.a27 .contador button{background:#F1EDF7;border:2px solid var(--line);color:var(--tx)}
+html.a27 .check label{color:var(--tx-2)}
+html.a27 .salud{border:2px solid var(--line);background:#fff}
+html.a27 .sn label{border:2px solid var(--line);color:var(--tx)}
+html.a27 .sn label:has(input:checked){border-color:#C4177A;background:#FBE3F0}
+html.a27 .soltar{background:#F1EDF7;border-color:#8E7FA6}
+html.a27 .comprobante{background:transparent}
+
+/* cajas de aviso: sin raya lateral, un solo color por caja */
+html.a27 .resumen,html.a27 .plan:not(.m):not(.t),html.a27 .ok-grupo,html.a27 .nueva-clase,html.a27 .franja-promo,html.a27 .grupo-total,html.a27 .cuantos-caja .grupo-total,html.a27 .pago-solo,
+html.a27 .plan-pista,html.a27 .promo-nota,html.a27 .oferta-tiq,html.a27 .oferta-espera,html.a27 .aviso.info,html.a27 .renovar-caja,html.a27 .esp{
+  background:#F1EDF7;border:0;box-shadow:none;color:var(--tx)}
+html.a27 .aviso.info,html.a27 .oferta-tiq p,html.a27 .resumen span{color:var(--tx-2)}
+html.a27 .aviso.info b,html.a27 .plan-pista b,html.a27 .promo-nota b,html.a27 .franja-aguinaldos .tx b{color:var(--tx)}
+html.a27 .oferta-tiq .oferta-ceja,html.a27 .nueva-clase .ceja,html.a27 .esp .k,html.a27 .detalle .ceja-d,html.a27 .monto small{letter-spacing:.01em;text-transform:none;font-size:.95rem;font-weight:600;color:#B5126F}
+html.a27 #acompanantes{border-left:0;padding-left:0}
+html.a27 .cupo-vencido,html.a27 .aviso-qr.ojo{background:#FBE3F0;border-color:#C4177A;color:var(--tx)}
+html.a27 .aviso:not(.info,.bien,.ok,.bueno,.ojo),html.a27 .aviso.mal,html.a27 .aviso.error,html.a27 .error{background:#FCE8ED;border-color:#E3A3B3;color:#8E1230}
+html.a27 .aviso.bueno,html.a27 .aviso.bien,html.a27 .aviso.ok,html.a27 .aviso-qr.bien{background:#E4F3EA;border-color:#9FCBB1;color:#12522F}
+html.a27 .err-campo{color:#B0183C}
+html.a27 .monto b,html.a27 .plan .valor,html.a27 .tarjeta .precio{color:var(--tx);background:none;-webkit-text-fill-color:currentColor;letter-spacing:-.05em}
+html.a27 .monto .ojo{color:#8E0B55}
+html.a27 .qr-caja{background:#fff;border:2px solid var(--line)}
+html.a27 .fila-dato{border-color:var(--line)}
+html.a27 .copiar{background:#F1EDF7;border-color:transparent;color:#4B1D78}
+html.a27 .copiar.listo{color:#17683E}
+html.a27 .codigo b{color:#C4177A;background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+html.a27 .codigo{border:2px dashed #C4177A;background:#fff}
+html.a27 .barra:not(#barra.on):not(.barra-compra) i{background:#C4177A}
+html.a27 .anillo{border-color:#E4DDEE;border-top-color:#C4177A}
+html.a27 .tick{background:#E4F3EA;border-color:#9FCBB1;color:#17683E}
+html.a27 .tick.espera-humana{background:#F1EDF7;border-color:#CFC6F7;color:#4B1D78}
+
+/* la tarjeta de temporada: la única pieza de noche dentro del papel */
+html.a27 .temporada{background:#2A1145;box-shadow:none;border-radius:1.8rem;text-align:left;padding:1.8rem 1.4rem 1.5rem}
+html.a27 .temporada .t-ceja{color:#CFC6F7;letter-spacing:0;text-transform:none;font-size:1rem}
+html.a27 .temporada .t-tit{font-weight:500;font-size:2.5rem;letter-spacing:-.05em;line-height:.98}
+html.a27 .temporada .t-tit em{font-style:italic;font-weight:300;background:none;color:#CFC6F7}
+html.a27 .temporada .t-txt{color:#EDE6FB}
+html.a27 .temporada .t-chips{justify-content:flex-start}
+html.a27 .temporada .t-btn:not(.sec){background:#CFC6F7;color:#1B1B1D;box-shadow:none}
+html.a27 .temporada .t-btn.sec{color:#fff;border:2px solid rgba(207,198,247,.55);border-radius:999px}
+html.a27 .temporada .t-dias{margin-inline:0;max-width:none}
+html.a27 .temporada .t-dias i.on{background:#CFC6F7}
+html.a27 .temporada .t-dias i.hoy{background:#FF7DBB;box-shadow:0 0 0 3px #2A1145,0 0 0 5px #FF7DBB}
+
+/* ventanas */
+html.a27 #promo,html.a27 .promo-pop{background:rgba(27,11,46,.7)}
+html.a27 #promo .caja,html.a27 .promo-pop .caja{background:#fff;color:var(--tx);border:0;box-shadow:0 30px 70px -20px rgba(27,11,46,.6)}
+html.a27 #promo p{color:var(--tx-2)}html.a27 #promo b{color:var(--tx)}
+html.a27 #promo .cerrar{color:var(--tx)}
+html.a27 #promo svg.ico{color:#C4177A}
+html.a27 .promo-cuerpo{background:#fff}
+html.a27 .promo-cuerpo .pt,html.a27 .promo-cuerpo .pd{color:var(--tx)}
+html.a27 .promo-cuerpo .pk{color:#B5126F;letter-spacing:0;text-transform:none;font-size:.95rem}
+html.a27 .promo-cuerpo .ph,html.a27 .promo-cuerpo .pn,html.a27 .promo-pop .no{color:var(--tx-2)}
+html.a27 .promo-cuerpo .pt b{background:none;color:#C4177A}
+html.a27 .promo-pop .x{background:#F1EDF7;color:var(--tx)}
+html.a27 #opina{background:#fff}
+
+/* pie */
+html.a27 footer{color:var(--tx-2);border-color:var(--line)}
+html.a27 footer a{color:var(--tx)}
+html.a27 footer p{opacity:1!important}
+html.a27 .credito{border-color:var(--line);color:var(--tx-2)!important;background:transparent}
+html.a27 .credito b{color:var(--tx)}
+
+/* ───────── planes (mensualidad.html) ───────── */
+html.a27 .pase{border-radius:1.6rem;border:0}
+html.a27 .pase.pase-mensualidad{background:#C4177A;color:#fff}
+html.a27 .pase.pase-mensualidad .cinta.c1{stroke:#fff;opacity:.13}
+html.a27 .pase.pase-mensualidad .cinta.c2{stroke:#CFC6F7;opacity:.5}
+html.a27 .pase.pase-mensualidad .cinta.c3{stroke:#fff;opacity:.3}
+html.a27 .pase.pase-mensualidad .num{color:rgba(255,255,255,.12)}
+html.a27 .pase:not(.pase-mensualidad):not(.pase-skel){background:#2A1145;color:#fff}
+html.a27 .pase:not(.pase-mensualidad) .foto{display:none}
+html.a27 .pase:not(.pase-mensualidad) .cinta.c1{stroke:#7B3FB8;opacity:.5}
+html.a27 .pase:not(.pase-mensualidad) .cinta.c2{stroke:#CFC6F7;opacity:.5}
+html.a27 .pase:not(.pase-mensualidad) .cinta.c3{stroke:#FF7DBB;opacity:.5}
+html.a27 .pase:not(.pase-mensualidad) .num{color:rgba(207,198,247,.13)}
+html.a27 .pase .chip{background:#CFC6F7}
+html.a27 .pase .marca-p{letter-spacing:.02em;font-size:.78rem;opacity:.95}
+html.a27 .pase .cant,html.a27 .pase .precio-p{font-weight:600;letter-spacing:-.05em}
+html.a27 .pase .nom,html.a27 .pase .xc{opacity:.95}
+html.a27 .pase .sello{background:#CFC6F7;color:#1B1B1D;letter-spacing:0;text-transform:none;font-size:.78rem}
+html.a27 .pase.activo{box-shadow:0 22px 34px -22px rgba(42,17,69,.7)}
+html.a27 .puntos-pager i{background:#CFC6F7}html.a27 .puntos-pager i.on,html.a27 .puntos-pager i.activo{background:#C4177A}
+html.a27 .renovar-caja button{border:2px solid #1B1B1D;color:var(--tx);background:transparent}
+html.a27 .detalle .det{background:#fff;border:2px solid var(--line);box-shadow:none}
+html.a27 .detalle li::before{background:#CFC6F7}
+html.a27 .detalle li::after{border-color:#2A1145}
+html.a27 .faq details,html.a27 .faq details:last-of-type{border-color:#1B1B1D}
+html.a27 .faq summary{font-size:1.1rem;letter-spacing:-.02em}
+html.a27 .faq summary::after{border-color:#C4177A}
+html.a27 .barra-compra,html.a27 #barra{background:#2A1145;border-top:0;color:#fff}
+html.a27 .barra-compra *:not(.btn),html.a27 #barra .t,html.a27 #barra .t small{color:#fff}
+html.a27 .barra-compra .btn,html.a27 #barra .btn{background:#CFC6F7;color:#1B1B1D;box-shadow:none}
+html.a27 .campana-chip{color:var(--tx-2)}
+html.a27 .mp-reco{background:#C4177A}
+html.a27 .mp-err{color:#B0183C}
+html.a27 .mp .mp-ciclo label:has(input:checked){background:#FBE3F0}
+
+/* ───────── 2027.html ───────── */
+html.a27 .g{background:none;color:#C4177A;-webkit-text-fill-color:currentColor;font-style:italic;font-weight:500}
+html.a27 .hero:not(.f-noche)::before{background:none}
+html.a27 .hero{background:#F1EDF7;border-radius:0 0 2.2rem 2.2rem;min-height:74svh}
+html.a27 .hero .num.g{font-weight:600}
+html.a27 .lema{font-weight:500}
+html.a27 .eq i{background:#C4177A}
+html.a27 .sim{background:#fff;border:2px solid var(--line);box-shadow:none}
+html.a27 .res .l b{color:var(--tx)}
+html.a27 .veces button{border-width:2px;background:#fff}
+html.a27 .veces button small{color:var(--tx-2)}html.a27 .veces button[aria-pressed="true"] small{color:#CFC6F7}
+html.a27 .puntos i{background:#CFC6F7}html.a27 .puntos i.fin{background:#C4177A;box-shadow:none}
+html.a27 .stat{background:#F1EDF7;border:0}
+html.a27 .tuplan .chip,html.a27 .planes .sello,html.a27 .plan.t .sello{background:#CFC6F7;color:#1B1B1D;letter-spacing:0;text-transform:none;font-size:.85rem}
+html.a27 .ruta{text-transform:none;letter-spacing:0;font-size:.85rem}
+html.a27 .planes .plan{color:#fff;border:0;background:#2A1145}
+html.a27 .planes .plan.m{background:#C4177A}
+html.a27 .planes .plan::before,html.a27 .planes .plan::after{display:none}
+html.a27 .planes .plan .a small,html.a27 .planes .plan .a span{color:#fff;letter-spacing:0}
+html.a27 .planes .plan .p i,html.a27 .planes .plan .p i.poco{background:rgba(255,255,255,.18);color:#fff}
+html.a27 .planes .plan b{font-weight:600}
+html.a27 .chips button{background:#fff;border:2px solid #1B1B1D}
+html.a27 .chips button[aria-pressed="true"]{background:#2A1145;border-color:#2A1145;color:#fff}
+html.a27 .resp{background:#F1EDF7;border:0;font-weight:500}
+
+/* ───────── reprogramar y textos legales ───────── */
+html.a27 .card{background:#fff;border:2px solid var(--line);box-shadow:none}
+html.a27 .card .res:not(#x){background:#F1EDF7;border:0}
+html.a27 .dia-t{color:#B5126F;letter-spacing:0;text-transform:none;font-size:1rem}
+html.a27 .clase[aria-pressed="true"]{border-color:#C4177A;background:#FBE3F0}
+html.a27 .exito .ok{background:#E4F3EA;border-color:#9FCBB1;color:#17683E}
+@media (prefers-reduced-motion:reduce){html.a27 .btn,.f-btn{transition:none}}
+html.a27 .aviso b{color:inherit}html.a27 .aviso a{color:inherit!important;text-decoration:underline}

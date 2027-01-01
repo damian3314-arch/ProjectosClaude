@@ -1,0 +1,6 @@
+-- 0262 · 23 dic 2026 (Damián): «antes de escribir a un usuario e indisponerlo… revísalo muy bien, avísame a mí y a Tanys; luego sí podrás escribir a los clientes».
+--  · Toda transferencia anotada en caja SIN depósito pide el celular de quien pagó (casilla en la pantalla de caja; la nota queda «cel 3001234567 · …»).
+--  · pagos_sin_confirmar_avisar() también mira esas anotaciones (celular tomado de la nota), pero SOLO escribe a clientes si
+--    ajustes.wa_pago_sin_confirmar = 'encendido'. Quedó 'apagado' hasta que Damián y Tania revisen los casos.
+--  · Se le mandó a Damián y a Tania (3006121806) el expediente de los 6 casos ($645.000) y de las 2 personas con pago reportado sin depósito.
+--  (caja_registrar no se tocó al final: la exigencia del celular vive en la pantalla, para no romper otros flujos que registran por esa función.)

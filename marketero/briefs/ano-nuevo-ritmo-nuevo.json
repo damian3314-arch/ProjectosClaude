@@ -1,0 +1,26 @@
+[
+ {
+  "id": "ano-nuevo-ritmo-nuevo",
+  "plantilla": "comunidad",
+  "formato": "estado",
+  "titular": "Año nuevo, *ritmo nuevo*",
+  "subtitulo": "Que el nuevo año te encuentre bailando. *Gracias por moverte con Tumbao.*",
+  "cta": "Feliz año nuevo",
+  "ctaSmall": "Descansa y vuelve con energía",
+  "fecha": "31 dic",
+  "fotoPos": "60% 55%",
+  "publica": "2026-12-31"
+ },
+ {
+  "id": "ano-nuevo-ritmo-nuevo",
+  "plantilla": "comunidad",
+  "formato": "post",
+  "titular": "Año nuevo, *ritmo nuevo*",
+  "subtitulo": "Que el nuevo año te encuentre bailando. *Gracias por moverte con Tumbao.*",
+  "cta": "Feliz año nuevo",
+  "ctaSmall": "Descansa y vuelve con energía",
+  "fecha": "31 dic",
+  "fotoPos": "60% 55%",
+  "publica": "2026-12-31"
+ }
+]
