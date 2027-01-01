@@ -430,6 +430,11 @@ const ADMIN = {
   // 0294 · marcar como hecho (o devolver) un paso del plan anual.
   'plan-marcar': { fn: 'admin_plan_marcar',
                 args: (b) => (Number.isInteger(+b.id) && +b.id > 0 ? { p_id: +b.id, p_hecho: b.hecho !== false } : { _error: 'PASO' }) },
+  // 0299 · los puestos que recepción debe marcar en el tablero del salón.
+  puestos: { fn: 'admin_puestos', args: () => ({}) },
+  'puestos-marcar': { fn: 'admin_puestos_marcar',
+                args: (b) => (UUID(b.clase_id) && Number.isFinite(Date.parse(b.hasta))
+                  ? { p_clase_id: UUID(b.clase_id), p_hasta: TXT(b.hasta, 40) } : { _error: 'CLASE_INVALIDA' }) },
   // 2 nov: el Worker de opiniones le pregunta a este quién es el dueño de un token del panel (solo rol), para abrir la sección «Opina».
   'quien-soy': { fn: 'admin_quien_soy', args: () => ({}) },
   'planes-vigentes': { fn: 'admin_telefonos_con_plan', args: () => ({}) },
@@ -1069,6 +1074,21 @@ async function pagina(request, env, ruta, origen, ctx) {
           mensaje: 'No pudimos leer los cupos. Inténtalo otra vez.' }, 502, origen);
       }
       return json(r, 200, origen);
+    }
+
+    // 0299 · «Mi puesto»: con mensualidad se aparta el lugar en la pista y se trae un invitado al mes. Las reglas viven en Postgres.
+    if (/^\/tumbao\/puesto\/(ver|apartar|invitar)$/.test(ruta) && metodo === 'POST') {
+      let tel = txt(b.celular, 25).replace(/\D/g, '');
+      if (tel.length === 12 && tel.startsWith('57')) tel = tel.slice(2);
+      if (tel.length !== 10) return json({ ok: false, error: 'CELULAR_INVALIDO', mensaje: 'El celular debe tener 10 dígitos.' }, 400, origen);
+      const accion = ruta.split('/').pop(), clase = UUID(b.clase_id);
+      if (accion !== 'ver' && !clase) return json({ ok: false, error: 'CLASE_INVALIDA', mensaje: 'Escoge una clase.' }, 400, origen);
+      if (accion === 'apartar' && b.puesto !== null && !Number.isInteger(b.puesto)) return json({ ok: false, error: 'PUESTO_INVALIDO', mensaje: 'Escoge un puesto.' }, 400, origen);
+      if (accion === 'invitar' && b.acepta !== true) return json({ ok: false, error: 'DATOS', mensaje: 'Confirma que tu invitado está de acuerdo.' }, 400, origen);
+      const r = accion === 'ver' ? await rpc(env, 'puesto_ver', { p_celular: tel })
+        : accion === 'apartar' ? await rpc(env, 'puesto_apartar', { p_celular: tel, p_clase_id: clase, p_puesto: b.puesto })
+        : await rpc(env, 'invitado_apuntar', { p_celular: tel, p_clase_id: clase, p_nombre: txt(b.nombre, 80), p_invitado: txt(b.invitado, 25) });
+      return json(r || { ok: false, error: 'FALLA', mensaje: 'No pudimos guardar. Inténtalo otra vez.' }, r ? (r.ok ? 200 : 409) : 502, origen);
     }
 
     if (ruta === '/tumbao/mensualidad/solicitar' && metodo === 'POST') {

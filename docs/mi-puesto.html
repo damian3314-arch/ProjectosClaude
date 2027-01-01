@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi puesto · Tumbao</title>
+<meta name="description" content="Con tu mensualidad apartas tu puesto en la pista antes de llegar.">
+<meta name="theme-color" content="#FBFAF8">
+<link rel="icon" href="img/logo-tumbao.png">
+<style>
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(fonts/intertight.woff2) format('woff2')}
+:root{--papel:#FBFAF8;--noche:#2A1145;--tx:#1F0F33;--tx2:#5A4678;--fucsia:#C4177A;--lav:#CFC6F7;--lin:#E2D9F2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--papel);color:var(--tx);font:400 1.06rem/1.5 'Inter Tight',system-ui,sans-serif;padding:1.2rem max(1.2rem,env(safe-area-inset-left)) 7rem}
+main{max-width:30rem;margin:0 auto}
+.logo{display:inline-block;background:var(--noche);border-radius:14px;padding:.6rem .9rem}.logo img{display:block;width:6.5rem;height:auto}
+h1{font-size:clamp(2rem,9vw,2.7rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:1.6rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.015em;font-weight:750;margin:2rem 0 .4rem}
+p{color:var(--tx2)}a{color:var(--fucsia)}
+[hidden]{display:none!important}
+label{display:block;font-weight:600;margin:1.2rem 0 .35rem}
+input[type=tel],input[type=text]{width:100%;font:inherit;font-size:1.15rem;padding:.85rem 1rem;border:2px solid var(--lin);border-radius:14px;background:#fff;color:var(--tx)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--fucsia);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:1rem;border:0;border-radius:999px;background:var(--fucsia);color:#fff;font-weight:700;font-size:1.1rem;padding:.95rem 1.2rem;min-height:3.3rem;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}.btn:disabled{background:#E4DDEE;color:#665E72}
+.txt{border:0;background:none;color:var(--fucsia);text-decoration:underline;padding:.7rem 0;min-height:2.75rem}
+.aviso{margin-top:1rem;padding:.8rem 1rem;border-radius:14px;background:#FDE8F3;color:#7A0B4A;font-weight:550}
+.aviso.bien{background:#EDE7FB;color:var(--noche)}
+.clases{display:flex;gap:.6rem;overflow-x:auto;margin:1.2rem -1.2rem 0;padding:.2rem 1.2rem .6rem;scrollbar-width:none}
+.clases button{flex:none;border:2px solid var(--lin);background:#fff;border-radius:16px;padding:.6rem .9rem;text-align:left;line-height:1.3;min-width:7.4rem}
+.clases b{display:block}.clases b::first-letter{text-transform:uppercase}.clases span{font-size:.92rem;color:var(--tx2)}
+.clases [aria-pressed=true]{background:var(--noche);border-color:var(--noche);color:#fff}.clases [aria-pressed=true] span{color:var(--lav)}
+.salon{position:relative;width:100%;aspect-ratio:662/824;background:#fff;border:2px solid var(--noche);border-radius:18px;margin-top:1rem}
+.salon .rot{position:absolute;font-size:.74rem;text-align:center;color:var(--tx2);background:#EDE7FB;border-radius:7px;padding:.18rem 0}
+.salon .colu{position:absolute;width:3.9%;height:5.3%;background:#5A4678;border-radius:3px}
+.salon button{position:absolute;width:10.6%;aspect-ratio:1;margin:-.6% 0 0 -.6%;padding:0;border:2px solid #9C86C9;border-radius:10px;background:#F3EEFC;font-weight:700;font-size:.95rem}
+.salon button::after{content:'';position:absolute;inset:-5px}
+.salon button:disabled{background:#DAD3E4;border-color:#DAD3E4;color:#77708A;cursor:default;font-weight:500}
+.salon button[aria-pressed=true]{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
+.ley{display:flex;gap:1.2rem;margin-top:.7rem;font-size:.92rem;color:var(--tx2)}.ley i{display:inline-block;width:1rem;height:1rem;border-radius:4px;vertical-align:-.15rem;margin-right:.35rem;background:#F3EEFC;border:2px solid #9C86C9}
+.ley .o{background:#DAD3E4;border-color:#DAD3E4}.ley .m{background:var(--fucsia);border-color:var(--fucsia)}
+.pie{position:fixed;inset:auto 0 0;background:rgba(251,250,248,.96);border-top:1px solid var(--lin);padding:.7rem 1.2rem calc(.8rem + env(safe-area-inset-bottom))}.pie .btn{max-width:30rem;margin:0 auto}
+.inv{margin-top:2.2rem;padding-top:.2rem;border-top:1px solid var(--lin)}
+.chk{display:flex;gap:.7rem;font-weight:450;align-items:flex-start;color:var(--tx2)}.chk input{width:1.4rem;height:1.4rem;flex:none;accent-color:var(--fucsia)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="index.html"><img src="img/logo-tumbao.png" alt="Tumbao, ir al inicio" width="521" height="196"></a>
+
+  <section id="entrar">
+    <h1>Aparta tu puesto en la pista</h1>
+    <p>Es un beneficio de tu mensualidad. Escoges dónde bailar y, cuando llegas, tu lugar te está esperando.</p>
+    <form id="f-tel" novalidate>
+      <label for="tel">El celular de tu mensualidad</label>
+      <input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567">
+      <button class="btn">Ver mis clases</button>
+    </form>
+  </section>
+
+  <section id="escoger" hidden>
+    <h1 id="hola"></h1>
+    <p>Escoge la clase y toca el puesto que quieres.</p>
+    <div class="clases" id="clases" role="group" aria-label="Tus clases"></div>
+    <div id="mapa"></div>
+    <div class="ley"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span><span><i class="m"></i>Tuyo</span></div>
+    <div id="estado" role="status"></div>
+    <button class="txt" type="button" id="soltar" hidden>Ya no lo necesito, dejarlo libre</button>
+
+    <section class="inv" id="inv" hidden>
+      <h2>Trae a un amigo este mes</h2>
+      <p id="inv-txt"></p>
+      <form id="f-inv" novalidate>
+        <label for="i-nom">¿Cómo se llama?</label>
+        <input id="i-nom" type="text" autocomplete="off" maxlength="80">
+        <label for="i-tel">Su celular</label>
+        <input id="i-tel" type="tel" inputmode="numeric" autocomplete="off">
+        <label class="chk"><input id="i-ok" type="checkbox"><span>Mi amigo está de acuerdo con que Tumbao guarde sus <a href="privacidad.html">datos</a> para esta clase.</span></label>
+        <button class="btn">Apuntar a mi amigo</button>
+      </form>
+    </section>
+    <div id="inv-estado" role="status"></div>
+    <button class="txt" type="button" id="otro">No soy yo, cambiar de celular</button>
+  </section>
+  <div id="error" role="alert"></div>
+</main>
+<div class="pie" id="pie" hidden><button class="btn" type="button" id="apartar"></button></div>
+<script src="puestos.js"></script>
+<script>
+(function(){
+  'use strict';
+  const API='https://tumbao-caja.damian3314.workers.dev/tumbao/puesto/';
+  const $=(s)=>document.querySelector(s), esc=(t)=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let tel='', D=null, sel=null, puesto=null;
+  const Z={timeZone:'America/Bogota'};
+  const dia=(f)=>new Date(f).toLocaleDateString('es-CO',{...Z,weekday:'long',day:'numeric'}), hora=(f)=>new Date(f).toLocaleTimeString('es-CO',{...Z,hour:'numeric',minute:'2-digit'});
+  const error=(t)=>{$('#error').innerHTML=t?'<div class="aviso">'+esc(t)+'</div>':''};
+  async function pedir(que,cuerpo){
+    try{const r=await fetch(API+que,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({celular:tel},cuerpo||{}))});return await r.json()}
+    catch(e){return{ok:false,mensaje:'No hay conexión. Inténtalo otra vez.'}}
+  }
+  const clase=()=>D.clases.find(c=>c.id===sel);
+  async function cargar(){
+    const r=await pedir('ver');
+    if(!r.ok){$('#escoger').hidden=true;$('#pie').hidden=true;$('#entrar').hidden=false;error(r.mensaje||'No pudimos leer tus clases.');return false}
+    D=r;try{localStorage.setItem('tumbao_mi_puesto',tel)}catch(e){}
+    if(!D.clases.some(c=>c.id===sel)) sel=(D.clases.find(c=>!c.cerrada)||D.clases[0]).id;
+    $('#entrar').hidden=true;$('#escoger').hidden=false;$('#hola').textContent='Hola, '+D.nombre;pintar();return true;
+  }
+  function pintar(){
+    const c=clase();puesto=puesto&&!c.ocupados.includes(puesto)?puesto:c.mio;
+    $('#clases').innerHTML=D.clases.map(x=>`<button type="button" data-c="${esc(x.id)}" aria-pressed="${x.id===sel}"><b>${esc(dia(x.fecha_hora))}</b><span>${esc(hora(x.fecha_hora))}${x.mio?' · puesto '+Number(x.mio):''}</span></button>`).join('');
+    $('#mapa').innerHTML=mapaPuestos((n,pos)=>{const o=c.ocupados.includes(n);return `<button type="button" style="${pos}" data-p="${n}" aria-pressed="${n===puesto}" aria-label="Puesto ${n}${o?', ocupado':''}"${o||c.cerrada?' disabled':''}>${n}</button>`});
+    $('#estado').innerHTML=c.cerrada?`<div class="aviso">Falta menos de media hora.${c.mio?' Tu puesto es el '+Number(c.mio)+'.':' Escoge tu puesto al llegar.'}</div>`
+      :c.mio?`<div class="aviso bien">Tu puesto para el ${esc(dia(c.fecha_hora))}, ${esc(hora(c.fecha_hora))}, es el <b>${Number(c.mio)}</b>. Te lo guardamos hasta que empiece la clase.</div>`:'';
+    $('#soltar').hidden=!c.mio||c.cerrada;
+    const cambia=!c.cerrada&&puesto&&puesto!==c.mio;$('#pie').hidden=!cambia;$('#apartar').disabled=false;$('#apartar').textContent=(c.mio?'Cambiarme al puesto ':'Apartar el puesto ')+puesto;
+    $('#inv').hidden=!c.invita;$('#inv-txt').textContent=`Con tu mensualidad puedes invitar a una persona al mes, sin pagar nada más. Vendría contigo a la clase del ${dia(c.fecha_hora)}, ${hora(c.fecha_hora)} Cada amigo viene de invitado una sola vez.`;
+    $('#inv-estado').innerHTML=c.invitado?`<div class="aviso bien"><b>${esc(c.invitado)}</b> viene contigo a esta clase. Lleguen 10 minutos antes.</div>`:'';
+  }
+  $('#f-tel').addEventListener('submit',async e=>{e.preventDefault();tel=$('#tel').value.replace(/\D/g,'');if(tel.length===12&&tel.startsWith('57'))tel=tel.slice(2);
+    if(tel.length!==10){error('El celular debe tener 10 dígitos.');$('#tel').focus();return}
+    error('');const b=e.target.querySelector('button');b.disabled=true;await cargar();b.disabled=false});
+  $('#clases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){sel=b.dataset.c;puesto=null;error('');pintar()}});
+  $('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){puesto=+b.dataset.p;error('');pintar();const n=$('#mapa [data-p="'+puesto+'"]');if(n)n.focus({preventScroll:true})}});
+  async function guardar(p){const r=await pedir('apartar',{clase_id:sel,puesto:p});puesto=null;const bien=await cargar();if(bien){error(r.ok?'':r.mensaje||'No se guardó. Inténtalo otra vez.');if(r.ok)$('#estado').scrollIntoView({block:'center'})}}
+  $('#apartar').addEventListener('click',e=>{e.target.disabled=true;guardar(puesto)});
+  $('#soltar').addEventListener('click',()=>guardar(null));
+  $('#f-inv').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');
+    if($('#i-nom').value.trim().length<2||$('#i-tel').value.replace(/\D/g,'').length<10){error('Escribe el nombre y el celular de tu amigo.');return}
+    if(!$('#i-ok').checked){error('Confirma que tu amigo está de acuerdo.');return}
+    b.disabled=true;const r=await pedir('invitar',{clase_id:sel,nombre:$('#i-nom').value,invitado:$('#i-tel').value,acepta:true});b.disabled=false;
+    if(!r.ok){error(r.mensaje||'No se guardó. Inténtalo otra vez.');return}
+    error('');e.target.reset();await cargar();$('#inv-estado').scrollIntoView({block:'center'})});
+  $('#otro').addEventListener('click',()=>{try{localStorage.removeItem('tumbao_mi_puesto')}catch(e){}D=null;sel=puesto=null;error('');$('#escoger').hidden=true;$('#pie').hidden=true;$('#entrar').hidden=false;$('#tel').value='';$('#tel').focus()});
+  try{tel=localStorage.getItem('tumbao_mi_puesto')||''}catch(e){}
+  if(/^\d{10}$/.test(tel)){$('#tel').value=tel;cargar()}
+})();
+</script>
+</body>
+</html>

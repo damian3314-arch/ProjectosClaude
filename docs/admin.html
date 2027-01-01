@@ -1941,6 +1941,23 @@ const CONFIG = {
   .ger-pasos .sig .t b{font-size:1.08rem;font-weight:700}
   @media (max-width:560px){.ger-pasos time{width:2.9rem}.ger-pasos .sig{flex-wrap:wrap}.ger-pasos .sig .t{flex-basis:60%}.ger-pasos .sig .btn{width:100%}}
   .ger-dev{background:none;border:0;padding:.5rem .2rem;color:var(--lav);font:inherit;text-decoration:underline;cursor:pointer}
+  .puestos{background:var(--surface-2);border:1px solid var(--line-2);border-radius:18px;padding:1.1rem;margin:0 0 1rem}
+  .puestos.falta{border-color:var(--hot-2)}
+  .puestos-cab{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;justify-content:space-between;align-items:flex-start}
+  .puestos h3{margin:0;font-size:1.25rem;line-height:1.25}.puestos-cab p{margin:.2rem 0 0;color:var(--tx-2)}
+  .puestos-horas{display:flex;flex-wrap:wrap;gap:.5rem}.puestos-horas .btn{min-height:2.75rem}.puestos-horas [aria-pressed="true"]{border-color:var(--hot-2);color:var(--tx)}
+  .puestos-cuerpo{display:grid;gap:1.2rem;margin-top:1rem}@media (min-width:760px){.puestos-cuerpo{grid-template-columns:minmax(0,23rem) 1fr}}
+  .puestos ul{list-style:none;margin:0 0 1rem;padding:0}
+  .puestos li{display:flex;gap:.8rem;align-items:center;padding:.4rem 0;border-top:1px solid var(--line-2)}.puestos li:first-child{border-top:0}
+  .puestos li b{flex:none;width:2.2rem;height:2.2rem;border-radius:8px;display:grid;place-items:center;background:var(--surface-3)}
+  .puestos li.marca b{background:#C4177A;color:#fff}.puestos li.borra b{outline:2px dashed var(--lav);outline-offset:-2px}
+  .puestos li.ya{color:var(--tx-3)}.puestos li em{margin-left:auto;font-style:normal;font-size:.82rem}
+  .puestos-inv{margin:1rem 0 0;color:var(--tx-2)}.puestos-inv b{color:var(--tx)}
+  .salon{position:relative;width:100%;max-width:23rem;aspect-ratio:662/824;background:#1a0b2b;border:1px solid var(--line-2);border-radius:14px}
+  .salon .rot{position:absolute;font-size:.68rem;text-align:center;color:var(--tx-2);background:var(--surface-3);border-radius:6px;padding:.1rem 0}
+  .salon .colu{position:absolute;width:3.9%;height:5.3%;background:#6B4A93;border-radius:3px}
+  .salon .pto{position:absolute;width:10%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:8px;font-size:.85rem;font-weight:600;color:var(--tx-2)}
+  .salon .pto.marca{background:#C4177A;border-color:#C4177A;color:#fff}.salon .pto.ya{background:#6B4A93;color:#fff}.salon .pto.borra{border:2px dashed var(--lav);color:var(--tx)}
   .ger-mes{margin:0 0 1rem;color:var(--tx-2);line-height:1.45}.ger-mes b{color:var(--tx)}
   .ger-objs{display:grid;gap:1.6rem 2rem}
   @media (min-width:900px){.ger-objs{grid-template-columns:1fr 1fr}.ger-obj.prueba{grid-column:1/-1}}
@@ -2270,6 +2287,7 @@ const CONFIG = {
           <button class="btn chico ico-btn" id="recargar-tab" title="Recargar"><svg aria-hidden="true"><use href="#ph-arrows-clockwise"/></svg><span class="sr">Recargar</span></button>
         </div>
 
+        <section id="puestos-tablero" aria-live="polite" hidden></section>
         <div class="aviso" id="msg-tab" hidden></div>
         <div class="cargando" id="cargando-tab">Cargando…</div>
         <div class="tiles" id="tiles-tab"></div>
@@ -3434,7 +3452,48 @@ const CONFIG = {
     return Date.now() - (traido.get(clave) || 0) < ms;
   };
 
+  /* 0299 · Puestos por marcar en el tablero del salón. Lo primero que ve recepción al entrar: el plano con los puestos
+     que apartaron las personas con mensualidad, clase por clase. Si algo cambia después de marcar, vuelve a salir solo eso. */
+  let puestosLeidos = null, puestosClase = null;
+  async function cargarPuestos() {
+    try { puestosLeidos = await api('puestos', {}); } catch (_) { return; }
+    if (!window.mapaPuestos && ((puestosLeidos || {}).clases || []).some(c => c.puestos)) {
+      await new Promise(listo => { const j = document.createElement('script'); j.src = 'puestos.js'; j.onload = j.onerror = listo; document.head.appendChild(j); });
+    }
+    pintarPuestos();
+  }
+  function pintarPuestos() {
+    const caja = $('#puestos-tablero'), d = puestosLeidos;
+    if (!d || !d.ok || !(d.clases || []).length || !d.clases[0].puestos || !window.mapaPuestos) { caja.hidden = true; return; }
+    const faltan = (c) => c.puestos.filter(x => !x.marcado).length + c.borrar.length;
+    const c = d.clases.find(x => x.id === puestosClase) || d.clases[0];
+    const hora = (x) => new Date(x.fecha_hora).toLocaleTimeString('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit' });
+    const dia = d.hoy ? 'hoy' : new Date(d.clases[0].fecha_hora).toLocaleDateString('es-CO', { timeZone: 'America/Bogota', weekday: 'long', day: 'numeric' });
+    const nuevos = c.puestos.filter(x => !x.marcado), por = new Map(c.puestos.map(x => [x.puesto, x])), n = faltan(c);
+    caja.hidden = false;
+    caja.className = 'puestos' + (n && d.hoy ? ' falta' : '');
+    caja.innerHTML = `<div class="puestos-cab"><div><h3>${!c.puestos.length && !n ? `Nadie ha apartado puesto para la clase de ${esc(hora(c))}`
+        : n ? `Marca en el tablero ${nuevos.length === 1 ? 'este puesto' : nuevos.length ? `estos ${nuevos.length} puestos` : 'este cambio'}` : 'El tablero está al día'}</h3>
+        <p>Clase de ${esc(dia)}, ${esc(hora(c))}</p></div>
+        ${d.clases.length > 1 ? `<div class="puestos-horas" role="group" aria-label="Clase">${d.clases.map(x => `<button class="btn chico" type="button" data-puestos-clase="${esc(x.id)}" aria-pressed="${x.id === c.id}">${esc(hora(x))}${faltan(x) ? ` · faltan ${faltan(x)}` : ''}</button>`).join('')}</div>` : ''}</div>
+      ${c.puestos.length || n ? `<div class="puestos-cuerpo">${window.mapaPuestos((k, pos) => { const x = por.get(k), b = c.borrar.includes(k);
+          return `<span class="pto${x ? (x.marcado ? ' ya' : ' marca') : b ? ' borra' : ''}" style="${pos}">${k}</span>`; })}
+        <div><ul>${c.borrar.map(k => `<li class="borra"><b>${Number(k)}</b><span>Bórralo: quedó libre</span></li>`).join('')}${nuevos.concat(c.puestos.filter(x => x.marcado)).map(x =>
+          `<li class="${x.marcado ? 'ya' : 'marca'}"><b>${Number(x.puesto)}</b><span>${esc(x.nombre)}</span>${x.marcado ? '<em>marcado</em>' : ''}</li>`).join('')}</ul>
+        ${n ? `<button class="btn primario" type="button" id="puestos-listo" data-clase="${esc(c.id)}">Ya los marqué en el tablero</button>` : ''}</div></div>` : ''}
+      ${c.invitados.length ? `<p class="puestos-inv">Vienen de invitados, no pagan: ${c.invitados.map(x => `<b>${esc(x.nombre)}</b> (con ${esc(x.de)})`).join(', ')}.</p>` : ''}`;
+  }
+  $('#puestos-tablero').addEventListener('click', async (e) => {
+    const h = e.target.closest('[data-puestos-clase]'), l = e.target.closest('#puestos-listo');
+    if (h) { puestosClase = h.dataset.puestosClase; pintarPuestos(); }
+    if (l) { l.disabled = true;
+      try { await api('puestos-marcar', { clase_id: l.dataset.clase, hasta: puestosLeidos.leido_at }); await cargarPuestos(); }
+      catch (_) { l.disabled = false; l.textContent = 'No se guardó. Toca otra vez'; } }
+  });
+  setInterval(() => { if (token && panelActual === 'tablero' && !document.hidden) cargarPuestos(); }, 60000);
+
   async function cargarTablero(forzar) {
+    cargarPuestos();
     if (!diaTablero) diaTablero = hoyBogota();
     // Los botones pasan el evento del clic, que es truthy: recargar a mano
     // siempre pide de nuevo. Las pestañas llaman sin argumentos.
