@@ -1903,15 +1903,38 @@ const CONFIG = {
   .ger-cupo .h{font-weight:700}
   .ger-cupo .n{font-size:1.2rem;font-weight:800;text-align:right}
   .ger-cupo .d{font-size:.76rem;color:var(--tx-3);grid-column:2/4}
-  .ger-acc{display:grid;gap:.6rem;counter-reset:acc;grid-template-columns:1fr}
-  @media (min-width:900px){.ger-acc{grid-template-columns:repeat(3,1fr)}}
-  .ger-acc>div{counter-increment:acc;background:var(--surface-3);border-radius:16px;padding:.85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
-  .ger-acc>div::before{content:counter(acc);width:1.6rem;height:1.6rem;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
-  .ger-acc b{font-size:1rem;line-height:1.25}
-  .ger-acc p{margin:0;color:var(--tx-2);font-size:.84rem}
-  .ger-acc .btn{align-self:flex-start;margin-top:.25rem}
   .ger-vacio{color:var(--tx-2);font-size:.9rem;padding:.4rem 0}
   .ger-nota{font-size:.78rem;color:var(--tx-3);margin-top:.7rem}
+
+  /* 1 ene 2027: gerencia para gestionar */
+  @media (min-width:900px){#ger-retencion{grid-row:span 2}}
+  .ger-lista .q span+span{display:block;color:var(--tx-2)}
+  .ger-ruta{display:grid;gap:.75rem;margin-top:1rem}
+  .ger-ruta .f{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;align-items:baseline}
+  .ger-ruta .f b{font-weight:700;font-size:1.05rem}
+  .ger-ruta .f b small{font-weight:500;color:var(--tx-3);font-size:.82rem}
+  .ger-ruta .f span{color:var(--tx-2);font-size:.9rem}
+  .ger-ruta .p{grid-column:1/-1;height:.45rem;border-radius:99px;background:var(--surface-3);overflow:hidden}
+  .ger-ruta .p i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+  .ger-tareas{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+  .ger-tareas li{display:flex;align-items:center;gap:.9rem;background:var(--surface-3);border-radius:14px;padding:.75rem .9rem}
+  .ger-tareas .t{flex:1;min-width:0}
+  .ger-tareas .t b{display:block;font-size:1rem;line-height:1.3}
+  .ger-tareas .t p{margin:.15rem 0 0;color:var(--tx-2);font-size:.84rem;line-height:1.4}
+  .ger-tareas .btn{flex:none;min-height:2.75rem}
+  @media (max-width:560px){.ger-tareas li{flex-wrap:wrap}.ger-tareas .btn{width:100%}}
+  .ger-clases{display:grid;gap:.5rem}
+  .ger-clase{background:var(--surface-3);border-radius:14px;padding:.65rem .8rem;display:grid;grid-template-columns:1fr auto;gap:.1rem .7rem}
+  .ger-clase b{font-weight:700}
+  .ger-clase .n{font-weight:700;text-align:right}
+  .ger-clase .d{grid-column:1/-1;font-size:.8rem;color:var(--tx-3)}
+  .ger-plata{display:grid;gap:.6rem}
+  .ger-plata>div{background:var(--surface-3);border-radius:14px;padding:.75rem .9rem}
+  .ger-plata b{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .ger-plata p{margin:.15rem 0 0;font-size:.85rem;color:var(--tx-2);line-height:1.4}
+  .ger-card h3{letter-spacing:0;text-transform:none;font-size:1rem;color:var(--tx)}
+  .ger-sub2{letter-spacing:0;text-transform:none;font-size:.88rem}
+  .ger-wa{min-height:2.75rem}
 </style>
 
 <!-- Íconos: Phosphor Icons (regular), MIT, https://phosphoricons.com — los
@@ -2071,7 +2094,7 @@ const CONFIG = {
          viendo — y en el celular el menú ni siquiera está a la vista. -->
     <div class="donde" id="donde" aria-live="polite"></div>
 
-    <!-- ── gerencia (2027): cuatro tarjetas, una pregunta cada una ──
+    <!-- ── gerencia (2027): para decidir y actuar ──
          1 ¿cómo voy contra la meta?  2 ¿a quién le escribo?
          3 ¿dónde hay cupos vacíos?   4 ¿qué hago hoy?
          Todo sale de UNA llamada (admin_gerencia, migración 0245). -->
@@ -7929,31 +7952,33 @@ const CONFIG = {
 
   function pintarGerencia(alt) {
     const grid = $('#ger-grid');
-    const g = gerencia;
+    const g = alt && alt.parcial ? null : gerencia;
     let html = '';
     // — tarjeta de ventas —
     const v = g && g.ventas;
     const m = alt && alt.meta;
     if (v) {
       const pct = v.pct == null ? null : Math.max(0, Math.min(100, v.pct));
+      // El ritmo se mide en días de clase: antes del primer día no hay atraso posible (0293).
+      const arranca = !v.cumplida && v.ritmo_cop_dia == null;
       const ritmoOk = v.pct != null && v.pct + 5 >= v.pct_esperado;
       const chip = v.cumplida ? '<span class="ger-chip ok">Meta cumplida</span>'
         : v.meta_cop <= 0 ? '<span class="ger-chip ojo">Sin meta</span>'
+        : arranca ? '<span class="ger-chip ok">Arranca el mes</span>'
         : ritmoOk ? '<span class="ger-chip ok">Vas al ritmo</span>'
         : v.pct + 15 < v.pct_esperado ? '<span class="ger-chip mal">Muy atrás</span>'
         : '<span class="ger-chip ojo">Un poco atrás</span>';
-      const llega = v.meta_cop > 0 && v.proyeccion_cop >= v.meta_cop;
-      html += `<section class="ger-card" id="ger-ventas"><h3>Ventas de ${esc(nombreMes(v.mes))} ${chip.replace('<span','<span style="margin-left:auto"')}</h3>
+      const llega = v.meta_cop > 0 && v.proyeccion_cop != null && v.proyeccion_cop >= v.meta_cop;
+      html += `<section class="ger-card" id="ger-ventas"><h3>Meta de ${esc(nombreMes(v.mes))} ${chip.replace('<span','<span style="margin-left:auto"')}</h3>
         <div class="ger-gran">${esc(pesos(v.vendido_cop))} <small>de ${esc(pesos(v.meta_cop))}</small></div>
-        <div class="ger-barra"><i style="width:${pct || 0}%"></i><b style="left:${Math.min(100, v.pct_esperado)}%" title="Dónde deberías ir hoy"></b></div>
-        <div class="ger-leyenda"><span>${pct == null ? '' : pct + ' % de la meta'}</span><span>hoy deberías ir en ${v.pct_esperado} %</span></div>
-        ${v.cumplida ? '' : `<div class="ger-sub">${v.dias_restantes > 0 ? `Faltan <b>${esc(pesos(v.falta_cop))}</b> · necesitas <b>${esc(pesos(v.por_dia_cop))}</b> por día de clase (${v.dias_restantes} días).` : 'Hoy es el último día.'}</div>`}
-        <div class="ger-dato">
-          <div><b>${v.mensualidades_n}</b><span>mensualidades</span></div>
-          <div><b>${v.tiqueteras_n}</b><span>tiqueteras</span></div>
-          <div><b>${esc(pesos(v.ritmo_cop_dia))}</b><span>por día hoy</span></div>
-        </div>
-        <div class="ger-nota">${llega ? 'Con este ritmo llegas a la meta.' : `Con este ritmo cierras el mes en ${esc(pesos(v.proyeccion_cop))}.`} Mes pasado a esta fecha: ${esc(pesos(v.mes_anterior_mismo_punto_cop))}.</div>
+        <div class="ger-barra"><i style="width:${pct || 0}%"></i>${arranca ? '' : `<b style="left:${Math.min(100, v.pct_esperado)}%" title="Dónde deberías ir hoy"></b>`}</div>
+        ${arranca ? '' : `<div class="ger-leyenda"><span>${pct == null ? '' : pct + ' % de la meta'}</span><span>hoy deberías ir en ${v.pct_esperado} %</span></div>`}
+        ${v.cumplida ? '' : `<div class="ger-sub">${v.dias_restantes > 0 ? `Faltan <b>${esc(pesos(v.falta_cop))}</b>: <b>${esc(pesos(v.por_dia_cop))}</b> por cada uno de los ${v.dias_restantes} días de clase que quedan.` : 'Ya no quedan días de clase este mes.'}</div>`}
+        ${g.ruta && g.ruta.length ? `<div class="ger-sub2">Lo que hay que vender en el mes</div><div class="ger-ruta">${g.ruta.map(x => {
+          const falta = Math.max(0, x.meta - x.van);
+          return `<div class="f"><b>${esc(x.que)}</b><span>${x.van} de ${x.meta}${falta ? ` · faltan ${falta}` : ' · listo'}</span><div class="p"><i style="width:${Math.min(100, x.meta ? x.van * 100 / x.meta : 0)}%"></i></div></div>`;
+        }).join('')}</div>` : ''}
+        <div class="ger-nota">${v.proyeccion_cop == null ? 'La proyección aparece después del primer día de clase.' : llega ? 'Con este ritmo llegas a la meta.' : `Con este ritmo cierras el mes en ${esc(pesos(v.proyeccion_cop))}.`} Mes pasado a esta fecha: ${esc(pesos(v.mes_anterior_mismo_punto_cop))}.</div>
       </section>`;
     } else if (m && m.ok !== false) {
       const pct = Math.max(0, Math.min(100, Number(m.pct || 0)));
@@ -7970,35 +7995,55 @@ const CONFIG = {
     $('#ger-rango').textContent = 'Hoy ' + g.hoy.split('-').reverse().join('/');
     // — retención —
     const r = g.retencion;
-    const fila = (x, vencida) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>${vencida ? `venció hace ${Math.abs(x.dias)} d` : x.dias === 0 ? 'vence hoy' : `vence en ${x.dias} d`} · ${esc(x.horario || '')}</span></div>
+    const diaCorto = (iso) => esc(fmtCorto(String(iso).slice(0, 10)));
+    const avisoTxt = (a, x) => x.baja ? 'Pidió no recibir mensajes: salúdala en clase'
+      : !a ? (x.dias > 3 ? 'Timba le avisa 3 días antes' : 'Sin aviso de Timba') : a.entrega === 'read' ? `Timba le avisó el ${diaCorto(a.cuando)} y lo leyó`
+      : a.entrega === 'failed' ? 'El aviso de Timba no le llegó' : `Timba le avisó el ${diaCorto(a.cuando)}`;
+    const fila = (x, vencida) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>${vencida ? `venció hace ${Math.abs(x.dias)} d` : x.dias === 0 ? 'vence hoy' : `vence en ${x.dias} d`} · ${x.horario ? esc(hora12(x.horario)) : ''}</span>
+        <span>${avisoTxt(x.aviso, x)}</span></div>
         </li>`;
     const filaE = (x) => `<li><div class="q"><b>${esc(x.nombre)}</b><span>vino ${x.visitas_60} veces en 60 d · hace ${x.dias_sin_venir} d no viene</span></div>
         <a class="ger-wa" target="_blank" rel="noopener" href="${gerWA(x.celular, gerTextoEnfria(x))}">Escribir</a></li>`;
-    html += `<section class="ger-card" id="ger-retencion"><h3>Retención <span class="pill">${r.vigentes} vigentes</span></h3>
+    html += `<section class="ger-card" id="ger-retencion"><h3>Mensualidades <span class="pill">${r.vigentes} al día</span></h3>
       <div class="ger-dato">
         <div><b>${r.vencen_7}</b><span>vencen en 7 días</span></div>
-        <div><b>${r.vencidas}</b><span>ya vencieron</span></div>
-        <div><b>${r.enfriandose_n}</b><span>enfriándose</span></div>
+        <div><b>${r.vencidas}</b><span>recién vencidas</span></div>
+        <div><b>${g.renovacion && g.renovacion.pct != null ? g.renovacion.pct + ' %' : '—'}</b><span>renovó · meta 65 %</span></div>
       </div>
+      ${g.renovacion && g.renovacion.avisadas ? `<div class="ger-nota">De ${g.renovacion.avisadas} personas a las que Timba avisó en las últimas 4 semanas, ${g.renovacion.siguieron} siguen con su mensualidad.</div>` : ''}
       <div class="ger-sub2">Renuevan pronto · Timba les avisa una sola vez</div>
       ${r.lista.length ? `<ul class="ger-lista">${r.lista.map(x => fila(x, x.dias < 0)).join('')}</ul>` : '<div class="ger-vacio">Nadie vence esta semana.</div>'}
-      ${r.enfriandose.length ? `<div class="ger-sub2">Se están enfriando</div><ul class="ger-lista">${r.enfriandose.map(filaE).join('')}</ul>` : ''}
+      ${r.enfriandose.length ? `<div class="ger-sub2">Se están enfriando (${r.enfriandose_n})</div><ul class="ger-lista">${r.enfriandose.map(filaE).join('')}</ul>` : ''}
       <div class="ger-nota">A quien vence, Timba le avisa una sola vez y no se insiste: recepción no les escribe, solo atiende si ellas escriben. «Se están enfriando» es una invitación amable, una sola vez por persona.</div>
     </section>`;
+    // — próximas clases: dónde hay puestos para vender —
+    if (g.proximas && g.proximas.length) {
+      html += `<section class="ger-card" id="ger-proximas"><h3>Próximas clases</h3><div class="ger-clases">${g.proximas.map(x => `<div class="ger-clase">
+        <b>${esc(conFecha(x.dia, { weekday: 'long', day: 'numeric' }))} · ${esc(hora12(x.hora))}</b><span class="n">${x.libres > 0 ? `${x.libres} libres` : 'Llena'}</span>
+        <span class="d">${x.sueltas} ${x.sueltas === 1 ? 'reserva' : 'reservas'} de ${x.cupo}${x.mensualidades ? ` · además ${x.mensualidades} de mensualidad` : ''}</span></div>`).join('')}</div></section>`;
+    }
     // — cupos —
     const c = g.cupos;
-    html += `<section class="ger-card" id="ger-cupos"><h3>Cupos por horario <span class="pill">${c.libres_total} libres</span></h3>
+    html += `<section class="ger-card" id="ger-cupos"><h3>Cupos de mensualidad <span class="pill">${c.libres_total} por vender</span></h3>
       <div class="ger-cupos">${c.por_horario.map(h => `<div class="ger-cupo">
         <span class="luz ${esc(h.semaforo)}" aria-hidden="true"></span><span class="h">${esc(h.etiqueta)}</span><span class="n">${h.libres} libres</span>
         <span class="d">${h.ocupan_cupo} de ${h.tope} · ${h.ocupacion_pct} % lleno${h.espera ? ` · ${h.espera} en espera` : ''}</span></div>`).join('')}</div>
       <div class="ger-nota">Verde: casi lleno. Naranja: se puede llenar. Rosa: hay que vender ese horario.</div>
     </section>`;
-    // — qué hacer hoy —
-    html += `<section class="ger-card hoy" id="ger-hoy"><h3>Qué hacer hoy${g.acciones_total > 3 ? ` <span class="pill">${g.acciones_total - 3} más</span>` : ''}</h3>
-      ${g.acciones.length ? `<div class="ger-acc">${g.acciones.map(a => `<div><b>${esc(a.titulo)}</b><p>${esc(a.detalle)}</p>
-        ${a.destino ? `<button class="btn chico primario" type="button" data-ger-ir="${esc(a.destino)}">${esc(a.boton || 'Ir')}</button>` : ''}</div>`).join('')}</div>`
-        : '<div class="ger-vacio">Todo al día. Aprovecha para escribirle a quienes se están enfriando.</div>'}
-    </section>`;
+    // — plata por confirmar contra el banco —
+    if (g.plata) {
+      const sd = g.plata.sin_deposito, so = g.plata.sin_dueno;
+      html += `<section class="ger-card" id="ger-plata"><h3>Plata por confirmar</h3><div class="ger-plata">
+        <div><b>${esc(pesos(sd.cop))}</b><p>${sd.n ? `${sd.n} ${sd.n === 1 ? 'pago anotado que no aparece' : 'pagos anotados que no aparecen'} en el banco. No cuentan como ingreso hasta verlos.` : 'Todo lo anotado como transferencia ya se vio en el banco.'}</p></div>
+        <div><b>${esc(pesos(so.cop))}</b><p>${so.n ? `${so.n} ${so.n === 1 ? 'depósito que llegó' : 'depósitos que llegaron'} y nadie ha reclamado. Es plata que ya está en el banco; falta saber de quién es.` : 'Ningún depósito sin dueño.'}</p></div>
+      </div><div class="ger-nota">Últimos 45 días.</div></section>`;
+    }
+    // — qué hacer hoy: va de primera y completa —
+    html = `<section class="ger-card hoy" id="ger-hoy"><h3>Qué hacer hoy${g.acciones_total ? ` <span class="pill">${g.acciones_total}</span>` : ''}</h3>
+      ${g.acciones.length ? `<ul class="ger-tareas">${g.acciones.map(a => `<li><div class="t"><b>${esc(a.titulo)}</b><p>${esc(a.detalle)}</p></div>
+        ${a.destino ? `<button class="btn chico" type="button" data-ger-ir="${esc(a.destino)}">${esc(a.boton || 'Ir')}</button>` : ''}</li>`).join('')}</ul>`
+        : '<div class="ger-vacio">Todo al día. Buen momento para saludar a quienes se están enfriando.</div>'}
+    </section>` + html;
     grid.innerHTML = html;
   }
 

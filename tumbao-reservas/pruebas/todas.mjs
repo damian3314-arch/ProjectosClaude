@@ -25,6 +25,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 
 const SUITES = [
   'caja-contador-y-enlace',
+  'gerencia-para-gestionar',
   'confirmar-pide-referencia',
   'deposito-a-caja',
   'juntar-depositos',
