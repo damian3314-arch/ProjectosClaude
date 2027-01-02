@@ -70,7 +70,7 @@ titulo('4. El prompt tranqui y el cableado');
   ok('el tranqui usa las mismas revisiones de cifras que el completo', /\$\{INSTRUCCIONES_INFORME_TRANQUI\}\\n\\n\$\{REGLAS_DE_CIFRAS\}/.test(w) && /cifrasSospechosas\(texto, tablero\)/.test(w));
   ok('la voz de la semana del lunes solo va en el completo', /estilo === 'completo' && esLunesBogota\(\)/.test(w));
   ok('«detalle» arma el completo en el momento y avisa que se está armando', /esPedidoDeDetalle\(m\.texto\)/.test(w) && /'completo'\);/.test(w) && /armo el detalle/.test(w));
-  ok('el modo se cambia por una función de la base, validada', /informe_modo_cambiar/.test(w) && /p_modo not in \('mixto', 'tranqui', 'completo'\)/.test(sql) && /'informe_modo', 'mixto'/.test(sql));
+  ok('0160: el cambio de modo estaba validado en la base', /p_modo not in \('mixto', 'tranqui', 'completo'\)/.test(sql));
   ok('0160: sin DROP ni DELETE', !/\bdrop\b/i.test(sql) && !/\bdelete\b/i.test(sql));
 }
 
@@ -84,6 +84,22 @@ titulo('Receso: un día sin clases no se llena con las del próximo día (1 ene 
   ok('la noche del 5 de enero sí muestra las del 6', !notaDeAgenda({ ...t, tipo: 'noche', fecha: '2027-01-05' }).manana_sin_clases);
   ok('un día normal no cambia nada', Object.keys(notaDeAgenda({ ...t, clases_hoy: [{ hora: '07:00' }] })).length === 0);
   ok('los dos prompts usan la nota', /hoy_sin_clases/.test(INSTRUCCIONES_INFORME_TRANQUI) && /hoy_sin_clases/.test(readFileSync(new URL('../../tumbao-caja/src/index.js', import.meta.url), 'utf8')));
+}
+
+titulo('0303 · Un solo reporte, a las 8 pm');
+{
+  const w = readFileSync(new URL('../../tumbao-caja/src/index.js', import.meta.url), 'utf8');
+  const sql = readFileSync(new URL('../supabase/migrations/0303_un_solo_reporte_a_las_8pm.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
+  const noche = w.slice(w.indexOf('async function repartirNoche'), w.indexOf('async function informeWA'));
+  ok('el de la mañana queda apagado, no borrado', /cron\.alter_job\(1, active := false\)/.test(sql) && !/unschedule|\bdrop\b|\bdelete\b/i.test(sql));
+  ok('el de la noche sale de la base, sin modelo', /'reporte_noche', \{ p_tel: d\.telefono \}/.test(noche) && !/redactar/.test(noche) && /tipo === 'noche'\) return repartirNoche/.test(w));
+  ok('las notas se cierran después de entregar, no antes', noche.indexOf('reporte_notas_cerrar') > noche.indexOf('wa_avisar_informe'));
+  ok('las notas de Damián solo van en el suyo', /where telefono = right\(regexp_replace\(p_tel/.test(sql));
+  const re = new RegExp(sql.match(/~ '(\^\(urgente:[^']+)'/)[1]);
+  ok('sale al momento lo que no espera', ['centinela:salud:x', 'centinela:freno:x', 'centinela:calidad:x', 'opinion-urgente:3', 'pedido:x'].every((c) => re.test(c)));
+  ok('espera a las 8 pm lo demás', ['cierre-revisado:x', 'sms-caido:x', 'rutina-ventas:x', 'semana:x', 'centinela:bajas:x', 'banco-sin-correo:x'].every((c) => !re.test(c)));
+  ok('no manda a escribirles a los clientes', !/escríbele|escribirle|llámal|contáct/i.test(sql));
+  ok('un día sin clase no reclama el cierre de caja', /v_cierre\.dia is null and v_clases > 0/.test(sql));
 }
 
 console.log(fallos ? `\n${fallos} fallo(s)` : '\nTodo bien');

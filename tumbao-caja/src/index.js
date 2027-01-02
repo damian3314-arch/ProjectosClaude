@@ -4416,12 +4416,41 @@ async function estiloParaHoy(env, tipo, forzado) {
   return estiloDelInforme(tipo, diaSemanaBogota(), modo);
 }
 
+/* 0303 · El único reporte del día (8 pm). Cada quien recibe el suyo: las notas guardadas del día son solo de Damián.
+ * Se cierran (reportadas) cuando el texto ya quedó entregado o guardado para «Ver resumen»; si falla, salen al otro día. */
+async function repartirNoche(env, lista, origen) {
+  const res = { entregados: 0, avisados: 0, fallidos: 0 };
+  for (const d of lista) {
+    let texto = null;
+    try {
+      texto = await rpc(env, 'reporte_noche', { p_tel: d.telefono });
+      if (!texto) throw new Error('reporte vacío');
+      if (d.ventana_abierta) {
+        await responderYGuardar(env, '57' + d.telefono, texto);
+        await rpc(env, 'wa_marcar_informe', { p_id: d.id, p_estado: 'entregado', p_texto: texto });
+        res.entregados++;
+      } else {
+        await rpc(env, 'wa_marcar_informe', { p_id: d.id, p_estado: 'aviso_enviado', p_texto: texto });
+        await rpc(env, 'wa_avisar_informe', { p_tel: d.telefono, p_tipo: 'noche' });
+        res.avisados++;
+      }
+      await rpc(env, 'reporte_notas_cerrar', { p_tel: d.telefono }).catch(() => {});
+    } catch (e) {
+      console.log('reporte noche', e && e.message);
+      await rpc(env, 'wa_marcar_informe', { p_id: d.id, p_estado: 'fallido', p_texto: texto }).catch(() => {});
+      res.fallidos++;
+    }
+  }
+  return json({ ok: true, ...res }, 200, origen);
+}
+
 async function informeWA(request, env, origen) {
   let b = {};
   try { b = await request.json(); } catch (_) {}
   const tipo = b.tipo === 'noche' ? 'noche' : b.tipo === 'manana' ? 'manana' : null;
   if (!tipo) return json({ ok: false, error: 'TIPO' }, 400, origen);
-  if (!env.OPENAI_API_KEY || !env.WHATSAPP_TOKEN) return json({ ok: false, error: 'SIN_CONFIG' }, 503, origen);
+  // 0303: el de la noche lo escribe la base (reporte_noche), con cifras exactas y sin modelo; el modelo solo hace falta para la mañana.
+  if (!env.WHATSAPP_TOKEN || (tipo === 'manana' && !env.OPENAI_API_KEY)) return json({ ok: false, error: 'SIN_CONFIG' }, 503, origen);
 
   // Vista previa (0108): redacta y guarda el texto en ajustes.informe_borrador
   // sin enviarlo a nadie ni apartar el informe del día. Uno cada 5 minutos,
@@ -4430,6 +4459,11 @@ async function informeWA(request, env, origen) {
     if (!(await rpc(env, 'wa_turno_borrador', {}))) return json({ ok: true, espera: true }, 200, origen);
     const dia = /^\d{4}-\d{2}-\d{2}$/.test(b.dia || '') ? b.dia : null;
     try {
+      if (tipo === 'noche') {
+        const t = await rpc(env, 'reporte_noche', { p_tel: null, p_dia: dia });
+        await rpc(env, 'wa_guardar_borrador', { p_tipo: tipo, p_dia: dia, p_texto: t || '(vacío)' });
+        return json({ ok: true, borrador: true }, 200, origen);
+      }
       const tablero = await rpc(env, 'tablero_tumbao_del_dia', { p_tipo: tipo, p_dia: dia });
       let cuentas = null;
       const estiloB = await estiloParaHoy(env, tipo, b.estilo);
@@ -4454,6 +4488,7 @@ async function informeWA(request, env, origen) {
   if (!Array.isArray(lista) || !lista.length) return json({ ok: true, nada: true }, 200, origen);
 
   let texto;
+  if (tipo === 'noche') return repartirNoche(env, lista, origen);
   try {
     const tablero = await rpcLectura(env, 'tablero_tumbao', { p_tipo: tipo });
     // 0160: completo o tranqui según el calendario (o el modo que haya pedido Damián).
@@ -4645,13 +4680,8 @@ async function agenteWA(request, env, origen) {
       if (tipoAhora === 'manana' && esLunesBogota()) tablero.voz_de_la_semana = await vozDeLaSemana(env);
       respuesta = await redactarInforme(env, tablero, 'medium', 'completo');
     } else if (modoPedido(m.texto)) {
-      const modo = modoPedido(m.texto);
-      await rpc(env, 'informe_modo_cambiar', { p_modo: modo });
-      respuesta = modo === 'tranqui'
-        ? 'Listo 🙌 Desde ahora todos los informes salen en versión tranquila. Cuando quieras el detalle de cualquiera, escribe *detalle*.'
-        : modo === 'completo'
-          ? 'Listo: todos los informes saldrán completos, como antes. Si quieres volver a los tranquilos, escríbeme "informes mixtos".'
-          : 'Listo: vuelvo al ritmo mixto. Completos los lunes y miércoles en la mañana y los viernes en la noche; los demás días, tranquilos. Escribe *detalle* cuando quieras todo.';
+      // 0303: ya no hay modos. Un solo reporte al día y el detalle cuando se pide.
+      respuesta = 'Ahora te mando un solo reporte al día, a las 8 de la noche 🙌 Cuando quieras ver todo el detalle, escribe *detalle*.';
     } else if (esConteoDeMensualidades(m.texto) && (respuesta = textoMensualidades(await rpc(env, 'mensualidades_resumen', {}).catch(() => null), m.texto))) {
       // 0159: «¿cuántas mensualidades hay?» no pasa por el modelo: el texto sale de mensualidades_resumen(), sin cuentas de cabeza.
     } else if (!env.OPENAI_API_KEY) {
